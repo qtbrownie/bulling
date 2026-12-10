@@ -1,1344 +1,489 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Герои, Персонажи и Артефакты</title>
-    <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    
-    body {
-        background-color: #1a1a2e;
-        color: #e6e6e6;
-        padding: 20px;
-    }
-    
-    .container {
-        max-width: 1200px;
-        margin: 0 auto;
-    }
-    
-    h1 {
-        text-align: center;
-        margin-bottom: 30px;
-        color: #ffcc00;
-        text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
-    }
-    
-    h2 {
-        color: #ffcc00;
-        margin: 30px 0 15px;
-        border-bottom: 2px solid #ffcc00;
-        padding-bottom: 5px;
-    }
-    
-    .heroes-container, .characters-container, .artifacts-container {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 15px;
-        justify-content: center;
-        margin-bottom: 30px;
-    }
-    
-    .hero-frame, .character-frame, .artifact-frame {
-        width: 120px;
-        height: 150px;
-        border: 3px solid #ffcc00;
-        border-radius: 10px;
-        overflow: hidden;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        position: relative;
-        background-color: #16213e;
-    }
-    
-    .hero-frame:hover, .character-frame:hover, .artifact-frame:hover {
-        transform: scale(1.05);
-        box-shadow: 0 0 15px rgba(255, 204, 0, 0.7);
-    }
-    
-    .hero-frame.selected, .character-frame.selected, .artifact-frame.selected {
-        border-color: #ffffff;
-        box-shadow: 0 0 20px rgba(255, 51, 51, 0.8);
-    }
-    
-    .hero-frame img, .character-frame img, .artifact-frame img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-    
-    .hero-name, .character-name, .artifact-name {
-        position: absolute;
-        bottom: 20px;
-        left: 0;
-        right: 0;
-        background-color: rgba(0, 0, 0, 0.7);
-        color: #ffcc00;
-        text-align: center;
-        padding: 3px;
-        font-size: 12px;
-    }
-    
-    .artifact-name {
-        bottom: 0;
-    }
-    
-    .hero-status, .character-status {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        text-align: center;
-        padding: 3px;
-        font-size: 11px;
-        font-weight: bold;
-    }
-    
-    .artifact-type {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        text-align: center;
-        padding: 3px;
-        font-size: 11px;
-        background-color: rgba(76, 175, 80, 0.8);
-        color: white;
-    }
-    
-    .status-alive {
-        background-color: rgba(76, 175, 80, 0.8);
-        color: white;
-    }
-    
-    .status-dead {
-        background-color: rgba(244, 67, 54, 0.8);
-        color: white;
-    }
-    
-    .status-unknown {
-        background-color: rgba(158, 158, 158, 0.8);
-        color: white;
-    }
-
-    .status-playing {
-    background-color: rgba(255, 105, 180, 0.8); /* Розовый цвет */
-    color: white;
-    }
-    /* Новые стили для контейнера и стрелок */
-    .details-container {
-        position: relative;
-        width: 100%;
-    }
-    
-    /* Основные контейнеры */
-.hero-details, .character-details, .artifact-details {
-    display: none;
-    margin-top: 30px;
-    background-color: #16213e;
-    border: 3px solid #ffcc00;
-    border-radius: 15px;
-    padding: 20px;
-    box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
-    position: relative;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07150f">
+<title>Буллинг — новогодний выпуск</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#07150f;
+  --panel:rgba(255,255,255,.075);
+  --muted:#a9b8ad;
+  --text:#fff8e9;
+  --red:#e84c57;
+  --gold:#f3c66a;
+  --green:#1d6b4c;
+  --line:rgba(243,198,106,.22);
+  --line-strong:rgba(243,198,106,.45);
 }
-
-.hero-details.active, .character-details.active, .artifact-details.active {
-    display: block;
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg)}
+body{
+  min-height:100svh;
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(ellipse 80% 60% at 12% 8%,rgba(29,107,76,.42),transparent 55%),
+    radial-gradient(ellipse 70% 55% at 90% 85%,rgba(232,76,87,.22),transparent 55%),
+    radial-gradient(ellipse 60% 45% at 50% 50%,rgba(243,198,106,.08),transparent 60%),
+    linear-gradient(160deg,#07150f 0%,#0b2117 45%,#11160f 100%);
+  display:flex;justify-content:center;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
 }
-
-.details-container {
-    position: relative;
-    width: 100%;
-    z-index: 1; /* Контент выше */
+/* Звёздное небо / снежинки */
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 77% 12%,#f3c66a 98%,transparent),
+    radial-gradient(1.5px 1.5px at 42% 73%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 89% 55%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 24% 88%,#f3c66a 98%,transparent),
+    radial-gradient(1px 1px at 63% 34%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 8% 62%,#65bd88 98%,transparent);
+  background-size:230px 210px;
+  animation:twinkle 7s ease-in-out infinite alternate;
 }
-
-/* Контентные блоки */
-.hero-content, .character-content, .artifact-content {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    width: 100%;
-    position: relative;
+/* Мягкая сетка «снежинки» */
+body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;
+  background-image:
+    linear-gradient(rgba(243,198,106,.5) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(243,198,106,.5) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%);
 }
+@keyframes twinkle{from{opacity:.22}to{opacity:.42}}
 
-.hero-image, .character-image, .artifact-image {
-    flex: 1;
-    min-width: 300px;
-    border: 2px solid #ffcc00;
-    border-radius: 10px;
-    overflow: hidden;
+button{font:inherit}
+.app{
+  width:100%;max-width:760px;min-height:100svh;
+  padding:max(20px,env(safe-area-inset-top)) 22px max(20px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;position:relative;
 }
+header{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}
+.brand-mark{
+  width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--red),#9c2635);color:#fff8e9;font-size:19px;
+  box-shadow:0 6px 24px #e84c5738,inset 0 1px 0 rgba(255,255,255,.25);
+}
+.top-note{
+  position:absolute;right:0;top:0;color:var(--gold);font-size:10px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;
+}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:34px 0 22px}
+.intro,.game,.finish{width:100%}
+.intro{text-align:center}
+.intro .mode-wrap,.intro .primary,.intro .rules{margin-left:auto;margin-right:auto}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
 
-.hero-image img, .character-image img, .artifact-image img {
-    width: 100%;
-    height: auto;
-    display: block;
+h1{
+  font-size:clamp(58px,14vw,108px);line-height:.83;letter-spacing:-.08em;margin:0;
+  font-weight:1000;text-shadow:0 8px 35px #0008;
 }
+h1 span{color:var(--red)}
+.intro-copy{
+  color:#d2d9cf;font-size:clamp(15px,3.8vw,18px);line-height:1.55;
+  max-width:450px;margin:26px auto 28px;
+}
+.primary{
+  border:1px solid #f3c66a55;border-radius:17px;padding:17px 22px;width:100%;max-width:360px;
+  color:#1b160d;font-size:15px;font-weight:950;letter-spacing:.04em;
+  background:linear-gradient(100deg,#f3c66a,#fff0b7);
+  box-shadow:0 12px 35px #f3c66a24,inset 0 1px 0 rgba(255,255,255,.4);
+  cursor:pointer;transition:transform .15s,box-shadow .15s;
+}
+.primary:hover{box-shadow:0 16px 44px #f3c66a33,inset 0 1px 0 rgba(255,255,255,.4)}
+.primary:active{transform:scale(.97)}
 
-.hero-description, .character-description, .artifact-description {
-    flex: 2;
-    min-width: 300px;
-    padding: 15px;
-    background-color: rgba(0, 0, 0, 0.3);
-    border-radius: 10px;
-    line-height: 1.6;
-}
+.rules{color:var(--muted);font-size:12px;margin-top:17px;line-height:1.6;max-width:420px}
+.game,.finish{display:none}
+.game.active,.finish.active{display:block;animation:appear .28s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 
-/* Стрелки сбоку от рамки во весь размер */
-.nav-arrows-outside {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -60px;
-    right: -60px;
-    display: flex;
-    justify-content: space-between;
-    pointer-events: none;
-    z-index: 2;
+.progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.counter{font-size:11px;color:var(--muted);letter-spacing:.12em;font-weight:850}
+.counter strong{color:var(--gold);font-size:15px}
+.progress{height:4px;background:#ffffff1c;border-radius:9px;overflow:hidden;margin-bottom:21px}
+.progress>div{
+  height:100%;width:2%;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  border-radius:9px;transition:width .25s;
 }
+.question-card{
+  min-height:min(53svh,440px);border:1px solid var(--line);border-radius:27px;
+  padding:clamp(25px,6vw,45px);display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
+  box-shadow:0 24px 80px #0006,inset 0 1px 0 rgba(255,255,255,.08);
+  position:relative;overflow:hidden;touch-action:pan-y;
+}
+.question-card:before{
+  content:"";position:absolute;width:210px;height:210px;right:-110px;top:-115px;
+  border-radius:50%;border:1px solid #f3c66a38;
+  box-shadow:0 0 0 18px #f3c66a0a,0 0 0 38px #f3c66a08;
+}
+.q-label{
+  color:var(--gold);font-size:10px;font-weight:950;letter-spacing:.2em;
+  text-transform:uppercase;position:relative;
+}
+.question{
+  position:relative;font-size:clamp(25px,6.2vw,42px);line-height:1.16;
+  letter-spacing:-.045em;font-weight:900;margin:34px 0;overflow-wrap:anywhere;
+}
+.card-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  color:var(--muted);font-size:10px;letter-spacing:.07em;text-transform:uppercase;position:relative;
+}
+.swipe-hint{white-space:nowrap}
 
-.nav-arrow-outside {
-    background-color: #ffcc00; /* Непрозрачный желтый */
-    color: #1a1a2e;
-    border: none;
-    width: 50px;
-    height: 100%; /* Во всю высоту рамки */
-    font-size: 28px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-    pointer-events: all;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-    border-radius: 0;
-    opacity: 1;
+.finish{
+  text-align:center;border:1px solid var(--line);border-radius:26px;padding:35px 24px;
+  background:linear-gradient(145deg,#ffffff16,#ffffff06);
+  box-shadow:0 24px 80px #0006,inset 0 1px 0 rgba(255,255,255,.08);
 }
+.finish-icon{font-size:54px;margin-bottom:15px}
+.finish h2{font-size:clamp(34px,9vw,54px);line-height:.95;letter-spacing:-.06em;margin:0 0 15px}
+.finish p{color:#d2d9cf;line-height:1.55;margin:0 auto 25px;max-width:420px}
+.footer{text-align:center;color:#8e9b90;font-size:9px;letter-spacing:.15em;text-transform:uppercase;padding-top:12px}
+.garland{
+  height:16px;display:flex;justify-content:space-around;align-items:flex-start;
+  margin:14px 0 25px;position:relative;
+}
+.garland:before{
+  content:"";position:absolute;left:0;right:0;top:-4px;height:14px;
+  border-top:1px solid #f3c66a70;border-radius:50%;
+}
+.bulb{width:7px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 12px currentColor;position:relative}
+.bulb:nth-child(3n){background:var(--gold)}
+.bulb:nth-child(2n){background:#65bd88}
 
-.nav-arrow-outside.prev {
-    border-radius: 10px 0 0 10px;
+.mode-wrap{margin:0 0 18px}
+.mode-title{font-size:10px;font-weight:900;letter-spacing:.18em;color:var(--gold);margin-bottom:10px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:0 auto}
+.mode{
+  border:1px solid var(--line);border-radius:12px;padding:12px 4px;background:#ffffff0b;
+  color:var(--text);font-weight:900;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;
 }
+.mode:hover{border-color:var(--line-strong);background:#ffffff12}
+.mode.active{
+  background:linear-gradient(130deg,var(--gold),#fff0b7);color:#1b160d;border-color:transparent;
+  box-shadow:0 5px 18px #f3c66a22;
+}
+.mode:active{transform:scale(.97)}
 
-.nav-arrow-outside.next {
-    border-radius: 0 10px 10px 0;
+/* Голосование: очки 1..11 */
+.answer-area{margin-top:17px}
+.answer-heading{
+  display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;
+  font-size:10px;font-weight:900;letter-spacing:.13em;color:var(--gold);
 }
+.answer-heading span:last-child{color:var(--muted);font-weight:700;letter-spacing:0;text-transform:none}
+.vote-total{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:var(--muted);margin:0 0 12px;
+}
+.vote-total strong{color:var(--gold)}
+.vote-total.warn strong{color:var(--red)}
+.player-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.player-row{
+  display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;
+  border:1px solid var(--line);border-radius:14px;padding:10px 12px;
+  background:linear-gradient(145deg,#ffffff0d,#ffffff05);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:border-color .15s,background .15s;
+}
+.player-row.has-points{border-color:#65bd8870;background:#1d6b4c26}
+.player-name{font-weight:850;font-size:14px;overflow-wrap:anywhere}
+.point-buttons{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:200px}
+.point-btn{
+  min-width:26px;height:26px;padding:0 6px;border-radius:8px;border:1px solid var(--line);
+  background:#ffffff0b;color:var(--text);font-size:11px;font-weight:800;cursor:pointer;
+  transition:background .12s,border-color .12s,transform .12s;
+}
+.point-btn:hover:not(:disabled){border-color:var(--line-strong);background:#ffffff14}
+.point-btn.active{
+  background:linear-gradient(120deg,#f3c66a,#fff0b7);border-color:transparent;color:#1b160d;
+  box-shadow:0 3px 12px #f3c66a30;
+}
+.point-btn:disabled{opacity:.32;cursor:not-allowed}
+.point-btn:active:not(:disabled){transform:scale(.94)}
+.vote-footnote{font-size:10px;line-height:1.5;color:var(--muted);margin-top:4px}
+.tap-hint{display:flex;justify-content:space-between;gap:8px;color:#93a095;font-size:10px;letter-spacing:.04em;margin-top:12px}
 
-.nav-arrow-outside:hover {
-    background-color: #ffd633;
-    box-shadow: 0 0 15px rgba(255, 204, 0, 0.8);
+.stats{margin:22px 0 25px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.stat-row{
+  display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;
+  padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:#ffffff09;
 }
+.stat-rank{color:var(--gold);font-size:12px;font-weight:900}
+.stat-name{font-weight:850;font-size:14px}
+.stat-count{font-size:13px;color:var(--gold);font-weight:900}
+.stat-bar{height:4px;background:#ffffff15;border-radius:8px;overflow:hidden;margin-top:6px}
+.stat-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:8px}
+.stats-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:7px}
+.finish .primary{max-width:none;margin:0 auto}
+.stats-section-title{
+  font-size:11px;font-weight:950;letter-spacing:.16em;color:var(--gold);
+  text-align:left;margin:24px 0 9px;
+}
+.stats-section-sub{font-size:10px;color:var(--muted);text-align:left;margin:-3px 0 10px;line-height:1.45}
+.stats-block{display:flex;flex-direction:column;gap:8px;margin-bottom:15px}
 
-/* Обеспечиваем правильное отображение контента */
-.details-container {
-    position: relative;
-    width: 100%;
-    z-index: 1;
+@media(min-width:600px){.app{padding-left:34px;padding-right:34px}.question-card{min-height:390px}}
+@media(max-height:650px){
+  main{padding-top:16px;padding-bottom:10px}
+  .question-card{min-height:min(47svh,340px)}
+  .question{margin:22px 0}
 }
-
-.hero-content, .character-content, .artifact-content {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    width: 100%;
-    position: relative;
-}
-
-@media (max-width: 768px) {
-    .nav-arrows-outside {
-        left: -40px;
-        right: -40px;
-    }
-    
-    .nav-arrow-outside {
-        width: 40px;
-        font-size: 22px;
-    }
-}
-.close-button {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    background-color: #ffcc00;
-    color: #1a1a2e;
-    border: 2px solid #1a1a2e;
-    border-radius: 8px;
-    width: 40px;
-    height: 30px;
-    font-size: 18px;
-    font-weight: 900;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-    font-family: Arial, sans-serif;
-}
-
-.close-button:hover {
-    background-color: #ffd633;
-    transform: scale(1.05);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-}
-
-.close-button:active {
-    transform: scale(0.95);
+@media(max-width:420px){
+  .point-buttons{max-width:150px;gap:3px}
+  .point-btn{min-width:23px;height:23px;font-size:10px}
 }
 </style>
 </head>
-<body>
-    <div class="container">
-        <h1>Мыши в сугробе</h1>
-        
-   <h2>Герои</h2>
-<div class="heroes-container">
-    <!-- 1. Амьен -->
-    <div class="hero-frame" data-id="1">
-        <img src="https://lh3.googleusercontent.com/pw/AP1GczNeJ7YNEpW1kV-GgxBAILh1p_Ygc8Ln3dJRFV_oI0NVkXp3vHhG69nB2zM8583Daqcc1KDcMjl8ThpQ8w8Ta3mOa_avDgIpYr-gLL6Eh7kr0LhbWeWBhE88oQa9WNpivNB2fW4oxOIAnB4aXH1VYFGk=w400-h400-s-no-gm?authuser=0" alt="Амьен">
-        <div class="hero-name">Амьен</div>
-        <div class="hero-status status-alive">Жив</div>
+<body><div class="app">
+<header>
+  <div class="brand"><div class="brand-mark">❄</div> Новогодний спецвыпуск</div>
+  <div class="top-note">18+ · без сантиментов</div>
+</header>
+<div class="garland" aria-hidden="true"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
+<main>
+<section class="intro" id="intro">
+  <div class="eyebrow">Праздник к нам приходит. Кому-то — нет.</div>
+  <h1>БУЛЛИ<br><span>НГ.</span></h1>
+  <p class="intro-copy">200 вопросов — от безобидного новогоднего кринжа до такого, после чего общий чат придётся переименовать. Распределяйте очки между игроками за столом: всего 11 очков на вопрос. Дружба — временная, скриншоты — навсегда.</p>
+  <div class="mode-wrap">
+    <div class="mode-title">ВЫБЕРИ ДЛИНУ ИГРЫ</div>
+    <div class="modes" id="modes">
+      <button class="mode" data-count="25">25</button>
+      <button class="mode active" data-count="50">50</button>
+      <button class="mode" data-count="75">75</button>
+      <button class="mode" data-count="100">100</button>
+      <button class="mode" data-count="150">150</button>
+      <button class="mode" data-count="200">200</button>
     </div>
-    
-    <!-- 2. Брут -->
-    <div class="hero-frame" data-id="2">
-        <img src="https://lh3.googleusercontent.com/pw/AP1GczNSC6cxIrDmaRLBx83HRk6L1BC0OaZ6dj2vzOInoRFNvQ7Czb30RxXyQ-1oF21OLIJMSZGqxOq9xA48oeL_3ovMIgCTVndFtOEKjuFpRpoK2zKaPJFPQIZ8b37z7gFr2A8eDaJJAXEoojm0GFrtqFHW=w400-h400-s-no-gm?authuser=0" alt="Брут">
-        <div class="hero-name">Брут</div>
-        <div class="hero-status status-alive">Жив</div>
-    </div>
-    
-    <!-- 3. Влада -->
-    <div class="hero-frame" data-id="3">
-        <img src="https://lh3.googleusercontent.com/pw/AP1GczNKxOQmLd_qYfBGHp9pF7hNZ3JvXp2JFNKmfm0EXRIKCGjhj_sTOnWPR4hCuXcmW0k1kpFDUiMQXhGQWqmmc61dnU1eTQP3AMY63SmPh8skhLkKIk7eOUawAlYi6fMyPKr_luAQ__AJxWv-aBmknlhb=w500-h500-s-no-gm?authuser=0" alt="Влада">
-        <div class="hero-name">Влада</div>
-        <div class="hero-status status-alive">Жив</div>
-    </div>
-    
-    <!-- 4. Клиторал -->
-    <div class="hero-frame" data-id="4">
-        <img src="https://lh3.googleusercontent.com/pw/AP1GczOL5y6HvDXARJ6ShBWIxl75XzUYBNLFUEJRNAlNBqoLTV9vHuURO34a7Q3fl6I-JwwRwS3lGFIlPouu1UHsTzaTu9QGkkDRySGNDXnoqTDGqBqXznuiHM_1-z6riB3LKF5La-HguCDDsuvvnHm6vMIX=w719-h500-s-no-gm?authuser=0" alt="Клиторал">
-        <div class="hero-name">Клиторал</div>
-        <div class="hero-status status-dead">Мёртв</div>
-    </div>
-    
-    <!-- 5. Кристиан -->
-    <div class="hero-frame" data-id="5">
-        <img src="https://lh3.googleusercontent.com/pw/AP1GczN6BA0K41fNI1Sbv4izH-x_laV5qnt8FnKkA1PiqLVHwP8LeDHp6JOZ8kIpohuwpIOJWS8KUof178yopGBESDvOHMkeKshq4dMWmHCDDXZNamG2foNS7eejmzar5kTzV80pllH7PFL79dKMx7WVfEpK=w500-h500-s-no-gm?authuser=0" alt="Кристиан">
-        <div class="hero-name">Кристиан</div>
-        <div class="hero-status status-dead">Мёртв</div>
-    </div>
-    
-    <!-- 6. Пиф -->
-    <div class="hero-frame" data-id="6">
-        <img src="https://via.placeholder.com/120x150/7a7a7a/ffffff?text=Пиф" alt="Пиф">
-        <div class="hero-name">Пиф</div>
-        <div class="hero-status status-unknown">Неизвестен</div>
-    </div>
+  </div>
+  <button class="primary" id="startBtn">Начать игру <span aria-hidden="true">→</span></button>
 
-    <!-- 7. Хитрик -->
-    <div class="hero-frame" data-id="7">
-        <img src="https://lh3.googleusercontent.com/pw/AP1GczOE0KH7usQxitg9KMd3SlkcJnvFrp-3SUFGD4zrC5TsS7a81tqosXjwrHcYOZeBW3ufSFA_CVFR8tEK1hk-bz9NZXgUUCeGkt3N7TVIPJ_LY8hjNby2v-CdqWdFL8yUYq6yQmknX3BIYAwu8psSphov=w400-h400-s-no-gm?authuser=0" alt="Хитрик">
-        <div class="hero-name">Хитрик</div>
-        <div class="hero-status status-alive">Жив</div>
-    </div>
-    
-    <!-- 8. Шустрик -->
-    <div class="hero-frame" data-id="8">
-        <img src="https://lh3.googleusercontent.com/pw/AP1GczPSUTiH1RzkEa-op6LgCdki1nLEf-MLM2sbuiYAH7Hz1Tyfc_KlNBw5QcuTsvQt3HVAKEC1_Z72m0EqoBa0quWBcSlD0kgQvbH9WO3Kapj5VFiRIzzY2ch-WI4wKZSG-A2TlKMusd8R9o0I3zddWTnE=w500-h500-s-no-gm?authuser=0" alt="Шустрик">
-        <div class="hero-name">Шустрик</div>
-        <div class="hero-status status-dead">Мёртв</div>
-    </div>
+  <div class="rules">
+    Свайп вправо — предыдущий · влево — следующий<br>
+    Нажатие слева — предыдущий · справа — следующий<br>
+    На вопрос — 11 очков. Ставь от 1 до 11 любому игроку, но сумма не больше 11.
+  </div>
+</section>
+<section class="game" id="game" aria-live="polite">
+  <div class="progress-row">
+    <div class="counter">ВОПРОС <strong id="current">01</strong> <span style="color:#718075">/ <span id="totalCount">50</span></span></div>
+    <div class="counter" id="percent">2%</div>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <article class="question-card" id="card">
+    <div class="q-label">Кому достанется этот титул?</div>
+    <div class="question" id="question"></div>
+    <div class="card-bottom"><span id="cardNumber">КАРТОЧКА 001</span><span class="swipe-hint">← ЛЕВО: НАЗАД · ВПРАВО: ДАЛЬШЕ →</span></div>
+  </article>
+  <div class="answer-area">
+    <div class="answer-heading"><span>РАСПРЕДЕЛИ 11 ОЧКОВ</span><span id="voteProgress">0 / 11</span></div>
+    <div class="vote-total" id="voteTotal"><span>Осталось очков: <strong id="pointsLeft">11</strong></span><span>Сумма: <strong id="pointsSum">0</strong> / 11</span></div>
+    <div class="player-rows" id="playerRows"></div>
+    <div class="vote-footnote">Нажми цифру напротив игрока. Если лимит исчерпан — уменьши очки у кого-то другого.</div>
+  </div>
+  <div class="tap-hint">← нажми слева — назад <span>вперёд — нажми справа →</span></div>
+</section>
+<section class="finish" id="finish">
+  <div class="finish-icon">🥂</div><h2>ИТОГИ<br>БУЛЛИНГА</h2>
+  <p id="finishSummary"></p>
+  <div id="stats" class="stats"></div>
+  <button class="primary" id="againBtn">Сыграть ещё раз ↻</button>
+</section>
+</main><div class="footer">С новым годом. Держитесь друг за друга — или хотя бы подальше.</div>
 </div>
+<script>
+const originalQuestions = ["Кто продаст лучшего друга за место у камина, а потом ещё попросит доплатить за дрова?", "Кто на новогоднем корпоративе сольёт начальнику все секреты отдела, чтобы получить лишний выходной?", "Кто украдёт чужой подарок из-под ёлки и будет весь вечер возмущаться, что подарки нынче так себе?", "Кто оставит друзей в лесу без связи, потому что такси на всех выходит слишком дорого?", "Кто в новогоднюю ночь напишет бывшему, нынешнему и будущему одновременно — и перепутает чаты?", "Кто продаст семейную реликвию, чтобы оплатить отпуск, а родственникам скажет, что её забрал Дед Мороз?", "Кто на поминках первым спросит, можно ли забрать оставшийся алкоголь и контейнеры с едой?", "Кто заведёт роман с партнёром друга, а потом будет требовать от друга извинений за испорченную атмосферу?", "Кто создаст общий чат «Секретный Санта», чтобы вычислить, кто подарил ему самую дешёвую вещь, и публично устроить разбор?", "Кто сдаст друга полиции за украденную мандаринку, если за это пообещают скидку на коммуналку?", "Кто испортит чужую свадьбу, а потом выложит сторис о том, как токсично люди реагируют на его искренность?", "Кто будет годами занимать деньги у друзей, но на вопрос о долге присылать фото с Мальдив?", "Кто подменит подарок ребёнку на коробку с носками и скажет, что это урок благодарности?", "Кто специально испортит чужой отпуск, потому что сам не смог поехать?", "Кто на семейном застолье раскроет самый страшный секрет родственника ровно перед общим фото?", "Кто первым съест весь праздничный стол, а потом обвинит в обжорстве самого тихого гостя?", "Кто притворится бездомным родственником, чтобы поселиться у друга на праздники, и останется до майских?", "Кто устроит фальшивое расставание в новогоднюю ночь ради эффектного возвращения через десять минут?", "Кто сольёт компрометирующую переписку в общий чат и подпишет: «Ой, не туда»?", "Кто будет флиртовать с партнёром друга прямо за праздничным столом, прикрываясь конкурсом от ведущего?", "Кто украдёт деньги из общего бюджета на поездку, а потом предложит всем скинуться ещё раз?", "Кто подставит друга под увольнение, чтобы самому занять его место, и принесёт ему на прощание коробку конфет?", "Кто на Новый год пожелает всем счастья, а потом тайно сделает всё, чтобы у одного человека год не задался?", "Кто бросит друга в самый тяжёлый момент, потому что «у меня сейчас ресурс на нуле», а через час выложит фото с вечеринки?", "Кто заведёт тайный аккаунт, чтобы следить за всеми бывшими, их новыми партнёрами и даже их котами?", "Кто будет собирать деньги на общий подарок, положит их себе на карту и исчезнет до Старого Нового года?", "Кто придёт в гости без подарка, съест всё самое дорогое и унесёт с собой контейнер «на завтра»?", "Кто специально расскажет тостом историю, которая разрушит отношения двух людей за одним столом?", "Кто подменит безалкогольный напиток друга на самый крепкий, а потом назовёт его слабаком?", "Кто в компании заведёт рейтинг друзей по полезности и без колебаний покажет его всем?", "Кто продаст чужую личную историю таблоидам, если предложат оплатить ипотеку?", "Кто оставит друга платить за всех, потому что «у тебя же карта с кэшбэком»?", "Кто на корпоративе украдёт чужую премию из конверта и будет весь вечер говорить о командном духе?", "Кто поздравит бывшего с Новым годом сообщением, начинающимся с «Я всё ещё храню твои фото», — и отправит не тому человеку?", "Кто сдаст друга с потрохами ради победы в конкурсе, где приз — сертификат на 500 рублей?", "Кто специально испортит чужую репутацию, а потом первым предложит организовать человеку психологическую поддержку?", "Кто сделает вид, что забыл друга в аэропорту, потому что тот слишком долго собирался?", "Кто под Новый год объявит сбор на лечение питомца, а деньги потратит на праздничный образ?", "Кто будет годами портить всем праздники, а потом искренне удивляться, почему его перестали приглашать?", "Кто устроит скандал из-за подарка, который сам же тайно выбрал и заказал себе с чужой карты?", "Кто на семейном празднике начнёт делить наследство, пока все остальные ещё снимают верхнюю одежду?", "Кто переспит с человеком, который нравится другу, а утром скажет: «Ну ты же не обозначал бронь»?", "Кто сольёт чужие интимные секреты в тосте, потому что «все свои, чего стесняться»?", "Кто специально испортит сюрприз, потому что не выносит, когда внимание достаётся не ему?", "Кто в случае общей беды первым спасёт чемодан с вещами, а потом напишет друзьям: «Вы где?»", "Кто будет тайно радоваться чужим неудачам и каждый раз говорить: «Я же предупреждал»?", "Кто продаст друга за бесплатный столик в клубе, а потом назовёт это нетворкингом?", "Кто в старости перепишет всё имущество на случайного курьера, лишь бы насолить родственникам?", "Кто после этой игры первым начнёт выяснять, кто за него голосовал, и составит список врагов?", "Кто через год окажется в полном одиночестве, но будет рассказывать, что это осознанный выбор и все вокруг недостойны?", "Кто опоздает на новогодний ужин на два часа, а войдёт так, будто все остальные пришли слишком рано?", "Кто попросит включить фильм, уснёт через семь минут и будет громче всех возмущаться спойлерами?", "Кто съест последний кусок торта, оставленный «на всех», и оставит пустую коробку в холодильнике?", "Кто принесёт на вечеринку настолку, а потом испортит игру спором о правилах?", "Кто будет выбирать музыку полчаса, а потом включит тот же плейлист, что и в прошлом году?", "Кто забудет купить лёд, но привезёт три упаковки салфеток и будет считать себя спасителем вечера?", "Кто скажет «я только на часик», а уедет последним и заберёт чужой шарф?", "Кто весь вечер будет фотографировать еду, но ни разу не предложит помочь накрыть на стол?", "Кто начнёт генеральную уборку за десять минут до прихода гостей и запретит всем заходить домой?", "Кто купит всем одинаковые подарки, потому что не запомнил, кто есть кто?", "Кто перепутает даты и поздравит всех с наступающим Рождеством в феврале?", "Кто будет три часа выбирать доставку, а в итоге закажет пиццу, как всегда?", "Кто попросит поставить любимую песню и сам же будет жаловаться, что она слишком громкая?", "Кто принесёт салат без соли и назовёт это авторской кухней?", "Кто потеряет телефон, пока держит его в руке и светит фонариком?", "Кто первым предложит групповое фото, а потом попросит удалить все кадры, где он не идеален?", "Кто будет рассказывать один и тот же анекдот каждый Новый год, будто это премьера?", "Кто принесёт настольную игру и обидится, когда никто не захочет играть по его правилам?", "Кто заснёт до полуночи, а в 00:03 проснётся и спросит, почему никто не разбудил?", "Кто весь вечер будет говорить, что не голоден, а потом доест всё со стола?", "Кто купит гирлянду на 20 метров и обнаружит, что розетка находится в другом конце комнаты?", "Кто случайно отправит поздравление не в тот чат и сделает вид, что так и задумано?", "Кто будет выбирать подарок до последнего дня, а потом подарит сертификат в магазин, которого уже нет?", "Кто забудет текст тоста и начнёт импровизировать с историй про бывших?", "Кто будет спорить, когда ставить ёлку, хотя сам не собирается её наряжать?", "Кто купит мандарины на всю компанию и съест половину по дороге?", "Кто весь вечер будет искать пульт, сидя на нём?", "Кто пообещает всем прислать фотографии и исчезнет с ними навсегда?", "Кто будет громче всех считать секунды до полуночи и ошибётся на минуту?", "Кто придёт в свитере с оленями и будет требовать отдельную номинацию за образ?", "Кто поцелуется с двумя людьми за один вечер и назовёт это новогодним нетворкингом?", "Кто отправит пикантное фото не тому адресату, а потом обвинит автозамену и ретроградный Меркурий?", "Кто заведёт роман с Дедом Морозом на корпоративе, а Снегурочке скажет, что это была часть шоу?", "Кто будет флиртовать с бывшим друга прямо у ёлки, пока друг выбирает мандарины?", "Кто проснётся первого января рядом с человеком, чьё имя даже не спросил?", "Кто устроит тайное свидание в кладовке, пока остальные играют в «Крокодила»?", "Кто будет хвастаться количеством бывших, но не сможет вспомнить ни одного нормального расставания?", "Кто на корпоративе перепутает флирт с обслуживанием и попытается увести домой официанта?", "Кто заведёт аккаунт на сайте знакомств под чужим именем, чтобы проверить верность собственного партнёра?", "Кто предложит сыграть в «Правду или действие», а потом первым откажется отвечать на вопросы?", "Кто будет хранить интимные переписки всех бывших как семейный фотоархив?", "Кто напишет бывшему «скучаю», а через минуту отправит скриншот нынешнему партнёру с подписью «смотри, какой кринж»?", "Кто устроит тройничок по пьяни, а утром создаст общий чат для обсуждения логистики?", "Кто будет целоваться с человеком под омелой, даже если тот просто пришёл повесить гирлянду?", "Кто назовёт случайную интрижку судьбой, потому что вместе они выбрали одинаковый вкус чипсов?", "Кто на семейном застолье случайно назовёт нового партнёра именем бывшего и продолжит есть как ни в чём не бывало?", "Кто будет соблазнять человека ради доступа к его Netflix, а потом жаловаться на качество сериала?", "Кто отправит голосовое с эротическим подтекстом в рабочий чат и уволится раньше, чем его дослушают?", "Кто будет встречаться с двумя людьми из одной компании и искренне удивится, когда они сравнят расписания?", "Кто придумает целую легенду о богатом поклоннике, чтобы не объяснять, откуда у него новый телефон?", "Кто согласится на свидание ради бесплатного ужина, закажет самое дорогое и уйдёт до десерта?", "Кто будет флиртовать с ведущим, фотографом и барменом, а в конце вечера уедет один — на такси за чужой счёт?", "Кто случайно раскроет свои предпочтения в постели во время игры в ассоциации?", "Кто назовёт бывшего «ошибкой молодости», хотя сам до сих пор проверяет его сторис каждый час?", "Кто будет присылать бывшему поздравления с каждым праздником, включая День работника стекольной промышленности?", "Кто начнёт интимную переписку с человеком, который сидит за тем же столом, и забудет выключить уведомления?", "Кто будет встречаться с человеком только из-за его квартиры с панорамными окнами?", "Кто устроит сцену ревности из-за того, что партнёр поздравил с Новым годом собственного двоюродного брата?", "Кто заведёт роман с соседом по номеру в новогоднем отеле и попросит не включать это в отзыв?", "Кто после одной ночи вместе начнёт выбирать имена будущим детям и породу общей собаки?", "Кто будет рассказывать, что у него высокие стандарты, хотя последний роман начался с вопроса «у тебя есть зарядка»?", "Кто устроит свидание с бывшим, чтобы доказать, что давно его забыл, и уйдёт оттуда с новым совместным плейлистом?", "Кто будет использовать фразу «я не такой человек» непосредственно перед тем, как сделать именно это?", "Кто предложит обменяться подарками, а сам принесёт вещь, которую получил бесплатно на конференции?", "Кто тайно переспит с человеком из компании и на следующий день будет требовать от всех вести себя естественно?", "Кто устроит романтический жест на глазах у всех, а потом попросит друзей оплатить половину сюрприза?", "Кто в новогоднюю ночь поцелует не того человека, но решит, что исправлять ситуацию уже поздно?", "Кто заведёт отношения с бывшим друга и будет просить не портить ему праздник «старой драмой»?", "Кто назовёт себя секс-гуру после одного удачного свидания и начнёт раздавать советы всем подряд?", "Кто будет вести тайный список людей, с которыми «можно было бы замутить», и случайно покажет его компании?", "Кто оставит друга одного разбираться с пьяной дракой, а сам вернётся за забытым шарфом?", "Кто первым сдаст общий секрет, если за молчание не предложат бесплатный коктейль?", "Кто поздравит человека с повышением, зная, что сам только что отправил начальнику компромат на него?", "Кто подставит коллегу под сокращение, а на корпоративе подарит ему кружку «лучшая команда»?", "Кто тайно сольёт переписку друзей в общий чат и будет наблюдать за хаосом с попкорном?", "Кто попросит друга прикрыть его измену, а потом обвинит друга в разрушении отношений?", "Кто украдёт чужой чемодан в аэропорту, потому что его собственный «слишком похож»?", "Кто оставит компанию без денег на обратную дорогу, потому что потратил общий бюджет на VIP-зону?", "Кто на спор сдаст друга в самый неловкий момент и назовёт это командной работой?", "Кто продаст место друга за праздничным столом тому, кто принесёт бутылку подороже?", "Кто будет улыбаться человеку весь вечер, а потом отправит в чат голосовое с разбором его внешности?", "Кто первым предложит помощь, но только если рядом будет камера?", "Кто на похоронах будет торговаться за оставшуюся еду, пока остальные вспоминают усопшего?", "Кто использует чужую трагедию как повод собрать лайки и донаты на новый гардероб?", "Кто при пожарной тревоге первым проверит, успел ли он снять сторис?", "Кто обвинит друга в краже собственного подарка, чтобы не признаваться, что потерял его сам?", "Кто подделает скрин перевода и будет доказывать, что уже вернул долг?", "Кто на спор расскажет чужой самый болезненный секрет, а потом скажет, что это был просто юмор?", "Кто оставит друга отвечать за разбитую вещь, хотя сам её уронил?", "Кто сдаст компанию хозяину квартиры, чтобы самому не платить за ущерб после вечеринки?", "Кто будет специально портить настроение имениннику, потому что не любит быть не в центре внимания?", "Кто притворится волонтёром на благотворительном мероприятии, чтобы бесплатно поесть и унести декор?", "Кто присвоит себе чужую идею подарка и будет принимать комплименты за креативность?", "Кто попросит друга соврать его партнёру, а потом забудет предупредить, какую именно версию они придумали?", "Кто начнёт распространять слух о друге, а потом первым возмутится токсичностью сплетен?", "Кто ради победы в конкурсе заставит друга выглядеть полным идиотом перед всеми?", "Кто будет пользоваться гостеприимством друзей так долго, что ему начнут выставлять счёт за коммуналку?", "Кто оставит неприятный отзыв о бесплатном угощении, потому что не положили второй соус?", "Кто украдёт чужую идею новогоднего образа, а потом обвинит оригинал в копировании?", "Кто пообещает сохранить тайну и расскажет её уже по дороге домой?", "Кто будет дружить с человеком исключительно ради скидки, доступа к даче или поездок на машине?", "Кто устроит фальшивую ссору, чтобы проверить, кто из друзей встанет на его сторону?", "Кто подменит подпись на открытке, чтобы подарок выглядел как признание от другого человека?", "Кто испортит чужое предложение руки и сердца, потому что ему срочно понадобилось внимание?", "Кто на общем фото специально встанет перед самым низким человеком и ещё попросит переснять?", "Кто выложит неудачное фото друга с подписью «мой любимый красавчик» и откажется удалять?", "Кто первым начнёт делить вещи после расставания пары, хотя они ещё даже не расстались?", "Кто будет изображать лучшего друга на публике и игнорировать сообщения в личке месяцами?", "Кто подарит бывшему парный подарок, чтобы испортить его новые отношения?", "Кто станет причиной ссоры за столом, а потом уйдёт курить со словами «я не хочу в это вмешиваться»?", "Кто попытается украсть верхушку с городской ёлки, потому что дома «не хватает праздничного вайба»?", "Кто придёт на Новый год в костюме снеговика и будет требовать, чтобы его кормили через форточку?", "Кто закажет Деда Мороза на дом, а потом сам испугается звонка в дверь?", "Кто спрячет подарки так хорошо, что найдёт их только во время следующего ремонта?", "Кто попробует растопить снег в кастрюле, потому что закончилась вода для оливье?", "Кто устроит спор о правильном рецепте оливье и разорвёт дружбу из-за яблока в салате?", "Кто поедет за ёлкой и вернётся с пальмой, потому что «она была по акции»?", "Кто случайно отправит начальнику видео с корпоративным караоке и подпишет «это наш новый гимн»?", "Кто запустит фейерверк не в ту сторону и будет утверждать, что так и задумывалось?", "Кто перепутает подарочные пакеты и вручит бабушке набор для взрослых игр?", "Кто на спор съест двенадцать мандаринов подряд и потом будет винить во всём цитрусовую мафию?", "Кто принесёт на вечеринку искусственный снег и устроит в квартире локальную метель?", "Кто засунет телефон в морозилку, чтобы охладить его после перегрева от новогодних сторис?", "Кто будет пытаться вызвать такси на санях, потому что «в приложении же есть тариф комфорт»?", "Кто случайно отправит семейный чат в режим голосового чата и будет два часа вещать сам с собой?", "Кто выйдет за хлебом первого января и вернётся с новой причёской, татуировкой и незнакомой собакой?", "Кто решит приготовить домашний глинтвейн и случайно сварит компот с амбициями?", "Кто повесит на ёлку чеки, квитанции и список долгов вместо игрушек, назвав это арт-объектом?", "Кто перепутает хлопушки с конфетти для гендер-пати и устроит сюрприз без повода?", "Кто будет искать потерянную новогоднюю звезду, пока она всё это время лежит у него на голове?", "Кто встанет в очередь за бесплатной кашей на городском празднике и будет требовать добавку как ветеран мероприятия?", "Кто закажет домой снегурочку, а откроет дверь курьеру в костюме курицы?", "Кто притащит на вечеринку караоке-машину и не отдаст микрофон до утра?", "Кто решит украсить кота гирляндой и удивится, что кот против праздничной эстетики?", "Кто устроит фотосессию с мандаринами, а потом съест реквизит и попросит вернуть предоплату?", "Кто будет искать в интернете, как правильно загадывать желание, и в итоге пропустит бой курантов?", "Кто весь вечер будет объяснять, что не верит в приметы, но всё равно не сядет на угол стола?", "Кто поставит будильник на 23:59, чтобы не пропустить Новый год, и проспит до третьего января?", "Кто подарит всем по одной картофелине, объяснив, что это символ стабильности и достатка?", "Кто придумает конкурс, в котором сам же победит, потому что заранее спрятал ответы?", "Кто решит украсить подъезд и случайно заклеит гирляндой кнопку домофона?", "Кто будет доедать оливье из контейнера в общественном транспорте и предлагать попробовать соседям?", "Кто в январе продолжит здороваться с людьми фразой «с наступившим», даже в конце месяца?", "Кто напишет письмо Деду Морозу с требованием вернуть деньги за прошлогодний подарок?", "Кто сделает вид, что знает слова гимна, и будет уверенно подпевать не в той тональности?", "Кто возьмёт домой чужую новогоднюю композицию из ресторана, потому что «она всё равно уже отработала»?", "Кто устроит домашний квест, а сам забудет, где спрятал главный приз?", "Кто в новогоднем обмене подарками вытянет собственное имя и попытается выдать это за знак судьбы?", "Кто поставит ёлку в марте и будет говорить, что у него просто длинный праздничный сезон?", "Кто будет доедать праздничные салаты на завтрак, обед и ужин, пока не начнёт видеть оливье во сне?"];
 
-<!-- Герой 1 - Амьен -->
-<div id="hero-details-1" class="hero-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-hero">‹</button>
-            <button class="nav-arrow-outside next next-hero">›</button>
-        </div>
-        <div class="hero-content">
-            <div class="hero-image">
-                <img src="https://lh3.googleusercontent.com/pw/AP1GczNeJ7YNEpW1kV-GgxBAILh1p_Ygc8Ln3dJRFV_oI0NVkXp3vHhG69nB2zM8583Daqcc1KDcMjl8ThpQ8w8Ta3mOa_avDgIpYr-gLL6Eh7kr0LhbWeWBhE88oQa9WNpivNB2fW4oxOIAnB4aXH1VYFGk=w400-h400-s-no-gm?authuser=0" alt="Амьен">
-            </div>
-            <div class="hero-description">
-                <h3>Амьен</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Варвар с внешностью барда, чья судьба полна противоречий. Похищенный в детстве во время набега, он был воспитан вождем варваров как собственный сын, научившись быть безжалостным воином и искусным манипулятором.</p>
-                <p>Узнав правду о своем происхождении в 14 лет, он сбежал и два года скитался в поисках себя. Однако суровая школа жизни взяла верх - Амьен принял свою природу и вернулся к приёмному отцу, чтобы полностью посвятить себя ремеслу варвара.</p>
-            </div>
-        </div>
-    </div>
-</div>
+const players = ["Алина","Тимур","Ралина","Алёна","Данил","Роман","Анастасия","Павел","Олеся","Алексей","Вячеслав"];
+const TOTAL_POINTS = 11;
 
-<!-- Герой 2 - Брут -->
-<div id="hero-details-2" class="hero-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-hero">‹</button>
-            <button class="nav-arrow-outside next next-hero">›</button>
-        </div>
-        <div class="hero-content">
-            <div class="hero-image">
-                <img src="https://lh3.googleusercontent.com/pw/AP1GczNSC6cxIrDmaRLBx83HRk6L1BC0OaZ6dj2vzOInoRFNvQ7Czb30RxXyQ-1oF21OLIJMSZGqxOq9xA48oeL_3ovMIgCTVndFtOEKjuFpRpoK2zKaPJFPQIZ8b37z7gFr2A8eDaJJAXEoojm0GFrtqFHW=w400-h400-s-no-gm?authuser=0" alt="Брут">
-            </div>
-            <div class="hero-description">
-                <h3>Брут</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Воин благородных кровей, поступивший на службу к королю. Однако его истинная личность и цель - прикрытие. Является агентом Тайного Мышиного Общества, внедренный в высшие эшелоны власти. Об этом стало известно другим персонажам после появления в сюжете Авантюрина.</p>
-                <p>Внешне он спокоен и деликатен, но внутри движим тщеславием и жаждой признания.</p>
-                <p>Все это дополняется его элегантным и запоминающимся образом: Брут всегда носит шляпу и не расстается с рапирой, подчеркивая свой статус и скрытую опасность.</p>
-            </div>
-        </div>
-    </div>
-</div>
+let questions = [...originalQuestions], index = 0, selectedCount = 50;
+let votes = {}; // votes[questionIndex] = { playerName: points }
+const intro=document.getElementById('intro'),game=document.getElementById('game'),finish=document.getElementById('finish');
+const questionEl=document.getElementById('question'),currentEl=document.getElementById('current'),cardNumber=document.getElementById('cardNumber');
+const totalCount=document.getElementById('totalCount');
+const progressBar=document.getElementById('progressBar'),percent=document.getElementById('percent'),card=document.getElementById('card');
+const playerRows=document.getElementById('playerRows');
+const pointsLeftEl=document.getElementById('pointsLeft');
+const pointsSumEl=document.getElementById('pointsSum');
+const voteTotalEl=document.getElementById('voteTotal');
+const voteProgress=document.getElementById('voteProgress');
 
-<!-- Герой 3 - Влада -->
-<div id="hero-details-3" class="hero-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-hero">‹</button>
-            <button class="nav-arrow-outside next next-hero">›</button>
-        </div>
-        <div class="hero-content">
-            <div class="hero-image">
-                <img src="https://lh3.googleusercontent.com/pw/AP1GczNKxOQmLd_qYfBGHp9pF7hNZ3JvXp2JFNKmfm0EXRIKCGjhj_sTOnWPR4hCuXcmW0k1kpFDUiMQXhGQWqmmc61dnU1eTQP3AMY63SmPh8skhLkKIk7eOUawAlYi6fMyPKr_luAQ__AJxWv-aBmknlhb=w500-h500-s-no-gm?authuser=0" alt="Влада">
-            </div>
-            <div class="hero-description">
-                <h3>Влада</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Чародейка, которая доказала, что если очень захотеть, то можно не только в космос полететь, но и с дьяволом договориться. Родная семья её не любила за отсутствие магических талантов, и, чтобы исправить эту несправедливость, она заключила контракт с силами зла.</p>
-                <p>Реакция родителей на её новый статус чернокнижницы была настолько негативной, что девушке пришлось... ну, вы знаете, решить семейный вопрос раз и навсегда. Теперь она свободна и живёт со своим потусторонним покровителем.</p>
-                <p>Её главная цель - собирать «неупокоенные души» в качестве платы по контракту. Местное кладбище уже не удовлетворяет её аппетиты, и теперь Влада мечтает о большем - например, о гигантском поле битвы, где можно будет собрать щедрый «урожай» душ. Несмотря на милую внешность (маленький рост, длинные чёрные волосы) и веселый нрав, она злопамятна и совершенно ёбнута, что делает её идеальным партнёром для приключений сомнительной нравственности.</p>
-            </div>
-        </div>
-    </div>
-</div>
+function shuffle(list){
+  const a=[...list];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+document.querySelectorAll('.mode').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedCount=Number(btn.dataset.count);
+  });
+});
+function showGame(){
+  questions=shuffle(originalQuestions).slice(0,selectedCount);
+  totalCount.textContent=String(selectedCount);
+  index=0;votes={};
+  intro.classList.add('hidden');
+  finish.classList.remove('active');
+  game.classList.add('active');
+  render();
+}
+function render(){
+  const n=index+1;
+  questionEl.textContent=questions[index];
+  currentEl.textContent=String(n).padStart(3,'0');
+  cardNumber.textContent=`КАРТОЧКА ${String(n).padStart(3,'0')}`;
+  const p=n/questions.length*100;
+  progressBar.style.width=`${p}%`;percent.textContent=`${Math.round(p)}%`;
+  if(!votes[index])votes[index]={};
+  renderVoting();
+}
+function getSum(ballot){
+  return players.reduce((s,p)=>s+(Number(ballot[p])||0),0);
+}
+function renderVoting(){
+  const ballot=votes[index]||{};
+  const sum=getSum(ballot);
+  const left=TOTAL_POINTS-sum;
 
-<!-- Герой 4 - Клиторал -->
-<div id="hero-details-4" class="hero-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-hero">‹</button>
-            <button class="nav-arrow-outside next next-hero">›</button>
-        </div>
-        <div class="hero-content">
-            <div class="hero-image">
-                <img src="https://lh3.googleusercontent.com/pw/AP1GczOL5y6HvDXARJ6ShBWIxl75XzUYBNLFUEJRNAlNBqoLTV9vHuURO34a7Q3fl6I-JwwRwS3lGFIlPouu1UHsTzaTu9QGkkDRySGNDXnoqTDGqBqXznuiHM_1-z6riB3LKF5La-HguCDDsuvvnHm6vMIX=w719-h500-s-no-gm?authuser=0" alt="Клиторал">
-            </div>
-            <div class="hero-description">
-                <h3>Клиторал</h3>
-                <p><strong>Статус:</strong> Мёртв</p>
-                <p>Варвар с бурным прошлым и тяжелым характером, выросший в уличных Дербышках и прошедший мышеловку. Он был вспыльчив и агрессивен. Однако его буйный нрав мгновенно сменялся неслыханной разговорчивостью, стоило ему затянуться сигарой и выпить кока-колы.</p>
-                <p>Изначально примкнув к ордену с целью наживы, он кардинально сменил мотивацию, обнаружив королевские склады с сигарами и колой. Его новой целью стала защита этого рая, что в конечном итоге привело к его героической гибели, защищая Алису.</p>
-            </div>
-        </div>
-    </div>
-</div>
+  voteProgress.textContent=`${sum} / ${TOTAL_POINTS}`;
+  pointsLeftEl.textContent=String(left);
+  pointsSumEl.textContent=String(sum);
+  voteTotalEl.classList.toggle('warn',left<0);
 
-<!-- Герой 5 - Кристиан -->
-<div id="hero-details-5" class="hero-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-hero">‹</button>
-            <button class="nav-arrow-outside next next-hero">›</button>
-        </div>
-        <div class="hero-content">
-            <div class="hero-image">
-                <img src="https://lh3.googleusercontent.com/pw/AP1GczN6BA0K41fNI1Sbv4izH-x_laV5qnt8FnKkA1PiqLVHwP8LeDHp6JOZ8kIpohuwpIOJWS8KUof178yopGBESDvOHMkeKshq4dMWmHCDDXZNamG2foNS7eejmzar5kTzV80pllH7PFL79dKMx7WVfEpK=w500-h500-s-no-gm?authuser=0" alt="Кристиан">
-            </div>
-            <div class="hero-description">
-                <h3>Кристиан</h3>
-                <p><strong>Статус:</strong> Мёртв</p>
-                <p>Кристиан невероятно собран и методичен. Он никогда не действует импульсивно, предпочитая холодный расчёт. К другим он вежлив, но за этой вежливостью — абсолютное недоверие, пока он сам не изучит человека досконально.</p>
-                <p>Убийство для него — искусство. Его интересует не просто расправа, а безупречная, эстетичная работа. Неаккуратность, вроде обгоревшего трупа, приводит его в отчаяние, а идеальное дело он отмечает тихой, гордой меткой мастера.</p>
-                <p>Погиб, будучи запертым в трюме Амьеном, использовав внутри Луч Смерти. Теперь его дух стал устрашением нового неназванного корабля, привязанным к матче, как Иисус Хвостос к кресту.</p>
-            </div>
-        </div>
-    </div>
-</div>
+  playerRows.innerHTML='';
+  players.forEach(player=>{
+    const row=document.createElement('div');
+    row.className='player-row'+(ballot[player]?' has-points':'');
 
-<!-- Герой 6 - Пиф -->
-<div id="hero-details-6" class="hero-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-hero">‹</button>
-            <button class="nav-arrow-outside next next-hero">›</button>
-        </div>
-        <div class="hero-content">
-            <div class="hero-image">
-                <img src="https://via.placeholder.com/400x500/7a7a7a/ffffff?text=Пиф" alt="Пиф">
-            </div>
-            <div class="hero-description">
-                <h3>Пиф</h3>
-                <p><strong>Статус:</strong> Неизвестен</p>
-            </div>
-        </div>
-    </div>
-</div>
+    const name=document.createElement('div');
+    name.className='player-name';
+    name.textContent=player;
 
-<!-- Герой 7 - Хитрик -->
-<div id="hero-details-7" class="hero-details"> <!-- Исправлен ID -->
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-hero">‹</button>
-            <button class="nav-arrow-outside next next-hero">›</button>
-        </div>
-        <div class="hero-content">
-            <div class="hero-image">
-                <img src="https://lh3.googleusercontent.com/pw/AP1GczOE0KH7usQxitg9KMd3SlkcJnvFrp-3SUFGD4zrC5TsS7a81tqosXjwrHcYOZeBW3ufSFA_CVFR8tEK1hk-bz9NZXgUUCeGkt3N7TVIPJ_LY8hjNby2v-CdqWdFL8yUYq6yQmknX3BIYAwu8psSphov=w400-h400-s-no-gm?authuser=0" alt="Хитрик">
-            </div>
-            <div class="hero-description">
-                <h3>Хитрик</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Хитрик — редкая крыса из мира будущего, бывший талантливый IT-специалист. Неудачный эксперимент с машиной времени забросил его в средневековый мир мышей. Обладая знаниями и спокойным аналитическим складом ума, он быстро нашёл своё место, помогая местным жителям и создавая простейшие «технологические» решения из подручных средств.</p>
-                <p>В отличие от своего более открытого брата Шустрика, Хитрик — интроверт и тактик, предпочитающий тень и хитрость прямому конфликту. Сейчас он находится в активных поисках пропавшего брата и параллельно разбирается в тайнах нового мира, опираясь на разум, скрытность и врождённую сообразительность.</p>
-            </div>
-        </div>
-    </div>
-</div>
-        
-<!-- Герой 8 - Шустрик -->
-<div id="hero-details-8" class="hero-details"> <!-- Исправлен ID -->
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-hero">‹</button>
-            <button class="nav-arrow-outside next next-hero">›</button>
-        </div>
-        <div class="hero-content">
-            <div class="hero-image">
-                <img src="https://lh3.googleusercontent.com/pw/AP1GczPSUTiH1RzkEa-op6LgCdki1nLEf-MLM2sbuiYAH7Hz1Tyfc_KlNBw5QcuTsvQt3HVAKEC1_Z72m0EqoBa0quWBcSlD0kgQvbH9WO3Kapj5VFiRIzzY2ch-WI4wKZSG-A2TlKMusd8R9o0I3zddWTnE=w500-h500-s-no-gm?authuser=0" alt="Шустрик">
-            </div>
-            <div class="hero-description">
-                <h3>Шустрик</h3>
-                <p><strong>Статус:</strong> Мёртв</p>
-                <p>Был редкой крыской в мире мышей, что делало его особенно узнаваемым. Талантливый IT-специалист из будущего, случайно попавший в средневековый мир мышей благодаря машине времени. Обладая знаниями о технологиях, он быстро заслужил расположение местного Короля, создавая для него различные изобретения.</p>
-                <p>Со временем крысюк осознал, что хочет помогать не только правителю, но и простым жителям, что создало конфликт интересов. Его любознательность и коммуникабельность помогли ему обрести верных друзей среди местных жителей.</p>
-                <p>Гибель Шустрика наступила от рук Кристиана, который обезглавил крысюка в то время, когда он под гипнозом печенек катался на качельках.</p>
-            </div>
-        </div>
-    </div>
-</div>
-        
-        <h2>Персонажи</h2>
-<div class="characters-container">
-    <!-- Авантюрин -->
-    <div class="character-frame" data-id="1">
-        <img src="https://via.placeholder.com/120x150/4a8a4a/ffffff?text=Авантюрин" alt="Авантюрин">
-        <div class="character-name">Авантюрин</div>
-        <div class="character-status status-alive">Жив</div>
-    </div>
-    
-    <!-- Агат -->
-    <div class="character-frame" data-id="2">
-        <img src="https://via.placeholder.com/120x150/7a8a4a/ffffff?text=Агат" alt="Агат">
-        <div class="character-name">Агат</div>
-        <div class="character-status status-alive">Жив</div>
-    </div>
-    
-    <!-- Алиса -->
-    <div class="character-frame" data-id="3">
-        <img src="https://via.placeholder.com/120x150/8a6a4a/ffffff?text=Алиса" alt="Алиса">
-        <div class="character-name">Алиса</div>
-        <div class="character-status status-unknown">Неизвестен</div>
-    </div>
-    
-    <!-- Бен -->
-    <div class="character-frame" data-id="4">
-        <img src="https://via.placeholder.com/120x150/4a6a8a/ffffff?text=Бен" alt="Бен">
-        <div class="character-name">Бен</div>
-        <div class="character-status status-alive">Жив</div>
-    </div>
+    const btns=document.createElement('div');
+    btns.className='point-buttons';
+    for(let v=1;v<=TOTAL_POINTS;v++){
+      const b=document.createElement('button');
+      b.type='button';
+      b.className='point-btn'+(ballot[player]===v?' active':'');
+      b.textContent=String(v);
+      b.setAttribute('aria-pressed',ballot[player]===v?'true':'false');
+      // Кнопку нельзя нажать, если с текущим значением сумма превысит лимит
+      const wouldBeSum = sum - (Number(ballot[player])||0) + v;
+      if(!ballot[player] && wouldBeSum>TOTAL_POINTS) b.disabled=true;
+      if(ballot[player] && wouldBeSum>TOTAL_POINTS) b.disabled=true;
+      b.addEventListener('click',()=>{
+        const cur=Number(votes[index][player])||0;
+        if(cur===v){ // снять выбор
+          delete votes[index][player];
+        }else{
+          const s=getSum(votes[index]);
+          const newSum=s-cur+v;
+          if(newSum>TOTAL_POINTS)return;
+          votes[index][player]=v;
+        }
+        renderVoting();
+        if(navigator.vibrate)navigator.vibrate(8);
+      });
+      btns.appendChild(b);
+    }
 
-    <!-- Друг 1 шт -->
-    <div class="character-frame" data-id="5">
-        <img src="https://lh3.googleusercontent.com/pw/AP1GczMQP3KnPCCDY-1TdJ0yAgNYxB4hAFvKuWcMmmMXS_4Ntrj0tXVO4p-tuSxFUJ8PAgvwjk5tpMpfbCgPqSCjQjdUiXojf_LaFAqDySgDuNSTRO1I20TyaD_8OT9WwgunfCE1E8gdYvjYBNDw3eLm1RUX=w953-h953-s-no-gm?authuser=0" alt="Друг 1 шт">
-        <div class="character-name">Друг 1 шт</div>
-        <div class="character-status status-alive">Жив</div>
-    </div>
-    
-    <!-- Жан -->
-    <div class="character-frame" data-id="6">
-        <img src="https://via.placeholder.com/120x150/8a4a4a/ffffff?text=Жан" alt="Жан">
-        <div class="character-name">Жан</div>
-        <div class="character-status status-unknown">Неизвестен</div>
-    </div>
-    
-    <!-- Руби -->
-<div class="character-frame" data-id="7">
-    <img src="https://via.placeholder.com/120x150/8a4a7a/ffffff?text=Руби" alt="Руби">
-    <div class="character-name">Руби</div>
-    <div class="character-status status-alive">Жив</div>
-</div>
-    
-    <!-- Сапфир -->
-    <div class="character-frame" data-id="8">
-        <img src="https://via.placeholder.com/120x150/4a4a6a/ffffff?text=Сапфир" alt="Сапфир">
-        <div class="character-name">Сапфир</div>
-        <div class="character-status status-alive">Жив</div>
-    </div>
-    
-    <!-- Толик -->
-    <div class="character-frame" data-id="9">
-        <img src="https://via.placeholder.com/120x150/4a4a8a/ffffff?text=Толик" alt="Толик">
-        <div class="character-name">Толик</div>
-        <div class="character-status status-alive">Жив</div>
-    </div>
-    
-    <!-- Топаз -->
-    <div class="character-frame" data-id="10">
-        <img src="https://via.placeholder.com/120x150/8a8a4a/ffffff?text=Топаз" alt="Топаз">
-        <div class="character-name">Топаз</div>
-        <div class="character-status status-alive">Жив</div>
-    </div>
-    
-    <!-- Циркон -->
-    <div class="character-frame" data-id="11">
-        <img src="https://via.placeholder.com/120x150/8a8a6a/ffffff?text=Циркон" alt="Циркон">
-        <div class="character-name">Циркон</div>
-        <div class="character-status status-alive">Жив</div>
-    </div>
-    
-    <!-- Элиот -->
-    <div class="character-frame" data-id="12">
-        <img src="https://via.placeholder.com/120x150/6a4a8a/ffffff?text=Элиот" alt="Элиот">
-        <div class="character-name">Элиот</div>
-        <div class="character-status status-alive">Жив</div>
-    </div>
-    
-    <!-- Эми -->
-    <div class="character-frame" data-id="13">
-        <img src="https://lh3.googleusercontent.com/pw/AP1GczOU7DjVK_VgntSVUUktsHcP3Nykdc9CXkmxCOFKdXhsQq2AUGBZcAUShU1qtnL7mZOQZAGK2Pns9mvDoiWrk9JHY1rc6khVLMSWVIPBKuygyqkX38f6lStStBLpIHeSfbxV1skxGOxKVxGGqkjQ06AC=w715-h953-s-no-gm?authuser=0" alt="Эми">
-        <div class="character-name">Эми</div>
-        <div class="character-status status-playing">Играет</div>
-    </div>
-    
-    <!-- Неизвестный персонаж 8 (Мечник) -->
-    <div class="character-frame" data-id="14">
-        <img src="https://via.placeholder.com/120x150/4a8a4a/ffffff?text=Мечник" alt="Мечник">
-        <div class="character-name">Мечник</div>
-        <div class="character-status status-alive">Жив</div>
-    </div>
-    
-    <!-- Неизвестный персонаж 9 (Заказчик) -->
-    <div class="character-frame" data-id="15">
-        <img src="https://via.placeholder.com/120x150/4a8a4a/ffffff?text=Заказчик" alt="Заказчик">
-        <div class="character-name">Заказчик</div>
-        <div class="character-status status-alive">Жив</div>
-    </div>
-</div>
+    row.append(name,btns);
+    playerRows.appendChild(row);
+  });
+}
+function next(){
+  if(index===questions.length-1){showStats();return;}
+  index++;
+  render();
+  if(navigator.vibrate)navigator.vibrate(12);
+}
+function prev(){
+  if(index>0){
+    index--;
+    render();
+    if(navigator.vibrate)navigator.vibrate(8);
+  }
+}
+function showStats(){
+  game.classList.remove('active');finish.classList.add('active');
+  const points=Object.fromEntries(players.map(p=>[p,0]));
+  const wins=Object.fromEntries(players.map(p=>[p,0]));
+  let totalDistributed=0, completedQuestions=0, maxPossible=0;
 
-<!-- Персонаж 1 - Авантюрин -->
-<div id="character-details-1" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/4a8a4a/ffffff?text=Авантюрин" alt="Авантюрин">
-            </div>
-            <div class="character-description">
-                <h3>Авантюрин</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Капитан Бриллиантовой Лапки</p>
-                <p>Вызывает впечатление активной, но слегка рассеянной мышии, но пользуется большим уважением в команде, за счёт чего - пока неизвестно.</p>
-                <p>Является основателем Тайного Мышинного Общества.</p>
-            </div>
-        </div>
-    </div>
-</div>
+  questions.forEach((q,qIndex)=>{
+    const ballot=votes[qIndex]||{};
+    const tally=Object.fromEntries(players.map(p=>[p,0]));
+    players.forEach(p=>{
+      const v=Number(ballot[p])||0;
+      points[p]+=v; tally[p]+=v; totalDistributed+=v;
+    });
+    const qSum=getSum(ballot);
+    if(qSum>0)completedQuestions++;
+    maxPossible+=TOTAL_POINTS;
+    const high=Math.max(0,...Object.values(tally));
+    if(high>0)players.forEach(player=>{if(tally[player]===high)wins[player]++;});
+  });
 
-<!-- Персонаж 2 - Агат -->
-<div id="character-details-2" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/7a8a4a/ffffff?text=Агат" alt="Агат">
-            </div>
-            <div class="character-description">
-                <h3>Агат</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Кок на Бриллиантовой лапке, с деревянной ногой, которую он не стесняется использовать в воспитательных целях.</p>
-                <p>Обладает скверным характером.</p>
-                <p>Может приготовить деликатес из чего угодно, даже если на вид и запах оно больше похоже на говно скунса.</p>
-            </div>
-        </div>
-    </div>
-</div>
+  const missing=maxPossible-totalDistributed;
+  document.getElementById('finishSummary').textContent=
+    `Вопросов: ${questions.length}. Распределено очков: ${totalDistributed} из ${maxPossible}. Не распределено: ${missing}. Вопросов хотя бы с одним очком: ${completedQuestions}. Победа в вопросе присуждается всем, кто набрал максимум очков (при ничьей — каждому лидеру).`;
 
-<!-- Персонаж 3 - Алиса -->
-<div id="character-details-3" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/8a6a4a/ffffff?text=Алиса" alt="Алиса">
-            </div>
-            <div class="character-description">
-                <h3>Алиса</h3>
-                <p><strong>Статус:</strong> Неизвестен</p>
-                <p>Загадочная чародейка, встреченная Владой в подземельях замка Северного Королевства.</p>
-                <p>Не проявляет враждебности.</p>
-                <p>Незнакома с группой.</p>
-            </div>
-        </div>
-    </div>
-</div>
+  const stats=document.getElementById('stats');stats.innerHTML='';
+  function addRanking(title,subtitle,values,unit){
+    const heading=document.createElement('div');heading.className='stats-section-title';heading.textContent=title;stats.appendChild(heading);
+    const sub=document.createElement('div');sub.className='stats-section-sub';sub.textContent=subtitle;stats.appendChild(sub);
+    const block=document.createElement('div');block.className='stats-block';stats.appendChild(block);
+    const ranked=players.map((name,order)=>({name,value:values[name],order})).sort((a,b)=>b.value-a.value||a.order-b.order);
+    const max=Math.max(1,...ranked.map(x=>x.value));
+    ranked.forEach((item,i)=>{
+      const row=document.createElement('div');row.className='stat-row';
+      const rank=document.createElement('div');rank.className='stat-rank';rank.textContent=String(i+1).padStart(2,'0');
+      const info=document.createElement('div');
+      const name=document.createElement('div');name.className='stat-name';name.textContent=item.name;
+      const bar=document.createElement('div');bar.className='stat-bar';
+      const fill=document.createElement('i');fill.style.width=(item.value/max*100)+'%';bar.appendChild(fill);
+      info.append(name,bar);
+      const count=document.createElement('div');count.className='stat-count';count.textContent=`${item.value} ${unit}`;
+      row.append(rank,info,count);block.appendChild(row);
+    });
+  }
+  addRanking('1. ОБЩЕЕ КОЛИЧЕСТВО ОЧКОВ','Каждое очко, отданное игроку, суммируется по всем вопросам.',points,'очк.');
+  addRanking('2. ОБЩЕЕ КОЛИЧЕСТВО ПОБЕД','Победа за вопрос — максимум очков. При равенстве победа засчитывается всем лидерам.',wins,'поб.');
+}
+document.getElementById('startBtn').addEventListener('click',showGame);
+document.getElementById('againBtn').addEventListener('click',()=>{
+  intro.classList.remove('hidden');
+  finish.classList.remove('active');
+  game.classList.remove('active');
+});
 
-<!-- Персонаж 4 - Бен -->
-<div id="character-details-4" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/4a6a8a/ffffff?text=Бен" alt="Бен">
-            </div>
-            <div class="character-description">
-                <h3>Бен</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Это Бен</p>
-            </div>
-        </div>
-    </div>
-</div>
-
- <!-- Персонаж 5 - Друг 1 шт -->
-<div id="character-details-5" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://lh3.googleusercontent.com/pw/AP1GczMQP3KnPCCDY-1TdJ0yAgNYxB4hAFvKuWcMmmMXS_4Ntrj0tXVO4p-tuSxFUJ8PAgvwjk5tpMpfbCgPqSCjQjdUiXojf_LaFAqDySgDuNSTRO1I20TyaD_8OT9WwgunfCE1E8gdYvjYBNDw3eLm1RUX=w953-h953-s-no-gm?authuser=0" alt="Друг 1 шт">
-            </div>
-            <div class="character-description">
-                <h3>Друг 1 шт</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Маленький мышонок, который раньше работал в цирковом шатре. Был приручён Амьеном, который дал ему такое необычное имя.</p>
-                <p>После того как Амьен попал внутрь энергетического шара, он обрёл уникальную способность понимать речь мышонка, в то время как остальные персонажи слышат лишь обычное пищание.</p>
-                <p>Верный спутник и тайный советчик Амьена, чьи мысли и наблюдения стали доступны только ему.</p>
-            </div>
-        </div>
-    </div>
-</div>       
-
-<!-- Персонаж 6 - Жан -->
-<div id="character-details-6" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/8a4a4a/ffffff?text=Жан" alt="Жан">
-            </div>
-            <div class="character-description">
-                <h3>Жан</h3>
-                <p><strong>Статус:</strong> Неизвестен</p>
-                <p>Жрец неизвестного Бога, встреченный героями в подземельях замка Северного Королевства.</p>
-                <p>Происхождение и силы - загадка.</p>
-                <p>Настроен на свержение власти демона, отправил героев на задание по поиску артефактов. Знает достаточно, говорит мало, почему - непонятно.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Персонаж 7 - Руби -->
-<div id="character-details-7" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/8a4a7a/ffffff?text=Руби" alt="Руби">
-            </div>
-            <div class="character-description">
-                <h3>Руби</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Сестра Эми, навигатор / рулевой Бриллиантовой Лапки.</p>
-                <p>Пользуется огнестрельным оружием, является самым преданным членом экипажа.</p>
-                <p>Активна и слегка язвительна.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Персонаж 8 - Сапфир -->
-<div id="character-details-8" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/4a4a6a/ffffff?text=Сапфир" alt="Сапфир">
-            </div>
-            <div class="character-description">
-                <h3>Сапфир</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Девушка-бард, встреченная впервые во Вдуплостане с ледяным ожерельем.</p>
-                <p>В данный момент по неизвестной причине состоит в команде Бриллиантовой лапки.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Персонаж 9 - Толик -->
-<div id="character-details-9" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/4a4a8a/ffffff?text=Толик" alt="Толик">
-            </div>
-            <div class="character-description">
-                <h3>Толик</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Демон, захвативший власть в Северном Королевстве, расширяющий его границы, поедая членов королевской семьи.</p>
-                <p>Является покровителем Влады, крайне сомнительной личностью и не шибко уважает своих родителей (как минимум, за выбор имени).</p>
-                <p>Уровень сил неизвестен, в первом столкновении он был способен спокойно разобраться с вашей группой, но кто знает, как поменялся и поменяется в дальнейшем баланс сил.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Персонаж 10 - Топаз -->
-<div id="character-details-10" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/8a8a4a/ffffff?text=Топаз" alt="Топаз">
-            </div>
-            <div class="character-description">
-                <h3>Топаз</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Правая рука Авантюрина.</p>
-                <p>Боцман, обладающий непонятными астральными силами.</p>
-                <p>Молчаливый и отстранённый мышчина.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Персонаж 11 - Циркон -->
-<div id="character-details-11" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/8a8a6a/ffffff?text=Циркон" alt="Циркон">
-            </div>
-            <div class="character-description">
-                <h3>Циркон</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Волшебник, археолог и, в целом, мозг команды Бриллиантовой лапки.</p>
-                <p>Замечен за особой привязанностью к  какой-то непонятной книге.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Персонаж 12 - Элиот -->
-<div id="character-details-12" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/6a4a8a/ffffff?text=Элиот" alt="Элиот">
-            </div>
-            <div class="character-description">
-                <h3>Элиот</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Лекарь-отшельник-пастух жуков оленей, встреченный на Острове Сердца</p>
-                <p>Желает найти лекарство "от кристаллизации".</p>
-                <p>Изгнан из своей деревни за то, что батя наделал говна.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Персонаж 13 - Эми -->
-<div id="character-details-13" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://lh3.googleusercontent.com/pw/AP1GczOU7DjVK_VgntSVUUktsHcP3Nykdc9CXkmxCOFKdXhsQq2AUGBZcAUShU1qtnL7mZOQZAGK2Pns9mvDoiWrk9JHY1rc6khVLMSWVIPBKuygyqkX38f6lStStBLpIHeSfbxV1skxGOxKVxGGqkjQ06AC=w715-h953-s-no-gm?authuser=0" alt="Эми">
-            </div>
-            <div class="character-description">
-                <h3>Эми</h3>
-                <p><strong>Статус:</strong> Играет</p>
-                <p>Сестра Руби, картограф Бриллиантовой лапки.</p>
-                <p>Пользуется огнестрельным оружием, является самым преданным членом экипажа.</p>
-                <p>Спокойная и тихая, по крайней мере так кажется.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Персонаж 14 - Мечник -->
-<div id="character-details-14" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/4a8a4a/ffffff?text=Мечник" alt="Мечник">
-            </div>
-            <div class="character-description">
-                <h3>Мечник</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Мечник с ебанистически длинной катаной и серебряной шёрсткой.</p>
-                <p>Был встречен в Мидгаре за разрубанием роботов с одного взмаха и за непонятными делами в ходе теракта.</p>
-                <p>В районе шеи татуировка "Чёрного Пламени".</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Персонаж 15 - Заказчик -->
-<div id="character-details-15" class="character-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-character">‹</button>
-            <button class="nav-arrow-outside next next-character">›</button>
-        </div>
-        <div class="character-content">
-            <div class="character-image">
-                <img src="https://via.placeholder.com/400x500/4a8a4a/ffffff?text=Заказчик" alt="Заказчик">
-            </div>
-            <div class="character-description">
-                <h3>Заказчик</h3>
-                <p><strong>Статус:</strong> Жив</p>
-                <p>Заказчик Реликта Гроз, встреченный в Мидгаре.</p>
-                <p>Вооружён двумя клинками на цепях и ебанутым ЧСВ, трезвым замечен не был.</p>
-                <p>На плече татуировка "Чёрного Пламени".</p>
-            </div>
-        </div>
-    </div>
-</div>
-        
-        <h2>Артефакты</h2>
-<div class="artifacts-container">
-    <!-- Бриллиантовая Лапка -->
-    <div class="artifact-frame" data-id="1">
-        <img src="https://via.placeholder.com/120x150/cc66ff/ffffff?text=Лапка" alt="Бриллиантовая Лапка">
-        <div class="artifact-name">Бриллиантовая Лапка</div>
-    </div>
-    
-    <!-- Лотос Льда -->
-    <div class="artifact-frame" data-id="2">
-        <img src="https://via.placeholder.com/120x150/66ccff/ffffff?text=Лотос" alt="Лотос Льда">
-        <div class="artifact-name">Лотос Льда</div>
-    </div>
-    
-    <!-- Огненный кинжал -->
-    <div class="artifact-frame" data-id="3">
-        <img src="https://via.placeholder.com/120x150/ff6666/ffffff?text=Кинжал" alt="Огненный кинжал">
-        <div class="artifact-name">Огненный кинжал</div>
-    </div>
-</div>
-
-<!-- Артефакт 1 - Бриллиантовая Лапка -->
-<div id="artifact-details-1" class="artifact-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-artifact">‹</button>
-            <button class="nav-arrow-outside next next-artifact">›</button>
-        </div>
-        <div class="artifact-content">
-            <div class="artifact-image">
-                <img src="https://via.placeholder.com/400x500/cc66ff/ffffff?text=Бриллиантовая+Лапка" alt="Бриллиантовая Лапка">
-            </div>
-            <div class="artifact-description">
-                <h3>Бриллиантовая Лапка</h3>
-                <p>Корабль, капитаном которого является Авантюрин</p>
-                <p>Была подожжена Кристианом на глазах у Бена, что привело к её затоплению.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Артефакт 2 - Лотос Льда -->
-<div id="artifact-details-2" class="artifact-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-artifact">‹</button>
-            <button class="nav-arrow-outside next next-artifact">›</button>
-        </div>
-        <div class="artifact-content">
-            <div class="artifact-image">
-                <img src="https://via.placeholder.com/400x500/66ccff/ffffff?text=Лотос+Льда" alt="Лотос Льда">
-            </div>
-            <div class="artifact-description">
-                <h3>Лотос Льда</h3>
-                <p>Артефакт, собираемый из нескольких частей, являющейся частью для некого могучего артефакта, который пытался создать Жан для свержения Толика.</p>
-                <p>Точные силы и возможности пока неизвестны.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Артефакт 3 - Огненный кинжал -->
-<div id="artifact-details-3" class="artifact-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-artifact">‹</button>
-            <button class="nav-arrow-outside next next-artifact">›</button>
-        </div>
-        <div class="artifact-content">
-            <div class="artifact-image">
-                <img src="https://via.placeholder.com/400x500/ff6666/ffffff?text=Огненный+кинжал" alt="Огненный кинжал">
-            </div>
-            <div class="artifact-description">
-                <h3>Огненный кинжал</h3>
-                <p>Филигранно спизжен у Толика.</p>
-                <p>Служит для создания артефактов против него, полный потенциал ещё не раскрыт.</p>
-                <p>Можно усилять и даже без этого спокойно расплавляет металлические решётки.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<h2>Территории</h2>
-<div class="artifacts-container">
-    <!-- Вдуплостан -->
-    <div class="artifact-frame" data-id="4">
-        <img src="https://via.placeholder.com/120x150/cc9966/ffffff?text=Вдуплостан" alt="Вдуплостан">
-        <div class="artifact-name">Вдуплостан</div>
-    </div>
-    
-    <!-- Мидгар -->
-    <div class="artifact-frame" data-id="5">
-        <img src="https://via.placeholder.com/120x150/66cc66/ffffff?text=Мидгар" alt="Мидгар">
-        <div class="artifact-name">Мидгар</div>
-    </div>
-    
-    <!-- Шагающая гора -->
-    <div class="artifact-frame" data-id="6">
-        <img src="https://via.placeholder.com/120x150/9966cc/ffffff?text=Гора" alt="Шагающая гора">
-        <div class="artifact-name">Шагающая гора</div>
-    </div>
-</div>
-
-<!-- Территория 1 - Вдуплостан -->
-<div id="artifact-details-4" class="artifact-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-artifact">‹</button>
-            <button class="nav-arrow-outside next next-artifact">›</button>
-        </div>
-        <div class="artifact-content">
-            <div class="artifact-image">
-                <img src="https://via.placeholder.com/400x500/cc9966/ffffff?text=Вдуплостан" alt="Вдуплостан">
-            </div>
-            <div class="artifact-description">
-                <h3>Вдуплостан</h3>
-                <p>Деревня варваров, родом из которой Амьен.</p>
-                <p>Известна низким количеством женщин и высоким количеством Савеличей.</p>
-                <p>Здесь в баре в ходе "концерта" была добыта сердцевина Лотоса и сожжён один Савелич.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Территория 2 - Мидгар -->
-<div id="artifact-details-5" class="artifact-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-artifact">‹</button>
-            <button class="nav-arrow-outside next next-artifact">›</button>
-        </div>
-        <div class="artifact-content">
-            <div class="artifact-image">
-                <img src="https://via.placeholder.com/400x500/66cc66/ffffff?text=Мидгар" alt="Мидгар">
-            </div>
-            <div class="artifact-description">
-                <h3>Мидгар</h3>
-                <p>Столица западного Королевства.</p>
-                <p>Невероятно технологичный город, работающий на силе Реликта Гроз.</p>
-                <p>Здесь была найдена корона - венец Лотоса Льда и устроен ебучий теракт с освобождением реликта.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Территория 3 - Шагающая гора -->
-<div id="artifact-details-6" class="artifact-details">
-    <div class="details-container">
-        <button class="close-button">×</button>
-        <div class="nav-arrows-outside">
-            <button class="nav-arrow-outside prev prev-artifact">‹</button>
-            <button class="nav-arrow-outside next next-artifact">›</button>
-        </div>
-        <div class="artifact-content">
-            <div class="artifact-image">
-                <img src="https://via.placeholder.com/400x500/9966cc/ffffff?text=Шагающая+гора" alt="Шагающая гора">
-            </div>
-            <div class="artifact-description">
-                <h3>Шагающая гора</h3>
-                <p>Некая перемещающая гора где-то на Востоке.</p>
-                <p>Говорят, что местные травы обладают удивительными свойствами.</p>
-            </div>
-        </div>
-    </div>
-</div>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Обработчики для героев
-            const heroFrames = document.querySelectorAll('.hero-frame');
-            const heroDetails = document.querySelectorAll('.hero-details');
-            
-            heroFrames.forEach(frame => {
-                frame.addEventListener('click', function() {
-                    const heroId = this.getAttribute('data-id');
-                    
-                    // Убираем выделение со всех героев
-                    heroFrames.forEach(f => f.classList.remove('selected'));
-                    // Выделяем выбранного героя
-                    this.classList.add('selected');
-                    
-                    // Скрываем все описания героев
-                    heroDetails.forEach(detail => {
-                        detail.classList.remove('active');
-                    });
-                    
-                    // Показываем выбранное описание
-                    const selectedDetail = document.getElementById(`hero-details-${heroId}`);
-                    if (selectedDetail) {
-                        selectedDetail.classList.add('active');
-                    }
-                });
-            });
-            
-            // Обработчики для персонажей
-            const characterFrames = document.querySelectorAll('.character-frame');
-            const characterDetails = document.querySelectorAll('.character-details');
-            
-            characterFrames.forEach(frame => {
-                frame.addEventListener('click', function() {
-                    const characterId = this.getAttribute('data-id');
-                    
-                    // Убираем выделение со всех персонажей
-                    characterFrames.forEach(f => f.classList.remove('selected'));
-                    // Выделяем выбранного персонажа
-                    this.classList.add('selected');
-                    
-                    // Скрываем все описания персонажей
-                    characterDetails.forEach(detail => {
-                        detail.classList.remove('active');
-                    });
-                    
-                    // Показываем выбранное описание
-                    const selectedDetail = document.getElementById(`character-details-${characterId}`);
-                    if (selectedDetail) {
-                        selectedDetail.classList.add('active');
-                    }
-                });
-            });
-            
-            // Обработчики для артефактов
-            const artifactFrames = document.querySelectorAll('.artifact-frame');
-            const artifactDetails = document.querySelectorAll('.artifact-details');
-            
-            artifactFrames.forEach(frame => {
-                frame.addEventListener('click', function() {
-                    const artifactId = this.getAttribute('data-id');
-                    
-                    // Убираем выделение со всех артефактов
-                    artifactFrames.forEach(f => f.classList.remove('selected'));
-                    // Выделяем выбранный артефакт
-                    this.classList.add('selected');
-                    
-                    // Скрываем все описания артефактов
-                    artifactDetails.forEach(detail => {
-                        detail.classList.remove('active');
-                    });
-                    
-                    // Показываем выбранное описание
-                    const selectedDetail = document.getElementById(`artifact-details-${artifactId}`);
-                    if (selectedDetail) {
-                        selectedDetail.classList.add('active');
-                    }
-                });
-            });
-            
-            // Функции для навигации стрелками
-            function navigate(direction, type) {
-                const frames = document.querySelectorAll(`.${type}-frame`);
-                const details = document.querySelectorAll(`.${type}-details`);
-                
-                // Находим активный элемент
-                let activeIndex = -1;
-                frames.forEach((frame, index) => {
-                    if (frame.classList.contains('selected')) {
-                        activeIndex = index;
-                    }
-                });
-                
-                if (activeIndex === -1) return;
-                
-                // Вычисляем следующий/предыдущий индекс с зацикливанием
-                let newIndex;
-                if (direction === 'next') {
-                    newIndex = (activeIndex + 1) % frames.length;
-                } else {
-                    newIndex = (activeIndex - 1 + frames.length) % frames.length;
-                }
-                
-                // Снимаем выделение со всех элементов
-                frames.forEach(frame => frame.classList.remove('selected'));
-                details.forEach(detail => detail.classList.remove('active'));
-                
-                // Выделяем новый элемент
-                frames[newIndex].classList.add('selected');
-                
-                // Показываем детали нового элемента
-                const newId = frames[newIndex].getAttribute('data-id');
-                const newDetail = document.getElementById(`${type}-details-${newId}`);
-                if (newDetail) {
-                    newDetail.classList.add('active');
-                }
-            }
-            
- // Обработчики для стрелок героев
-        document.querySelectorAll('.prev-hero').forEach(arrow => {
-            arrow.addEventListener('click', () => navigate('prev', 'hero'));
-        });
-
-        document.querySelectorAll('.next-hero').forEach(arrow => {
-            arrow.addEventListener('click', () => navigate('next', 'hero'));
-        });
-
-        document.querySelectorAll('.prev-character').forEach(arrow => {
-            arrow.addEventListener('click', () => navigate('prev', 'character'));
-        });
-
-        document.querySelectorAll('.next-character').forEach(arrow => {
-            arrow.addEventListener('click', () => navigate('next', 'character'));
-        });
-
-        document.querySelectorAll('.prev-artifact').forEach(arrow => {
-            arrow.addEventListener('click', () => navigate('prev', 'artifact'));
-        });
-
-        document.querySelectorAll('.next-artifact').forEach(arrow => {
-            arrow.addEventListener('click', () => navigate('next', 'artifact'));
-        });
-
-        // ↓ ДОБАВЬТЕ ЗДЕСЬ - ВНУТРИ DOMContentLoaded ↓
-        // Обработчики для кнопок закрытия
-        document.querySelectorAll('.close-button').forEach(button => {
-            button.addEventListener('click', function() {
-                const detailsContainer = this.closest('.hero-details, .character-details, .artifact-details');
-                if (detailsContainer) {
-                    detailsContainer.classList.remove('active');
-                }
-                
-                const type = detailsContainer.classList[0].replace('-details', '');
-                const frames = document.querySelectorAll(`.${type}-frame`);
-                frames.forEach(frame => frame.classList.remove('selected'));
-            });
-        });
-
-        // Также можно закрывать по клику вне области описания
-        document.addEventListener('click', function(event) {
-            if (event.target.classList.contains('hero-details') || 
-                event.target.classList.contains('character-details') || 
-                event.target.classList.contains('artifact-details')) {
-                const detailsContainer = event.target;
-                detailsContainer.classList.remove('active');
-                
-                const type = detailsContainer.classList[0].replace('-details', '');
-                const frames = document.querySelectorAll(`.${type}-frame`);
-                frames.forEach(frame => frame.classList.remove('selected'));
-            }
-        });
-
-        // Закрытие по клавише ESC
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                document.querySelectorAll('.hero-details.active, .character-details.active, .artifact-details.active').forEach(details => {
-                    details.classList.remove('active');
-                    const type = details.classList[0].replace('-details', '');
-                    const frames = document.querySelectorAll(`.${type}-frame`);
-                    frames.forEach(frame => frame.classList.remove('selected'));
-                });
-            }
-        });
-    }); // ← ЭТО закрывающая скобка от DOMContentLoaded
-</script>
-</body>
-</html>
+let startX=0,startY=0,pointerDown=false,moved=false;
+card.addEventListener('pointerdown',e=>{pointerDown=true;moved=false;startX=e.clientX;startY=e.clientY;},{passive:true});
+card.addEventListener('pointerup',e=>{
+  if(!pointerDown)return;pointerDown=false;
+  const dx=e.clientX-startX,dy=e.clientY-startY;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){
+    moved=true;
+    if(dx>0)prev();else next();
+  } else if(Math.abs(dx)<12&&Math.abs(dy)<12){
+    const rect=card.getBoundingClientRect();
+    if(e.clientX<rect.left+rect.width/2)prev();else next();
+  }
+},{passive:true});
+card.addEventListener('pointercancel',()=>{pointerDown=false;},{passive:true});
+</script></body></html>

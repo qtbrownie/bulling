@@ -135,27 +135,14 @@ h1 span{color:var(--red)}
   position:relative;font-size:clamp(25px,6.2vw,42px);line-height:1.16;
   letter-spacing:-.045em;font-weight:900;margin:34px 0;overflow-wrap:anywhere;
 }
-.point-buttons{
-  display:grid;
-  grid-template-columns:repeat(5, 1fr);
-  gap:4px;
-  justify-content:flex-end;
-  max-width:170px;
-  width:100%;
+.card-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  color:var(--muted);font-size:10px;letter-spacing:.07em;text-transform:uppercase;position:relative;
 }
-.point-btn{
-  width:100%;
-  height:26px;
-  padding:0;
-  border-radius:8px;
-  border:1px solid var(--line);
-  background:#ffffff0b;
-  color:var(--text);
-  font-size:11px;
-  font-weight:800;
-  cursor:pointer;
-  transition:background .12s,border-color .12s,transform .12s;
-}
+.swipe-hint{white-space:nowrap}
+
+.finish{
+  text-align:center;border:1px solid var(--line);border-radius:26px;padding:35px 24px;
   background:linear-gradient(145deg,#ffffff16,#ffffff06);
   box-shadow:0 24px 80px #0006,inset 0 1px 0 rgba(255,255,255,.08);
 }
@@ -189,15 +176,16 @@ h1 span{color:var(--red)}
 }
 .mode:active{transform:scale(.97)}
 
-/* Голосование: очки 1..10 */
+/* Голосование: очки 1..10, 5 кнопок в ряд */
 .answer-area{margin-top:17px}
 .answer-heading{
   display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;
   font-size:10px;font-weight:900;letter-spacing:.13em;color:var(--gold);
 }
-@media(max-width:420px){
-  .point-buttons{max-width:145px;gap:3px}
-  .point-btn{height:23px;font-size:10px}
+.answer-heading span:last-child{color:var(--muted);font-weight:700;letter-spacing:0;text-transform:none}
+.vote-total{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:var(--muted);margin:0 0 12px;
 }
 .vote-total strong{color:var(--gold)}
 .vote-total.warn strong{color:var(--red)}
@@ -220,10 +208,23 @@ h1 span{color:var(--red)}
   50%{transform:translateY(-2px)}
   100%{transform:translateY(0)}
 }
-.point-buttons{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:200px}
+.point-buttons{
+  display:grid;
+  grid-template-columns:repeat(5, 26px);
+  gap:4px;
+  justify-content:flex-end;
+}
 .point-btn{
-  min-width:26px;height:26px;padding:0 6px;border-radius:8px;border:1px solid var(--line);
-  background:#ffffff0b;color:var(--text);font-size:11px;font-weight:800;cursor:pointer;
+  width:26px;
+  height:26px;
+  padding:0;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:#ffffff0b;
+  color:var(--text);
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
   transition:background .12s,border-color .12s,transform .12s;
 }
 .point-btn:hover:not(:disabled){border-color:var(--line-strong);background:#ffffff14}
@@ -262,8 +263,15 @@ h1 span{color:var(--red)}
   .question{margin:22px 0}
 }
 @media(max-width:420px){
-  .point-buttons{max-width:150px;gap:3px}
-  .point-btn{min-width:23px;height:23px;font-size:10px}
+  .point-buttons{
+    grid-template-columns:repeat(5, 23px);
+    gap:3px;
+  }
+  .point-btn{
+    width:23px;
+    height:23px;
+    font-size:10px;
+  }
 }
 </style>
 </head>
@@ -371,8 +379,8 @@ function showGame(){
   totalCount.textContent=String(selectedCount);
   index=0;votes={};
   assignAvatars();
-  intro.classList.add('hidden'); // Скрываем вводный экран
-  intro.style.display='none';    // и убираем из потока
+  intro.classList.add('hidden');
+  intro.style.display='none';
   finish.classList.remove('active');
   game.classList.add('active');
   render();
@@ -407,14 +415,14 @@ function renderVoting(){
 
     const name=document.createElement('div');
     name.className='player-name';
-    
+
     const avatar = document.createElement('span');
     avatar.className = 'player-avatar';
     avatar.textContent = playerAvatars[player];
-    
+
     const nameText = document.createElement('span');
     nameText.textContent = player;
-    
+
     name.append(avatar, nameText);
 
     const btns=document.createElement('div');
@@ -425,7 +433,6 @@ function renderVoting(){
       b.className='point-btn'+(ballot[player]===v?' active':'');
       b.textContent=String(v);
       b.setAttribute('aria-pressed',ballot[player]===v?'true':'false');
-      // Проверка: сумма не больше 11 и на игрока не больше 10
       const wouldBeSum = sum - (Number(ballot[player])||0) + v;
       if(!ballot[player] && wouldBeSum>TOTAL_POINTS) b.disabled=true;
       if(ballot[player] && wouldBeSum>TOTAL_POINTS) b.disabled=true;
@@ -498,16 +505,16 @@ function showStats(){
       const rank=document.createElement('div');rank.className='stat-rank';rank.textContent=String(i+1).padStart(2,'0');
       const info=document.createElement('div');
       const nameEl=document.createElement('div');nameEl.className='stat-name';
-      
+
       const avatar = document.createElement('span');
       avatar.className = 'player-avatar';
       avatar.textContent = playerAvatars[item.name];
-      
+
       const nameText = document.createElement('span');
       nameText.textContent = item.name;
-      
+
       nameEl.append(avatar, nameText);
-      
+
       const bar=document.createElement('div');bar.className='stat-bar';
       const fill=document.createElement('i');fill.style.width=(item.value/max*100)+'%';bar.appendChild(fill);
       info.append(nameEl,bar);
@@ -520,7 +527,6 @@ function showStats(){
 }
 document.getElementById('startBtn').addEventListener('click',showGame);
 document.getElementById('againBtn').addEventListener('click',()=>{
-  // Возвращаем интро и убираем игровые экраны
   intro.style.display='block';
   intro.classList.remove('hidden');
   finish.classList.remove('active');

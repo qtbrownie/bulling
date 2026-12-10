@@ -68,7 +68,7 @@ header{display:flex;align-items:center;justify-content:center;gap:12px;text-alig
 main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:34px 0 22px}
 .intro,.game,.finish{width:100%}
 .intro{text-align:center}
-.intro .mode-wrap,.intro .primary,.intro .rules{margin-left:auto;margin-right:auto}
+.intro .mode-wrap,.intro .primary,.intro .rules,.intro .game-mode-wrap{margin-left:auto;margin-right:auto}
 .eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
 h1{font-size:clamp(58px,14vw,108px);line-height:.83;letter-spacing:-.08em;margin:0;font-weight:1000;text-shadow:0 8px 35px #0008}
 h1 span{color:var(--red)}
@@ -177,6 +177,22 @@ h1 span{color:var(--red)}
 .mode.active{background:linear-gradient(130deg,var(--gold),#fff0b7);color:#1b160d;border-color:transparent;box-shadow:0 5px 18px #f3c66a22}
 .mode:active{transform:scale(.97)}
 
+/* Выбор игрового режима */
+.game-mode-wrap{margin:0 0 18px}
+.game-mode-title{font-size:10px;font-weight:900;letter-spacing:.18em;color:var(--gold);margin-bottom:10px}
+.game-modes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:360px;margin:0 auto}
+.game-mode{
+  border:1px solid var(--line);border-radius:12px;padding:14px 8px;background:#ffffff0b;
+  color:var(--text);cursor:pointer;transition:background .15s,border-color .15s,transform .15s;
+  display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:900;
+}
+.game-mode .gm-icon{font-size:18px}
+.game-mode .gm-name{font-size:12px}
+.game-mode .gm-sub{font-size:9px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.game-mode.active{background:linear-gradient(130deg,var(--gold),#fff0b7);color:#1b160d;border-color:transparent;box-shadow:0 5px 18px #f3c66a22}
+.game-mode.active .gm-sub{color:#5a4a1e}
+.game-mode:active{transform:scale(.97)}
+
 /* Голосование */
 .answer-area{margin-top:17px}
 .answer-heading{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:10px;font-weight:900;letter-spacing:.13em;color:var(--gold)}
@@ -211,6 +227,18 @@ h1 span{color:var(--red)}
 .vote-actions .next:hover{box-shadow:0 12px 30px #f3c66a33}
 .vote-actions .next:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3);box-shadow:none}
 .vote-actions button:active{transform:scale(.97)}
+
+/* Свайп-кнопки для режима "Свайпы" */
+.swipe-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.swipe-actions button{flex:1;min-width:140px;border-radius:12px;padding:12px 14px;font-weight:900;font-size:12px;cursor:pointer;letter-spacing:.05em;transition:transform .12s,background .15s,border-color .15s}
+.swipe-actions .back{border:1px solid var(--line);background:#ffffff08;color:var(--text)}
+.swipe-actions .back:hover{background:#ffffff14;border-color:var(--line-strong)}
+.swipe-actions .forward{border:1px solid #f3c66a55;background:linear-gradient(100deg,#f3c66a,#fff0b7);color:#1b160d;box-shadow:0 8px 24px #f3c66a22}
+.swipe-actions .forward:hover{box-shadow:0 12px 30px #f3c66a33}
+.swipe-actions button:active{transform:scale(.97)}
+
+/* Скрытие блоков по режиму */
+.hidden-by-mode{display:none !important}
 
 .stats{margin:22px 0 25px;text-align:left;display:flex;flex-direction:column;gap:8px}
 .stat-row{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:#ffffff09}
@@ -273,7 +301,24 @@ h1 span{color:var(--red)}
 <section class="intro" id="intro">
   <div class="eyebrow">Праздник к нам приходит. Кому-то — нет.</div>
   <h1>БУЛЛИ<br><span>НГ.</span></h1>
-  <p class="intro-copy">200 вопросов — от безобидного новогоднего кринжа до такого, после чего общий чат придётся переименовать. Распределяйте очки между игроками за столом: всего 11 очков на вопрос, но одному игроку можно дать не больше 10. Дружба — временная, скриншоты — навсегда.</p>
+  <p class="intro-copy">200 вопросов — от безобидного новогоднего кринжа до такого, после чего общий чат придётся переименовать. Выберите режим игры: только свайпы или распределение очков. Дружба — временная, скриншоты — навсегда.</p>
+
+  <div class="game-mode-wrap">
+    <div class="game-mode-title">ВЫБЕРИ РЕЖИМ</div>
+    <div class="game-modes" id="gameModes">
+      <button class="game-mode active" data-mode="swipe">
+        <span class="gm-icon">👈👉</span>
+        <span class="gm-name">Свайпы</span>
+        <span class="gm-sub">листай вопросы</span>
+      </button>
+      <button class="game-mode" data-mode="vote">
+        <span class="gm-icon">🗳️</span>
+        <span class="gm-name">Голосование</span>
+        <span class="gm-sub">11 очков на вопрос</span>
+      </button>
+    </div>
+  </div>
+
   <div class="mode-wrap">
     <div class="mode-title">ВЫБЕРИ ДЛИНУ ИГРЫ</div>
     <div class="modes" id="modes">
@@ -287,9 +332,8 @@ h1 span{color:var(--red)}
   </div>
   <button class="primary" id="startBtn">Начать игру <span aria-hidden="true">→</span></button>
   <div class="rules">
-    Свайп вправо — предыдущий · влево — следующий<br>
-    Нажатие слева — предыдущий · справа — следующий<br>
-    На вопрос — 11 очков. Ставь от 1 до 10 любому игроку (но не больше 10 одному).
+    <b>Свайпы:</b> вправо — предыдущий, влево — следующий. Или тап по левой/правой половине карточки.<br>
+    <b>Голосование:</b> 11 очков на вопрос, одному игроку не больше 10. Переход — кнопкой «Следующий вопрос».
   </div>
 </section>
 <section class="game" id="game" aria-live="polite">
@@ -301,10 +345,12 @@ h1 span{color:var(--red)}
   <article class="question-card" id="card">
     <div class="q-label">Кому достанется этот титул?</div>
     <div class="question" id="question"></div>
-    <div class="card-bottom"><span id="cardNumber">КАРТОЧКА 001</span><span class="swipe-hint">← ЛЕВО: НАЗАД · ВПРАВО: ДАЛЬШЕ →</span></div>
+    <div class="card-bottom"><span id="cardNumber">КАРТОЧКА 001</span><span class="swipe-hint" id="swipeHint">← ЛЕВО: НАЗАД · ВПРАВО: ДАЛЬШЕ →</span></div>
   </article>
   <div class="mini-board" id="miniBoard"></div>
-  <div class="answer-area">
+
+  <!-- Блок голосования -->
+  <div class="answer-area" id="voteArea">
     <div class="answer-heading"><span>РАСПРЕДЕЛИ 11 ОЧКОВ</span><span id="voteProgress">0 / 11</span></div>
     <div class="vote-total" id="voteTotal"><span>Осталось очков: <strong id="pointsLeft">11</strong></span><span>Сумма: <strong id="pointsSum">0</strong> / 11</span></div>
     <div class="player-rows" id="playerRows"></div>
@@ -314,7 +360,14 @@ h1 span{color:var(--red)}
       <button class="next" id="nextBtn" type="button">Следующий вопрос →</button>
     </div>
   </div>
-  <div class="tap-hint">← нажми слева — назад <span>вперёд — нажми справа →</span></div>
+
+  <!-- Блок свайпов -->
+  <div class="swipe-actions" id="swipeArea">
+    <button class="back" id="prevBtn" type="button">← Назад</button>
+    <button class="forward" id="swipeNextBtn" type="button">Дальше →</button>
+  </div>
+
+  <div class="tap-hint" id="tapHint">← нажми слева — назад <span>вперёд — нажми справа →</span></div>
 </section>
 <section class="finish" id="finish">
   <div class="finish-icon">🥂</div><h2>ИТОГИ<br>БУЛЛИНГА</h2>
@@ -338,15 +391,20 @@ h1 span{color:var(--red)}
 <div class="modal-backdrop" id="helpModal">
   <div class="modal-card" role="dialog" aria-modal="true">
     <h3>Правила и управление</h3>
+    <p><b>Режим «Свайпы»:</b></p>
     <ul>
-      <li>На каждый вопрос — <b>11 очков</b>.</li>
-      <li>Одному игроку можно дать не больше <b>10</b>.</li>
-      <li>Сумма всех очков на вопрос не может превысить <b>11</b>.</li>
-      <li>Нажми на цифру, чтобы поставить очки; повторное нажатие — снимает.</li>
-      <li>«Сбросить очки» очищает все очки текущего вопроса.</li>
-      <li>«Следующий вопрос» активен, когда распределено хотя бы 1 очко.</li>
+      <li>Свайп вправо — предыдущий вопрос, влево — следующий.</li>
+      <li>Тап по левой половине карточки — назад, по правой — вперёд.</li>
+      <li>Голосование отключено. Подходит для игры «на выбывание».</li>
     </ul>
-    <p><b>Навигация:</b> свайп вправо — предыдущий, влево — следующий. Или тап по левой/правой половине карточки.</p>
+    <p><b>Режим «Голосование»:</b></p>
+    <ul>
+      <li>На каждый вопрос — 11 очков.</li>
+      <li>Одному игроку можно дать не больше 10.</li>
+      <li>Сумма всех очков не может превысить 11.</li>
+      <li>Нажми на цифру, чтобы поставить очки; повторное нажатие — снимает.</li>
+      <li>Свайпы отключены. Переход — кнопкой «Следующий вопрос».</li>
+    </ul>
     <p><b>Прогресс сохраняется</b> — если случайно обновить страницу, игра продолжится с того же места.</p>
     <div class="close-row">
       <button class="primary" id="closeHelp" style="max-width:140px;padding:12px 16px">Понятно</button>
@@ -361,13 +419,14 @@ const originalQuestions = ["Кто продаст лучшего друга за
 const players = ["Алина","Тимур","Ралина","Алёна","Данил","Роман","Анастасия","Павел","Олеся","Алексей","Вячеслав"];
 const TOTAL_POINTS = 11;
 const MAX_POINTS_PER_PLAYER = 10;
-const STORAGE_KEY = 'bulling_ng_state_v1';
+const STORAGE_KEY = 'bulling_ng_state_v2';
 
 const animalEmojis = ["🦊","🐼","🐸","🐨","🦁","🐵","🐯","🐮","🐷","🐺","🦄","🐙","🦖","🐧","🐹","🦦","🦥","🦔","🦩"];
 
 let questions = [...originalQuestions], index = 0, selectedCount = 50;
 let votes = {};
 let playerAvatars = {};
+let gameMode = 'swipe'; // 'swipe' | 'vote'
 
 const intro=document.getElementById('intro'),game=document.getElementById('game'),finish=document.getElementById('finish');
 const questionEl=document.getElementById('question'),currentEl=document.getElementById('current'),cardNumber=document.getElementById('cardNumber');
@@ -385,6 +444,12 @@ const helpBtn=document.getElementById('helpBtn');
 const helpModal=document.getElementById('helpModal');
 const closeHelp=document.getElementById('closeHelp');
 const shareBtn=document.getElementById('shareBtn');
+const voteArea=document.getElementById('voteArea');
+const swipeArea=document.getElementById('swipeArea');
+const tapHint=document.getElementById('tapHint');
+const swipeHint=document.getElementById('swipeHint');
+const prevBtn=document.getElementById('prevBtn');
+const swipeNextBtn=document.getElementById('swipeNextBtn');
 
 function shuffle(list){
   const a=[...list];
@@ -402,7 +467,7 @@ function assignAvatars() {
 function saveState(){
   try{
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      questions, votes, index, selectedCount, playerAvatars, totalPoints: TOTAL_POINTS, finished: finish.classList.contains('active')
+      questions, votes, index, selectedCount, playerAvatars, gameMode, totalPoints: TOTAL_POINTS
     }));
   }catch(e){}
 }
@@ -417,6 +482,7 @@ function loadState(){
     index = Math.max(0, Math.min(s.index||0, questions.length-1));
     selectedCount = s.selectedCount || questions.length;
     playerAvatars = s.playerAvatars || {};
+    gameMode = s.gameMode === 'vote' ? 'vote' : 'swipe';
     if(Object.keys(playerAvatars).length !== players.length){
       assignAvatars();
     }
@@ -427,6 +493,16 @@ function clearState(){
   try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
 }
 
+/* === Выбор режима игры === */
+document.querySelectorAll('.game-mode').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.game-mode').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    gameMode = btn.dataset.mode;
+  });
+});
+
+/* === Выбор длины === */
 document.querySelectorAll('.mode').forEach(btn=>{
   btn.addEventListener('click',()=>{
     document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
@@ -434,6 +510,16 @@ document.querySelectorAll('.mode').forEach(btn=>{
     selectedCount=Number(btn.dataset.count);
   });
 });
+
+function applyModeVisibility(){
+  const isVote = gameMode === 'vote';
+  voteArea.classList.toggle('hidden-by-mode', !isVote);
+  swipeArea.classList.toggle('hidden-by-mode', isVote);
+  miniBoard.classList.toggle('hidden-by-mode', !isVote);
+  tapHint.classList.toggle('hidden-by-mode', isVote);
+  swipeHint.classList.toggle('hidden-by-mode', isVote);
+  card.style.touchAction = isVote ? 'auto' : 'pan-y';
+}
 
 function showGame(){
   questions=shuffle(originalQuestions).slice(0,selectedCount);
@@ -445,6 +531,7 @@ function showGame(){
   finish.classList.remove('active');
   game.classList.add('active');
   helpBtn.classList.add('visible');
+  applyModeVisibility();
   saveState();
   render();
 }
@@ -457,8 +544,10 @@ function render(){
   const p=n/questions.length*100;
   progressBar.style.width=`${p}%`;percent.textContent=`${Math.round(p)}%`;
   if(!votes[index])votes[index]={};
-  renderVoting();
-  renderMiniBoard();
+  if(gameMode === 'vote'){
+    renderVoting();
+    renderMiniBoard();
+  }
   saveState();
 }
 
@@ -467,6 +556,7 @@ function getSum(ballot){
 }
 
 function renderMiniBoard(){
+  if(gameMode !== 'vote'){ miniBoard.innerHTML=''; return; }
   const totals = Object.fromEntries(players.map(p=>[p,0]));
   Object.values(votes).forEach(ballot=>{
     players.forEach(p=>{ totals[p]+= Number(ballot[p])||0; });
@@ -490,6 +580,7 @@ function renderMiniBoard(){
 }
 
 function renderVoting(){
+  if(gameMode !== 'vote'){ playerRows.innerHTML=''; return; }
   const ballot=votes[index]||{};
   const sum=getSum(ballot);
   const left=TOTAL_POINTS-sum;
@@ -614,7 +705,7 @@ function showStats(){
   /* Проигравший */
   const loser = rankedPoints[rankedPoints.length-1];
   const loserBlock = document.getElementById('loserBlock');
-  if(loser && rankedPoints.length > 1 && loser.v >= 0){
+  if(loser && rankedPoints.length > 1){
     const nicknames = [
       'Самый невиновный', 'Тише всех', 'Святая простота', 'Ни в чём не замечен',
       'Ангел года', 'Чистая совесть', 'Невинная овечка', 'Свидетель года'
@@ -626,51 +717,53 @@ function showStats(){
     loserBlock.style.display = 'none';
   }
 
-  document.getElementById('finishSummary').textContent =
-    `Вопросов: ${questions.length}. Распределено очков: ${totalDistributed} из ${maxPossible}. Не распределено: ${maxPossible-totalDistributed}. Вопросов хотя бы с одним очком: ${completedQuestions}.`;
+  document.getElementById('finishSummary').textContent = gameMode === 'vote'
+    ? `Вопросов: ${questions.length}. Распределено очков: ${totalDistributed} из ${maxPossible}. Вопросов хотя бы с одним очком: ${completedQuestions}.`
+    : `Вопросов: ${questions.length}. Режим «Свайпы» — очки не распределялись. Победитель не определяется.`;
 
   const stats=document.getElementById('stats');stats.innerHTML='';
-  function addRanking(title,subtitle,values,unit){
-    const heading=document.createElement('div');heading.className='stats-section-title';heading.textContent=title;stats.appendChild(heading);
-    const sub=document.createElement('div');sub.className='stats-section-sub';sub.textContent=subtitle;stats.appendChild(sub);
-    const block=document.createElement('div');block.className='stats-block';stats.appendChild(block);
-    const ranked=players.map((name,order)=>({name,value:values[name],order})).sort((a,b)=>b.value-a.value||a.order-b.order);
-    const max=Math.max(1,...ranked.map(x=>x.value));
-    ranked.forEach((item,i)=>{
-      const row=document.createElement('div');row.className='stat-row';
-      const rank=document.createElement('div');rank.className='stat-rank';rank.textContent=String(i+1).padStart(2,'0');
-      const info=document.createElement('div');
-      const nameEl=document.createElement('div');nameEl.className='stat-name';
-      const avatar = document.createElement('span');
-      avatar.className = 'player-avatar';
-      avatar.textContent = playerAvatars[item.name] || '🎄';
-      const nameText = document.createElement('span');
-      nameText.textContent = item.name;
-      nameEl.append(avatar, nameText);
-      const bar=document.createElement('div');bar.className='stat-bar';
-      const fill=document.createElement('i');fill.style.width=(item.value/max*100)+'%';bar.appendChild(fill);
-      info.append(nameEl,bar);
-      const count=document.createElement('div');count.className='stat-count';count.textContent=`${item.value} ${unit}`;
-      row.append(rank,info,count);block.appendChild(row);
-    });
+
+  if(gameMode === 'vote'){
+    function addRanking(title,subtitle,values,unit){
+      const heading=document.createElement('div');heading.className='stats-section-title';heading.textContent=title;stats.appendChild(heading);
+      const sub=document.createElement('div');sub.className='stats-section-sub';sub.textContent=subtitle;stats.appendChild(sub);
+      const block=document.createElement('div');block.className='stats-block';stats.appendChild(block);
+      const ranked=players.map((name,order)=>({name,value:values[name],order})).sort((a,b)=>b.value-a.value||a.order-b.order);
+      const max=Math.max(1,...ranked.map(x=>x.value));
+      ranked.forEach((item,i)=>{
+        const row=document.createElement('div');row.className='stat-row';
+        const rank=document.createElement('div');rank.className='stat-rank';rank.textContent=String(i+1).padStart(2,'0');
+        const info=document.createElement('div');
+        const nameEl=document.createElement('div');nameEl.className='stat-name';
+        const avatar = document.createElement('span');
+        avatar.className = 'player-avatar';
+        avatar.textContent = playerAvatars[item.name] || '🎄';
+        const nameText = document.createElement('span');
+        nameText.textContent = item.name;
+        nameEl.append(avatar, nameText);
+        const bar=document.createElement('div');bar.className='stat-bar';
+        const fill=document.createElement('i');fill.style.width=(item.value/max*100)+'%';bar.appendChild(fill);
+        info.append(nameEl,bar);
+        const count=document.createElement('div');count.className='stat-count';count.textContent=`${item.value} ${unit}`;
+        row.append(rank,info,count);block.appendChild(row);
+      });
+    }
+    addRanking('1. ОБЩЕЕ КОЛИЧЕСТВО ОЧКОВ','Каждое очко, отданное игроку, суммируется по всем вопросам.',points,'очк.');
+    addRanking('2. ОБЩЕЕ КОЛИЧЕСТВО ПОБЕД','Победа за вопрос — максимум очков. При равенстве победа засчитывается всем лидерам.',wins,'поб.');
   }
-  addRanking('1. ОБЩЕЕ КОЛИЧЕСТВО ОЧКОВ','Каждое очко, отданное игроку, суммируется по всем вопросам.',points,'очк.');
-  addRanking('2. ОБЩЕЕ КОЛИЧЕСТВО ПОБЕД','Победа за вопрос — максимум очков. При равенстве победа засчитывается всем лидерам.',wins,'поб.');
 
   shareBtn.onclick = () => {
     const winnerText = winner && winner.v>0
       ? `👑 Король буллинга: ${winner.p} (${winner.v} очков, ${wins[winner.p]} побед)`
-      : 'Победитель не определён';
+      : 'Игра пройдена в режиме «Свайпы»';
     const text = `Буллинг НГ — итоги!\n${winnerText}\n\n` +
-      rankedPoints.slice(0,3).map((x,i)=>`${i+1}. ${x.p} — ${x.v} очков`).join('\n') +
+      (gameMode==='vote' ? rankedPoints.slice(0,3).map((x,i)=>`${i+1}. ${x.p} — ${x.v} очков`).join('\n') : '') +
       `\n\nСыграно вопросов: ${questions.length}. Играйте на своём Новом году! 🎄`;
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(()=>{
         shareBtn.textContent = '✅ Скопировано!';
         setTimeout(()=>{shareBtn.textContent='📤 Поделиться результатами';}, 1800);
-      }).catch(()=>{
-        alert(text);
-      });
+      }).catch(()=>{ alert(text); });
     } else {
       alert(text);
     }
@@ -692,15 +785,21 @@ document.getElementById('againBtn').addEventListener('click',()=>{
 
 nextBtn.addEventListener('click', next);
 resetBtn.addEventListener('click', resetCurrent);
+swipeNextBtn.addEventListener('click', next);
+prevBtn.addEventListener('click', prev);
 
 helpBtn.addEventListener('click',()=>helpModal.classList.add('open'));
 closeHelp.addEventListener('click',()=>helpModal.classList.remove('open'));
 helpModal.addEventListener('click',(e)=>{ if(e.target===helpModal) helpModal.classList.remove('open'); });
 
-/* === Свайпы и тапы === */
+/* === Свайпы и тапы (только в режиме swipe) === */
 let startX=0,startY=0,pointerDown=false;
-card.addEventListener('pointerdown',e=>{pointerDown=true;startX=e.clientX;startY=e.clientY;},{passive:true});
+card.addEventListener('pointerdown',e=>{
+  if(gameMode !== 'swipe') return;
+  pointerDown=true;startX=e.clientX;startY=e.clientY;
+},{passive:true});
 card.addEventListener('pointerup',e=>{
+  if(gameMode !== 'swipe'){ pointerDown=false; return; }
   if(!pointerDown)return;pointerDown=false;
   const dx=e.clientX-startX,dy=e.clientY-startY;
   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){
@@ -712,10 +811,9 @@ card.addEventListener('pointerup',e=>{
 },{passive:true});
 card.addEventListener('pointercancel',()=>{pointerDown=false;},{passive:true});
 
-/* === Восстановление после перезагрузки === */
+/* === Восстановление === */
 window.addEventListener('beforeunload',(e)=>{
-  const playing = game.classList.contains('active');
-  if(playing){
+  if(game.classList.contains('active')){
     e.preventDefault();
     e.returnValue = '';
   }
@@ -724,12 +822,12 @@ window.addEventListener('beforeunload',(e)=>{
 function tryRestore(){
   const saved = loadState();
   if(!saved) return;
-  const wasFinished = false; // не восстанавливаем финал автоматически
   intro.style.display='none';
   intro.classList.add('hidden');
   game.classList.add('active');
   helpBtn.classList.add('visible');
   totalCount.textContent=String(questions.length);
+  applyModeVisibility();
   render();
 }
 

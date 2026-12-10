@@ -21,19 +21,16 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg)}
 body{
-  min-height:100svh;
-  color:var(--text);
+  min-height:100svh;color:var(--text);
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   background:
     radial-gradient(ellipse 80% 60% at 12% 8%,rgba(29,107,76,.42),transparent 55%),
     radial-gradient(ellipse 70% 55% at 90% 85%,rgba(232,76,87,.22),transparent 55%),
     radial-gradient(ellipse 60% 45% at 50% 50%,rgba(243,198,106,.08),transparent 60%),
     linear-gradient(160deg,#07150f 0%,#0b2117 45%,#11160f 100%);
-  display:flex;justify-content:center;
-  overflow-x:hidden;
+  display:flex;justify-content:center;overflow-x:hidden;
   -webkit-tap-highlight-color:transparent;
 }
-/* Звёздное небо / снежинки */
 body:before{
   content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;
   background-image:
@@ -47,7 +44,6 @@ body:before{
   background-size:230px 210px;
   animation:twinkle 7s ease-in-out infinite alternate;
 }
-/* Мягкая сетка «снежинки» */
 body:after{
   content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;
   background-image:
@@ -67,30 +63,16 @@ button{font:inherit}
 }
 header{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
 .brand{display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}
-.brand-mark{
-  width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
-  background:linear-gradient(145deg,var(--red),#9c2635);color:#fff8e9;font-size:19px;
-  box-shadow:0 6px 24px #e84c5738,inset 0 1px 0 rgba(255,255,255,.25);
-}
-.top-note{
-  position:absolute;right:0;top:0;color:var(--gold);font-size:10px;font-weight:800;
-  letter-spacing:.12em;text-transform:uppercase;
-}
+.brand-mark{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,var(--red),#9c2635);color:#fff8e9;font-size:19px;box-shadow:0 6px 24px #e84c5738,inset 0 1px 0 rgba(255,255,255,.25)}
+.top-note{position:absolute;right:0;top:0;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:34px 0 22px}
 .intro,.game,.finish{width:100%}
 .intro{text-align:center}
 .intro .mode-wrap,.intro .primary,.intro .rules{margin-left:auto;margin-right:auto}
 .eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
-
-h1{
-  font-size:clamp(58px,14vw,108px);line-height:.83;letter-spacing:-.08em;margin:0;
-  font-weight:1000;text-shadow:0 8px 35px #0008;
-}
+h1{font-size:clamp(58px,14vw,108px);line-height:.83;letter-spacing:-.08em;margin:0;font-weight:1000;text-shadow:0 8px 35px #0008}
 h1 span{color:var(--red)}
-.intro-copy{
-  color:#d2d9cf;font-size:clamp(15px,3.8vw,18px);line-height:1.55;
-  max-width:450px;margin:26px auto 28px;
-}
+.intro-copy{color:#d2d9cf;font-size:clamp(15px,3.8vw,18px);line-height:1.55;max-width:450px;margin:26px auto 28px}
 .primary{
   border:1px solid #f3c66a55;border-radius:17px;padding:17px 22px;width:100%;max-width:360px;
   color:#1b160d;font-size:15px;font-weight:950;letter-spacing:.04em;
@@ -100,7 +82,7 @@ h1 span{color:var(--red)}
 }
 .primary:hover{box-shadow:0 16px 44px #f3c66a33,inset 0 1px 0 rgba(255,255,255,.4)}
 .primary:active{transform:scale(.97)}
-
+.primary:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.3)}
 .rules{color:var(--muted);font-size:12px;margin-top:17px;line-height:1.6;max-width:420px}
 .game,.finish{display:none}
 .game.active,.finish.active{display:block;animation:appear .28s ease both}
@@ -110,11 +92,7 @@ h1 span{color:var(--red)}
 .counter{font-size:11px;color:var(--muted);letter-spacing:.12em;font-weight:850}
 .counter strong{color:var(--gold);font-size:15px}
 .progress{height:4px;background:#ffffff1c;border-radius:9px;overflow:hidden;margin-bottom:21px}
-.progress>div{
-  height:100%;width:2%;
-  background:linear-gradient(90deg,var(--red),var(--gold));
-  border-radius:9px;transition:width .25s;
-}
+.progress>div{height:100%;width:2%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:9px;transition:width .25s}
 .question-card{
   min-height:min(53svh,440px);border:1px solid var(--line);border-radius:27px;
   padding:clamp(25px,6vw,45px);display:flex;flex-direction:column;justify-content:space-between;
@@ -127,19 +105,22 @@ h1 span{color:var(--red)}
   border-radius:50%;border:1px solid #f3c66a38;
   box-shadow:0 0 0 18px #f3c66a0a,0 0 0 38px #f3c66a08;
 }
-.q-label{
-  color:var(--gold);font-size:10px;font-weight:950;letter-spacing:.2em;
-  text-transform:uppercase;position:relative;
-}
-.question{
-  position:relative;font-size:clamp(25px,6.2vw,42px);line-height:1.16;
-  letter-spacing:-.045em;font-weight:900;margin:34px 0;overflow-wrap:anywhere;
-}
-.card-bottom{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  color:var(--muted);font-size:10px;letter-spacing:.07em;text-transform:uppercase;position:relative;
-}
+.q-label{color:var(--gold);font-size:10px;font-weight:950;letter-spacing:.2em;text-transform:uppercase;position:relative}
+.question{position:relative;font-size:clamp(25px,6.2vw,42px);line-height:1.16;letter-spacing:-.045em;font-weight:900;margin:34px 0;overflow-wrap:anywhere}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:10px;letter-spacing:.07em;text-transform:uppercase;position:relative}
 .swipe-hint{white-space:nowrap}
+
+/* Мини-лидерборд */
+.mini-board{
+  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px;
+  font-size:11px;color:var(--muted);letter-spacing:.04em;
+}
+.mini-board .chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:#ffffff09;
+}
+.mini-board .chip .em{font-size:15px;line-height:1}
+.mini-board .chip.gold{border-color:var(--line-strong);color:var(--gold);background:#f3c66a14}
 
 .finish{
   text-align:center;border:1px solid var(--line);border-radius:26px;padding:35px 24px;
@@ -150,98 +131,90 @@ h1 span{color:var(--red)}
 .finish h2{font-size:clamp(34px,9vw,54px);line-height:.95;letter-spacing:-.06em;margin:0 0 15px}
 .finish p{color:#d2d9cf;line-height:1.55;margin:0 auto 25px;max-width:420px}
 .footer{text-align:center;color:#8e9b90;font-size:9px;letter-spacing:.15em;text-transform:uppercase;padding-top:12px}
-.garland{
-  height:16px;display:flex;justify-content:space-around;align-items:flex-start;
-  margin:14px 0 25px;position:relative;
-}
-.garland:before{
-  content:"";position:absolute;left:0;right:0;top:-4px;height:14px;
-  border-top:1px solid #f3c66a70;border-radius:50%;
-}
+.garland{height:16px;display:flex;justify-content:space-around;align-items:flex-start;margin:14px 0 25px;position:relative}
+.garland:before{content:"";position:absolute;left:0;right:0;top:-4px;height:14px;border-top:1px solid #f3c66a70;border-radius:50%}
 .bulb{width:7px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 12px currentColor;position:relative}
 .bulb:nth-child(3n){background:var(--gold)}
 .bulb:nth-child(2n){background:#65bd88}
 
+/* Победитель на финале */
+.winner-block{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  margin:0 auto 22px;padding:22px 16px;border-radius:22px;
+  background:linear-gradient(145deg,#f3c66a18,#f3c66a05);
+  border:1px solid var(--line-strong);position:relative;overflow:hidden;
+  max-width:100%;
+}
+.winner-block:before{
+  content:"";position:absolute;inset:-40%;
+  background:conic-gradient(from 0deg,#f3c66a33,transparent,#e84c5733,transparent,#f3c66a33);
+  animation:spin 12s linear infinite;opacity:.5;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.winner-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.winner-avatar{font-size:64px;line-height:1;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 4px 18px #f3c66a66)}
+.winner-crown{font-size:22px;margin-bottom:-8px;filter:drop-shadow(0 2px 6px #f3c66a88)}
+.winner-name{font-size:clamp(24px,6vw,34px);font-weight:950;letter-spacing:-.03em}
+.winner-points{font-size:13px;color:var(--gold);font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.loser-block{
+  margin:0 auto 22px;padding:12px 14px;border-radius:16px;
+  background:#e84c5714;border:1px solid #e84c5740;max-width:380px;
+  font-size:13px;color:#f3c1c6;line-height:1.45;
+}
+.loser-block strong{color:#fff}
+.share-btn{
+  display:inline-block;margin:0 auto 18px;border:1px solid var(--line);border-radius:12px;
+  padding:10px 16px;background:#ffffff0b;color:var(--text);font-size:12px;font-weight:800;
+  cursor:pointer;letter-spacing:.04em;transition:background .15s,border-color .15s;
+}
+.share-btn:hover{background:#ffffff14;border-color:var(--line-strong)}
+
 .mode-wrap{margin:0 0 18px}
 .mode-title{font-size:10px;font-weight:900;letter-spacing:.18em;color:var(--gold);margin-bottom:10px}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:0 auto}
-.mode{
-  border:1px solid var(--line);border-radius:12px;padding:12px 4px;background:#ffffff0b;
-  color:var(--text);font-weight:900;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;
-}
+.mode{border:1px solid var(--line);border-radius:12px;padding:12px 4px;background:#ffffff0b;color:var(--text);font-weight:900;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
 .mode:hover{border-color:var(--line-strong);background:#ffffff12}
-.mode.active{
-  background:linear-gradient(130deg,var(--gold),#fff0b7);color:#1b160d;border-color:transparent;
-  box-shadow:0 5px 18px #f3c66a22;
-}
+.mode.active{background:linear-gradient(130deg,var(--gold),#fff0b7);color:#1b160d;border-color:transparent;box-shadow:0 5px 18px #f3c66a22}
 .mode:active{transform:scale(.97)}
 
-/* Голосование: очки 1..10, 5 кнопок в ряд */
+/* Голосование */
 .answer-area{margin-top:17px}
-.answer-heading{
-  display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;
-  font-size:10px;font-weight:900;letter-spacing:.13em;color:var(--gold);
-}
+.answer-heading{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:10px;font-weight:900;letter-spacing:.13em;color:var(--gold)}
 .answer-heading span:last-child{color:var(--muted);font-weight:700;letter-spacing:0;text-transform:none}
-.vote-total{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:11px;color:var(--muted);margin:0 0 12px;
-}
+.vote-total{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin:0 0 12px}
 .vote-total strong{color:var(--gold)}
 .vote-total.warn strong{color:var(--red)}
 .player-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-.player-row{
-  display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;
-  border:1px solid var(--line);border-radius:14px;padding:10px 12px;
-  background:linear-gradient(145deg,#ffffff0d,#ffffff05);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
-  transition:border-color .15s,background .15s;
-}
+.player-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:linear-gradient(145deg,#ffffff0d,#ffffff05);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .15s,background .15s}
 .player-row.has-points{border-color:#65bd8870;background:#1d6b4c26}
 .player-name{display:flex;align-items:center;gap:8px;font-weight:850;font-size:14px;overflow-wrap:anywhere}
-.player-avatar{
-  font-size:20px;line-height:1;
-  animation:float 3s ease-in-out infinite;
-}
-@keyframes float{
-  0%{transform:translateY(0)}
-  50%{transform:translateY(-2px)}
-  100%{transform:translateY(0)}
-}
-.point-buttons{
-  display:grid;
-  grid-template-columns:repeat(5, 26px);
-  gap:4px;
-  justify-content:flex-end;
-}
-.point-btn{
-  width:26px;
-  height:26px;
-  padding:0;
-  border-radius:8px;
-  border:1px solid var(--line);
-  background:#ffffff0b;
-  color:var(--text);
-  font-size:11px;
-  font-weight:800;
-  cursor:pointer;
-  transition:background .12s,border-color .12s,transform .12s;
-}
+.player-avatar{font-size:20px;line-height:1;display:inline-block;transition:transform .2s;animation:float 3s ease-in-out infinite}
+.player-avatar:hover,.player-avatar:active{transform:scale(1.25) rotate(-6deg)}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+.point-buttons{display:grid;grid-template-columns:repeat(5, 26px);grid-template-rows:auto auto;gap:4px;width:146px;justify-self:end}
+.point-btn{width:26px;height:26px;padding:0;border-radius:8px;border:1px solid var(--line);background:#ffffff0b;color:var(--text);font-size:11px;font-weight:800;cursor:pointer;transition:background .12s,border-color .12s,transform .12s}
 .point-btn:hover:not(:disabled){border-color:var(--line-strong);background:#ffffff14}
-.point-btn.active{
-  background:linear-gradient(120deg,#f3c66a,#fff0b7);border-color:transparent;color:#1b160d;
-  box-shadow:0 3px 12px #f3c66a30;
-}
+.point-btn.active{background:linear-gradient(120deg,#f3c66a,#fff0b7);border-color:transparent;color:#1b160d;box-shadow:0 3px 12px #f3c66a30}
 .point-btn:disabled{opacity:.32;cursor:not-allowed}
 .point-btn:active:not(:disabled){transform:scale(.94)}
+.point-btn.bump{animation:bump .2s ease}
+@keyframes bump{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
 .vote-footnote{font-size:10px;line-height:1.5;color:var(--muted);margin-top:4px}
 .tap-hint{display:flex;justify-content:space-between;gap:8px;color:#93a095;font-size:10px;letter-spacing:.04em;margin-top:12px}
 
+/* Кнопки голосования */
+.vote-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.vote-actions button{flex:1;min-width:140px;border-radius:12px;padding:12px 14px;font-weight:900;font-size:12px;cursor:pointer;letter-spacing:.05em;transition:transform .12s,background .15s,border-color .15s}
+.vote-actions .reset{border:1px solid var(--line);background:#ffffff08;color:var(--text)}
+.vote-actions .reset:hover{background:#ffffff14;border-color:var(--line-strong)}
+.vote-actions .next{border:1px solid #f3c66a55;background:linear-gradient(100deg,#f3c66a,#fff0b7);color:#1b160d;box-shadow:0 8px 24px #f3c66a22}
+.vote-actions .next:hover{box-shadow:0 12px 30px #f3c66a33}
+.vote-actions .next:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3);box-shadow:none}
+.vote-actions button:active{transform:scale(.97)}
+
 .stats{margin:22px 0 25px;text-align:left;display:flex;flex-direction:column;gap:8px}
-.stat-row{
-  display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;
-  padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:#ffffff09;
-}
+.stat-row{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:#ffffff09}
 .stat-rank{color:var(--gold);font-size:12px;font-weight:900}
 .stat-name{display:flex;align-items:center;gap:6px;font-weight:850;font-size:14px}
 .stat-count{font-size:13px;color:var(--gold);font-weight:900}
@@ -249,12 +222,34 @@ h1 span{color:var(--red)}
 .stat-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:8px}
 .stats-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:7px}
 .finish .primary{max-width:none;margin:0 auto}
-.stats-section-title{
-  font-size:11px;font-weight:950;letter-spacing:.16em;color:var(--gold);
-  text-align:left;margin:24px 0 9px;
-}
+.stats-section-title{font-size:11px;font-weight:950;letter-spacing:.16em;color:var(--gold);text-align:left;margin:24px 0 9px}
 .stats-section-sub{font-size:10px;color:var(--muted);text-align:left;margin:-3px 0 10px;line-height:1.45}
 .stats-block{display:flex;flex-direction:column;gap:8px;margin-bottom:15px}
+
+/* Модалка правил */
+.help-btn{
+  position:fixed;top:max(18px,env(safe-area-inset-top));right:18px;z-index:50;
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;
+  color:var(--gold);font-weight:950;font-size:16px;cursor:pointer;display:none;
+  backdrop-filter:blur(6px);transition:background .15s,border-color .15s;
+}
+.help-btn.visible{display:grid;place-items:center}
+.help-btn:hover{background:#ffffff1f;border-color:var(--line-strong)}
+.modal-backdrop{
+  position:fixed;inset:0;background:#000a;backdrop-filter:blur(4px);z-index:100;
+  display:none;align-items:center;justify-content:center;padding:22px;
+}
+.modal-backdrop.open{display:flex}
+.modal-card{
+  width:100%;max-width:420px;background:linear-gradient(160deg,#0e2519,#0b1d14);
+  border:1px solid var(--line-strong);border-radius:22px;padding:24px 22px;
+  box-shadow:0 24px 80px #000a;animation:appear .25s ease both;
+  max-height:85svh;overflow-y:auto;
+}
+.modal-card h3{margin:0 0 12px;font-size:20px;letter-spacing:-.03em;color:var(--gold)}
+.modal-card p,.modal-card li{color:#d2d9cf;font-size:13px;line-height:1.55}
+.modal-card ul{padding-left:18px;margin:8px 0 16px}
+.modal-card .close-row{display:flex;justify-content:flex-end;margin-top:6px}
 
 @media(min-width:600px){.app{padding-left:34px;padding-right:34px}.question-card{min-height:390px}}
 @media(max-height:650px){
@@ -263,19 +258,13 @@ h1 span{color:var(--red)}
   .question{margin:22px 0}
 }
 @media(max-width:420px){
-  .point-buttons{
-    grid-template-columns:repeat(5, 23px);
-    gap:3px;
-  }
-  .point-btn{
-    width:23px;
-    height:23px;
-    font-size:10px;
-  }
+  .point-buttons{grid-template-columns:repeat(5, 23px);gap:3px;width:127px}
+  .point-btn{width:23px;height:23px;font-size:10px}
 }
 </style>
 </head>
 <body><div class="app">
+<button class="help-btn" id="helpBtn" aria-label="Правила">?</button>
 <header>
   <div class="brand"><div class="brand-mark">❄</div> Новогодний спецвыпуск</div>
   <div class="top-note">18+ · без сантиментов</div>
@@ -298,7 +287,6 @@ h1 span{color:var(--red)}
     </div>
   </div>
   <button class="primary" id="startBtn">Начать игру <span aria-hidden="true">→</span></button>
-
   <div class="rules">
     Свайп вправо — предыдущий · влево — следующий<br>
     Нажатие слева — предыдущий · справа — следующий<br>
@@ -316,34 +304,72 @@ h1 span{color:var(--red)}
     <div class="question" id="question"></div>
     <div class="card-bottom"><span id="cardNumber">КАРТОЧКА 001</span><span class="swipe-hint">← ЛЕВО: НАЗАД · ВПРАВО: ДАЛЬШЕ →</span></div>
   </article>
+  <div class="mini-board" id="miniBoard"></div>
   <div class="answer-area">
     <div class="answer-heading"><span>РАСПРЕДЕЛИ 11 ОЧКОВ</span><span id="voteProgress">0 / 11</span></div>
     <div class="vote-total" id="voteTotal"><span>Осталось очков: <strong id="pointsLeft">11</strong></span><span>Сумма: <strong id="pointsSum">0</strong> / 11</span></div>
     <div class="player-rows" id="playerRows"></div>
     <div class="vote-footnote">Нажми цифру напротив игрока. Максимум 10 очков одному игроку. Если лимит исчерпан — уменьши очки у кого-то другого.</div>
+    <div class="vote-actions">
+      <button class="reset" id="resetBtn" type="button">Сбросить очки ↺</button>
+      <button class="next" id="nextBtn" type="button" disabled>Следующий вопрос →</button>
+    </div>
   </div>
   <div class="tap-hint">← нажми слева — назад <span>вперёд — нажми справа →</span></div>
 </section>
 <section class="finish" id="finish">
   <div class="finish-icon">🥂</div><h2>ИТОГИ<br>БУЛЛИНГА</h2>
+  <div class="winner-block" id="winnerBlock" style="display:none">
+    <div class="winner-inner">
+      <div class="winner-crown">👑</div>
+      <div class="winner-avatar" id="winnerAvatar">🦊</div>
+      <div class="winner-name" id="winnerName"></div>
+      <div class="winner-points" id="winnerPoints"></div>
+    </div>
+  </div>
+  <div class="loser-block" id="loserBlock" style="display:none"></div>
   <p id="finishSummary"></p>
+  <button class="share-btn" id="shareBtn" type="button">📤 Поделиться результатами</button>
   <div id="stats" class="stats"></div>
   <button class="primary" id="againBtn">Сыграть ещё раз ↻</button>
 </section>
 </main><div class="footer">С новым годом. Держитесь друг за друга — или хотя бы подальше.</div>
 </div>
+
+<!-- Модалка правил -->
+<div class="modal-backdrop" id="helpModal">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <h3 id="helpTitle">Правила и управление</h3>
+    <ul>
+      <li>На каждый вопрос — <b>11 очков</b>.</li>
+      <li>Одному игроку можно дать не больше <b>10</b>.</li>
+      <li>Сумма всех очков на вопрос не может превысить <b>11</b>.</li>
+      <li>Нажми на цифру, чтобы поставить очки; повторное нажатие — снимает.</li>
+      <li>Кнопка «Сбросить очки» очищает все очки текущего вопроса.</li>
+      <li>«Следующий вопрос» активен, когда распределено хотя бы 1 очко.</li>
+    </ul>
+    <p><b>Навигация:</b> свайп вправо — предыдущий вопрос, влево — следующий. Или тап по левой/правой половине карточки.</p>
+    <p><b>Прогресс сохраняется</b> — если случайно обновить страницу, игра продолжится с того же места.</p>
+    <div class="close-row">
+      <button class="primary" id="closeHelp" style="max-width:140px;padding:12px 16px">Понятно</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const originalQuestions = ["Кто продаст лучшего друга за место у камина, а потом ещё попросит доплатить за дрова?", "Кто на новогоднем корпоративе сольёт начальнику все секреты отдела, чтобы получить лишний выходной?", "Кто украдёт чужой подарок из-под ёлки и будет весь вечер возмущаться, что подарки нынче так себе?", "Кто оставит друзей в лесу без связи, потому что такси на всех выходит слишком дорого?", "Кто в новогоднюю ночь напишет бывшему, нынешнему и будущему одновременно — и перепутает чаты?", "Кто продаст семейную реликвию, чтобы оплатить отпуск, а родственникам скажет, что её забрал Дед Мороз?", "Кто на поминках первым спросит, можно ли забрать оставшийся алкоголь и контейнеры с едой?", "Кто заведёт роман с партнёром друга, а потом будет требовать от друга извинений за испорченную атмосферу?", "Кто создаст общий чат «Секретный Санта», чтобы вычислить, кто подарил ему самую дешёвую вещь, и публично устроить разбор?", "Кто сдаст друга полиции за украденную мандаринку, если за это пообещают скидку на коммуналку?", "Кто испортит чужую свадьбу, а потом выложит сторис о том, как токсично люди реагируют на его искренность?", "Кто будет годами занимать деньги у друзей, но на вопрос о долге присылать фото с Мальдив?", "Кто подменит подарок ребёнку на коробку с носками и скажет, что это урок благодарности?", "Кто специально испортит чужой отпуск, потому что сам не смог поехать?", "Кто на семейном застолье раскроет самый страшный секрет родственника ровно перед общим фото?", "Кто первым съест весь праздничный стол, а потом обвинит в обжорстве самого тихого гостя?", "Кто притворится бездомным родственником, чтобы поселиться у друга на праздники, и останется до майских?", "Кто устроит фальшивое расставание в новогоднюю ночь ради эффектного возвращения через десять минут?", "Кто сольёт компрометирующую переписку в общий чат и подпишет: «Ой, не туда»?", "Кто будет флиртовать с партнёром друга прямо за праздничным столом, прикрываясь конкурсом от ведущего?", "Кто украдёт деньги из общего бюджета на поездку, а потом предложит всем скинуться ещё раз?", "Кто подставит друга под увольнение, чтобы самому занять его место, и принесёт ему на прощание коробку конфет?", "Кто на Новый год пожелает всем счастья, а потом тайно сделает всё, чтобы у одного человека год не задался?", "Кто бросит друга в самый тяжёлый момент, потому что «у меня сейчас ресурс на нуле», а через час выложит фото с вечеринки?", "Кто заведёт тайный аккаунт, чтобы следить за всеми бывшими, их новыми партнёрами и даже их котами?", "Кто будет собирать деньги на общий подарок, положит их себе на карту и исчезнет до Старого Нового года?", "Кто придёт в гости без подарка, съест всё самое дорогое и унесёт с собой контейнер «на завтра»?", "Кто специально расскажет тостом историю, которая разрушит отношения двух людей за одним столом?", "Кто подменит безалкогольный напиток друга на самый крепкий, а потом назовёт его слабаком?", "Кто в компании заведёт рейтинг друзей по полезности и без колебаний покажет его всем?", "Кто продаст чужую личную историю таблоидам, если предложат оплатить ипотеку?", "Кто оставит друга платить за всех, потому что «у тебя же карта с кэшбэком»?", "Кто на корпоративе украдёт чужую премию из конверта и будет весь вечер говорить о командном духе?", "Кто поздравит бывшего с Новым годом сообщением, начинающимся с «Я всё ещё храню твои фото», — и отправит не тому человеку?", "Кто сдаст друга с потрохами ради победы в конкурсе, где приз — сертификат на 500 рублей?", "Кто специально испортит чужую репутацию, а потом первым предложит организовать человеку психологическую поддержку?", "Кто сделает вид, что забыл друга в аэропорту, потому что тот слишком долго собирался?", "Кто под Новый год объявит сбор на лечение питомца, а деньги потратит на праздничный образ?", "Кто будет годами портить всем праздники, а потом искренне удивляться, почему его перестали приглашать?", "Кто устроит скандал из-за подарка, который сам же тайно выбрал и заказал себе с чужой карты?", "Кто на семейном празднике начнёт делить наследство, пока все остальные ещё снимают верхнюю одежду?", "Кто переспит с человеком, который нравится другу, а утром скажет: «Ну ты же не обозначал бронь»?", "Кто сольёт чужие интимные секреты в тосте, потому что «все свои, чего стесняться»?", "Кто специально испортит сюрприз, потому что не выносит, когда внимание достаётся не ему?", "Кто в случае общей беды первым спасёт чемодан с вещами, а потом напишет друзьям: «Вы где?»", "Кто будет тайно радоваться чужим неудачам и каждый раз говорить: «Я же предупреждал»?", "Кто продаст друга за бесплатный столик в клубе, а потом назовёт это нетворкингом?", "Кто в старости перепишет всё имущество на случайного курьера, лишь бы насолить родственникам?", "Кто после этой игры первым начнёт выяснять, кто за него голосовал, и составит список врагов?", "Кто через год окажется в полном одиночестве, но будет рассказывать, что это осознанный выбор и все вокруг недостойны?", "Кто опоздает на новогодний ужин на два часа, а войдёт так, будто все остальные пришли слишком рано?", "Кто попросит включить фильм, уснёт через семь минут и будет громче всех возмущаться спойлерами?", "Кто съест последний кусок торта, оставленный «на всех», и оставит пустую коробку в холодильнике?", "Кто принесёт на вечеринку настолку, а потом испортит игру спором о правилах?", "Кто будет выбирать музыку полчаса, а потом включит тот же плейлист, что и в прошлом году?", "Кто забудет купить лёд, но привезёт три упаковки салфеток и будет считать себя спасителем вечера?", "Кто скажет «я только на часик», а уедет последним и заберёт чужой шарф?", "Кто весь вечер будет фотографировать еду, но ни разу не предложит помочь накрыть на стол?", "Кто начнёт генеральную уборку за десять минут до прихода гостей и запретит всем заходить домой?", "Кто купит всем одинаковые подарки, потому что не запомнил, кто есть кто?", "Кто перепутает даты и поздравит всех с наступающим Рождеством в феврале?", "Кто будет три часа выбирать доставку, а в итоге закажет пиццу, как всегда?", "Кто попросит поставить любимую песню и сам же будет жаловаться, что она слишком громкая?", "Кто принесёт салат без соли и назовёт это авторской кухней?", "Кто потеряет телефон, пока держит его в руке и светит фонариком?", "Кто первым предложит групповое фото, а потом попросит удалить все кадры, где он не идеален?", "Кто будет рассказывать один и тот же анекдот каждый Новый год, будто это премьера?", "Кто принесёт настольную игру и обидится, когда никто не захочет играть по его правилам?", "Кто заснёт до полуночи, а в 00:03 проснётся и спросит, почему никто не разбудил?", "Кто весь вечер будет говорить, что не голоден, а потом доест всё со стола?", "Кто купит гирлянду на 20 метров и обнаружит, что розетка находится в другом конце комнаты?", "Кто случайно отправит поздравление не в тот чат и сделает вид, что так и задумано?", "Кто будет выбирать подарок до последнего дня, а потом подарит сертификат в магазин, которого уже нет?", "Кто забудет текст тоста и начнёт импровизировать с историй про бывших?", "Кто будет спорить, когда ставить ёлку, хотя сам не собирается её наряжать?", "Кто купит мандарины на всю компанию и съест половину по дороге?", "Кто весь вечер будет искать пульт, сидя на нём?", "Кто пообещает всем прислать фотографии и исчезнет с ними навсегда?", "Кто будет громче всех считать секунды до полуночи и ошибётся на минуту?", "Кто придёт в свитере с оленями и будет требовать отдельную номинацию за образ?", "Кто поцелуется с двумя людьми за один вечер и назовёт это новогодним нетворкингом?", "Кто отправит пикантное фото не тому адресату, а потом обвинит автозамену и ретроградный Меркурий?", "Кто заведёт роман с Дедом Морозом на корпоративе, а Снегурочке скажет, что это была часть шоу?", "Кто будет флиртовать с бывшим друга прямо у ёлки, пока друг выбирает мандарины?", "Кто проснётся первого января рядом с человеком, чьё имя даже не спросил?", "Кто устроит тайное свидание в кладовке, пока остальные играют в «Крокодила»?", "Кто будет хвастаться количеством бывших, но не сможет вспомнить ни одного нормального расставания?", "Кто на корпоративе перепутает флирт с обслуживанием и попытается увести домой официанта?", "Кто заведёт аккаунт на сайте знакомств под чужим именем, чтобы проверить верность собственного партнёра?", "Кто предложит сыграть в «Правду или действие», а потом первым откажется отвечать на вопросы?", "Кто будет хранить интимные переписки всех бывших как семейный фотоархив?", "Кто напишет бывшему «скучаю», а через минуту отправит скриншот нынешнему партнёру с подписью «смотри, какой кринж»?", "Кто устроит тройничок по пьяни, а утром создаст общий чат для обсуждения логистики?", "Кто будет целоваться с человеком под омелой, даже если тот просто пришёл повесить гирлянду?", "Кто назовёт случайную интрижку судьбой, потому что вместе они выбрали одинаковый вкус чипсов?", "Кто на семейном застолье случайно назовёт нового партнёра именем бывшего и продолжит есть как ни в чём не бывало?", "Кто будет соблазнять человека ради доступа к его Netflix, а потом жаловаться на качество сериала?", "Кто отправит голосовое с эротическим подтекстом в рабочий чат и уволится раньше, чем его дослушают?", "Кто будет встречаться с двумя людьми из одной компании и искренне удивится, когда они сравнят расписания?", "Кто придумает целую легенду о богатом поклоннике, чтобы не объяснять, откуда у него новый телефон?", "Кто согласится на свидание ради бесплатного ужина, закажет самое дорогое и уйдёт до десерта?", "Кто будет флиртовать с ведущим, фотографом и барменом, а в конце вечера уедет один — на такси за чужой счёт?", "Кто случайно раскроет свои предпочтения в постели во время игры в ассоциации?", "Кто назовёт бывшего «ошибкой молодости», хотя сам до сих пор проверяет его сторис каждый час?", "Кто будет присылать бывшему поздравления с каждым праздником, включая День работника стекольной промышленности?", "Кто начнёт интимную переписку с человеком, который сидит за тем же столом, и забудет выключить уведомления?", "Кто будет встречаться с человеком только из-за его квартиры с панорамными окнами?", "Кто устроит сцену ревности из-за того, что партнёр поздравил с Новым годом собственного двоюродного брата?", "Кто заведёт роман с соседом по номеру в новогоднем отеле и попросит не включать это в отзыв?", "Кто после одной ночи вместе начнёт выбирать имена будущим детям и породу общей собаки?", "Кто будет рассказывать, что у него высокие стандарты, хотя последний роман начался с вопроса «у тебя есть зарядка»?", "Кто устроит свидание с бывшим, чтобы доказать, что давно его забыл, и уйдёт оттуда с новым совместным плейлистом?", "Кто будет использовать фразу «я не такой человек» непосредственно перед тем, как сделать именно это?", "Кто предложит обменяться подарками, а сам принесёт вещь, которую получил бесплатно на конференции?", "Кто тайно переспит с человеком из компании и на следующий день будет требовать от всех вести себя естественно?", "Кто устроит романтический жест на глазах у всех, а потом попросит друзей оплатить половину сюрприза?", "Кто в новогоднюю ночь поцелует не того человека, но решит, что исправлять ситуацию уже поздно?", "Кто заведёт отношения с бывшим друга и будет просить не портить ему праздник «старой драмой»?", "Кто назовёт себя секс-гуру после одного удачного свидания и начнёт раздавать советы всем подряд?", "Кто будет вести тайный список людей, с которыми «можно было бы замутить», и случайно покажет его компании?", "Кто оставит друга одного разбираться с пьяной дракой, а сам вернётся за забытым шарфом?", "Кто первым сдаст общий секрет, если за молчание не предложат бесплатный коктейль?", "Кто поздравит человека с повышением, зная, что сам только что отправил начальнику компромат на него?", "Кто подставит коллегу под сокращение, а на корпоративе подарит ему кружку «лучшая команда»?", "Кто тайно сольёт переписку друзей в общий чат и будет наблюдать за хаосом с попкорном?", "Кто попросит друга прикрыть его измену, а потом обвинит друга в разрушении отношений?", "Кто украдёт чужой чемодан в аэропорту, потому что его собственный «слишком похож»?", "Кто оставит компанию без денег на обратную дорогу, потому что потратил общий бюджет на VIP-зону?", "Кто на спор сдаст друга в самый неловкий момент и назовёт это командной работой?", "Кто продаст место друга за праздничным столом тому, кто принесёт бутылку подороже?", "Кто будет улыбаться человеку весь вечер, а потом отправит в чат голосовое с разбором его внешности?", "Кто первым предложит помощь, но только если рядом будет камера?", "Кто на похоронах будет торговаться за оставшуюся еду, пока остальные вспоминают усопшего?", "Кто использует чужую трагедию как повод собрать лайки и донаты на новый гардероб?", "Кто при пожарной тревоге первым проверит, успел ли он снять сторис?", "Кто обвинит друга в краже собственного подарка, чтобы не признаваться, что потерял его сам?", "Кто подделает скрин перевода и будет доказывать, что уже вернул долг?", "Кто на спор расскажет чужой самый болезненный секрет, а потом скажет, что это был просто юмор?", "Кто оставит друга отвечать за разбитую вещь, хотя сам её уронил?", "Кто сдаст компанию хозяину квартиры, чтобы самому не платить за ущерб после вечеринки?", "Кто будет специально портить настроение имениннику, потому что не любит быть не в центре внимания?", "Кто притворится волонтёром на благотворительном мероприятии, чтобы бесплатно поесть и унести декор?", "Кто присвоит себе чужую идею подарка и будет принимать комплименты за креативность?", "Кто попросит друга соврать его партнёру, а потом забудет предупредить, какую именно версию они придумали?", "Кто начнёт распространять слух о друге, а потом первым возмутится токсичностью сплетен?", "Кто ради победы в конкурсе заставит друга выглядеть полным идиотом перед всеми?", "Кто будет пользоваться гостеприимством друзей так долго, что ему начнут выставлять счёт за коммуналку?", "Кто оставит неприятный отзыв о бесплатном угощении, потому что не положили второй соус?", "Кто украдёт чужую идею новогоднего образа, а потом обвинит оригинал в копировании?", "Кто пообещает сохранить тайну и расскажет её уже по дороге домой?", "Кто будет дружить с человеком исключительно ради скидки, доступа к даче или поездок на машине?", "Кто устроит фальшивую ссору, чтобы проверить, кто из друзей встанет на его сторону?", "Кто подменит подпись на открытке, чтобы подарок выглядел как признание от другого человека?", "Кто испортит чужое предложение руки и сердца, потому что ему срочно понадобилось внимание?", "Кто на общем фото специально встанет перед самым низким человеком и ещё попросит переснять?", "Кто выложит неудачное фото друга с подписью «мой любимый красавчик» и откажется удалять?", "Кто первым начнёт делить вещи после расставания пары, хотя они ещё даже не расстались?", "Кто будет изображать лучшего друга на публике и игнорировать сообщения в личке месяцами?", "Кто подарит бывшему парный подарок, чтобы испортить его новые отношения?", "Кто станет причиной ссоры за столом, а потом уйдёт курить со словами «я не хочу в это вмешиваться»?", "Кто попытается украсть верхушку с городской ёлки, потому что дома «не хватает праздничного вайба»?", "Кто придёт на Новый год в костюме снеговика и будет требовать, чтобы его кормили через форточку?", "Кто закажет Деда Мороза на дом, а потом сам испугается звонка в дверь?", "Кто спрячет подарки так хорошо, что найдёт их только во время следующего ремонта?", "Кто попробует растопить снег в кастрюле, потому что закончилась вода для оливье?", "Кто устроит спор о правильном рецепте оливье и разорвёт дружбу из-за яблока в салате?", "Кто поедет за ёлкой и вернётся с пальмой, потому что «она была по акции»?", "Кто случайно отправит начальнику видео с корпоративным караоке и подпишет «это наш новый гимн»?", "Кто запустит фейерверк не в ту сторону и будет утверждать, что так и задумывалось?", "Кто перепутает подарочные пакеты и вручит бабушке набор для взрослых игр?", "Кто на спор съест двенадцать мандаринов подряд и потом будет винить во всём цитрусовую мафию?", "Кто принесёт на вечеринку искусственный снег и устроит в квартире локальную метель?", "Кто засунет телефон в морозилку, чтобы охладить его после перегрева от новогодних сторис?", "Кто будет пытаться вызвать такси на санях, потому что «в приложении же есть тариф комфорт»?", "Кто случайно отправит семейный чат в режим голосового чата и будет два часа вещать сам с собой?", "Кто выйдет за хлебом первого января и вернётся с новой причёской, татуировкой и незнакомой собакой?", "Кто решит приготовить домашний глинтвейн и случайно сварит компот с амбициями?", "Кто повесит на ёлку чеки, квитанции и список долгов вместо игрушек, назвав это арт-объектом?", "Кто перепутает хлопушки с конфетти для гендер-пати и устроит сюрприз без повода?", "Кто будет искать потерянную новогоднюю звезду, пока она всё это время лежит у него на голове?", "Кто встанет в очередь за бесплатной кашей на городском празднике и будет требовать добавку как ветеран мероприятия?", "Кто закажет домой снегурочку, а откроет дверь курьеру в костюме курицы?", "Кто притащит на вечеринку караоке-машину и не отдаст микрофон до утра?", "Кто решит украсить кота гирляндой и удивится, что кот против праздничной эстетики?", "Кто устроит фотосессию с мандаринами, а потом съест реквизит и попросит вернуть предоплату?", "Кто будет искать в интернете, как правильно загадывать желание, и в итоге пропустит бой курантов?", "Кто весь вечер будет объяснять, что не верит в приметы, но всё равно не сядет на угол стола?", "Кто поставит будильник на 23:59, чтобы не пропустить Новый год, и проспит до третьего января?", "Кто подарит всем по одной картофелине, объяснив, что это символ стабильности и достатка?", "Кто придумает конкурс, в котором сам же победит, потому что заранее спрятал ответы?", "Кто решит украсить подъезд и случайно заклеит гирляндой кнопку домофона?", "Кто будет доедать оливье из контейнера в общественном транспорте и предлагать попробовать соседям?", "Кто в январе продолжит здороваться с людьми фразой «с наступившим», даже в конце месяца?", "Кто напишет письмо Деду Морозу с требованием вернуть деньги за прошлогодний подарок?", "Кто сделает вид, что знает слова гимна, и будет уверенно подпевать не в той тональности?", "Кто возьмёт домой чужую новогоднюю композицию из ресторана, потому что «она всё равно уже отработала»?", "Кто устроит домашний квест, а сам забудет, где спрятал главный приз?", "Кто в новогоднем обмене подарками вытянет собственное имя и попытается выдать это за знак судьбы?", "Кто поставит ёлку в марте и будет говорить, что у него просто длинный праздничный сезон?", "Кто будет доедать праздничные салаты на завтрак, обед и ужин, пока не начнёт видеть оливье во сне?"];
 
 const players = ["Алина","Тимур","Ралина","Алёна","Данил","Роман","Анастасия","Павел","Олеся","Алексей","Вячеслав"];
 const TOTAL_POINTS = 11;
 const MAX_POINTS_PER_PLAYER = 10;
+const STORAGE_KEY = 'bulling_ng_state_v1';
 
 const animalEmojis = ["🦊","🐼","🐸","🐨","🦁","🐵","🐯","🐮","🐷","🐺","🦄","🐙","🦖","🐧","🐸","🐹","🦦","🦥","🦔","🦩"];
 
 let questions = [...originalQuestions], index = 0, selectedCount = 50;
 let votes = {};
 let playerAvatars = {};
+
 const intro=document.getElementById('intro'),game=document.getElementById('game'),finish=document.getElementById('finish');
 const questionEl=document.getElementById('question'),currentEl=document.getElementById('current'),cardNumber=document.getElementById('cardNumber');
 const totalCount=document.getElementById('totalCount');
@@ -353,18 +379,52 @@ const pointsLeftEl=document.getElementById('pointsLeft');
 const pointsSumEl=document.getElementById('pointsSum');
 const voteTotalEl=document.getElementById('voteTotal');
 const voteProgress=document.getElementById('voteProgress');
+const miniBoard=document.getElementById('miniBoard');
+const nextBtn=document.getElementById('nextBtn');
+const resetBtn=document.getElementById('resetBtn');
+const helpBtn=document.getElementById('helpBtn');
+const helpModal=document.getElementById('helpModal');
+const closeHelp=document.getElementById('closeHelp');
 
 function shuffle(list){
   const a=[...list];
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   return a;
 }
-
 function assignAvatars() {
   const shuffled = shuffle(animalEmojis);
   players.forEach((p, i) => {
     playerAvatars[p] = shuffled[i % shuffled.length];
   });
+}
+
+/* === localStorage === */
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      questions, votes, index, selectedCount, playerAvatars, totalPoints: TOTAL_POINTS
+    }));
+  }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return false;
+    const s = JSON.parse(raw);
+    if(!s || !Array.isArray(s.questions) || !s.questions.length) return false;
+    questions = s.questions;
+    votes = s.votes || {};
+    index = Math.max(0, Math.min(s.index||0, questions.length-1));
+    selectedCount = s.selectedCount || questions.length;
+    playerAvatars = s.playerAvatars || {};
+    if(Object.keys(playerAvatars).length !== players.length){
+      assignAvatars();
+    }
+    return true;
+  }catch(e){ return false; }
+}
+function clearState(){
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
 }
 
 document.querySelectorAll('.mode').forEach(btn=>{
@@ -374,6 +434,7 @@ document.querySelectorAll('.mode').forEach(btn=>{
     selectedCount=Number(btn.dataset.count);
   });
 });
+
 function showGame(){
   questions=shuffle(originalQuestions).slice(0,selectedCount);
   totalCount.textContent=String(selectedCount);
@@ -383,8 +444,11 @@ function showGame(){
   intro.style.display='none';
   finish.classList.remove('active');
   game.classList.add('active');
+  helpBtn.classList.add('visible');
+  saveState();
   render();
 }
+
 function render(){
   const n=index+1;
   questionEl.textContent=questions[index];
@@ -394,10 +458,37 @@ function render(){
   progressBar.style.width=`${p}%`;percent.textContent=`${Math.round(p)}%`;
   if(!votes[index])votes[index]={};
   renderVoting();
+  renderMiniBoard();
+  saveState();
 }
+
 function getSum(ballot){
   return players.reduce((s,p)=>s+(Number(ballot[p])||0),0);
 }
+
+function renderMiniBoard(){
+  const totals = Object.fromEntries(players.map(p=>[p,0]));
+  Object.values(votes).forEach(ballot=>{
+    players.forEach(p=>{ totals[p]+= Number(ballot[p])||0; });
+  });
+  const ranked = players.map(p=>({p, v: totals[p]})).sort((a,b)=>b.v-a.v);
+  const top = ranked.slice(0,3).filter(x=>x.v>0);
+  miniBoard.innerHTML = '';
+  if(!top.length){
+    miniBoard.innerHTML = '<span class="chip">Пока никто не получил очков</span>';
+    return;
+  }
+  top.forEach((item, i)=>{
+    const chip = document.createElement('span');
+    chip.className = 'chip' + (i===0?' gold':'');
+    const em = document.createElement('span'); em.className='em'; em.textContent = playerAvatars[item.p] || '🎄';
+    const nm = document.createElement('span'); nm.textContent = item.p;
+    const vl = document.createElement('span'); vl.textContent = '· ' + item.v;
+    chip.append(em, nm, vl);
+    miniBoard.appendChild(chip);
+  });
+}
+
 function renderVoting(){
   const ballot=votes[index]||{};
   const sum=getSum(ballot);
@@ -407,6 +498,13 @@ function renderVoting(){
   pointsLeftEl.textContent=String(left);
   pointsSumEl.textContent=String(sum);
   voteTotalEl.classList.toggle('warn',left<0);
+
+  nextBtn.disabled = sum === 0;
+  if(sum === TOTAL_POINTS){
+    nextBtn.textContent = 'Следующий вопрос →';
+  } else {
+    nextBtn.textContent = 'Пропустить / Дальше →';
+  }
 
   playerRows.innerHTML='';
   players.forEach(player=>{
@@ -434,8 +532,7 @@ function renderVoting(){
       b.textContent=String(v);
       b.setAttribute('aria-pressed',ballot[player]===v?'true':'false');
       const wouldBeSum = sum - (Number(ballot[player])||0) + v;
-      if(!ballot[player] && wouldBeSum>TOTAL_POINTS) b.disabled=true;
-      if(ballot[player] && wouldBeSum>TOTAL_POINTS) b.disabled=true;
+      if(wouldBeSum>TOTAL_POINTS) b.disabled=true;
       b.addEventListener('click',()=>{
         const cur=Number(votes[index][player])||0;
         if(cur===v){
@@ -446,8 +543,12 @@ function renderVoting(){
           if(newSum>TOTAL_POINTS)return;
           votes[index][player]=v;
         }
-        renderVoting();
+        b.classList.add('bump');
+        setTimeout(()=>b.classList.remove('bump'), 220);
         if(navigator.vibrate)navigator.vibrate(8);
+        renderVoting();
+        renderMiniBoard();
+        saveState();
       });
       btns.appendChild(b);
     }
@@ -456,6 +557,7 @@ function renderVoting(){
     playerRows.appendChild(row);
   });
 }
+
 function next(){
   if(index===questions.length-1){showStats();return;}
   index++;
@@ -469,8 +571,19 @@ function prev(){
     if(navigator.vibrate)navigator.vibrate(8);
   }
 }
+
+function resetCurrent(){
+  if(votes[index]) votes[index] = {};
+  renderVoting();
+  renderMiniBoard();
+  saveState();
+}
+
 function showStats(){
-  game.classList.remove('active');finish.classList.add('active');
+  game.classList.remove('active');
+  finish.classList.add('active');
+  helpBtn.classList.remove('visible');
+
   const points=Object.fromEntries(players.map(p=>[p,0]));
   const wins=Object.fromEntries(players.map(p=>[p,0]));
   let totalDistributed=0, completedQuestions=0, maxPossible=0;
@@ -489,62 +602,8 @@ function showStats(){
     if(high>0)players.forEach(player=>{if(tally[player]===high)wins[player]++;});
   });
 
-  const missing=maxPossible-totalDistributed;
-  document.getElementById('finishSummary').textContent=
-    `Вопросов: ${questions.length}. Распределено очков: ${totalDistributed} из ${maxPossible}. Не распределено: ${missing}. Вопросов хотя бы с одним очком: ${completedQuestions}. Победа в вопросе присуждается всем, кто набрал максимум очков (при ничьей — каждому лидеру).`;
-
-  const stats=document.getElementById('stats');stats.innerHTML='';
-  function addRanking(title,subtitle,values,unit){
-    const heading=document.createElement('div');heading.className='stats-section-title';heading.textContent=title;stats.appendChild(heading);
-    const sub=document.createElement('div');sub.className='stats-section-sub';sub.textContent=subtitle;stats.appendChild(sub);
-    const block=document.createElement('div');block.className='stats-block';stats.appendChild(block);
-    const ranked=players.map((name,order)=>({name,value:values[name],order})).sort((a,b)=>b.value-a.value||a.order-b.order);
-    const max=Math.max(1,...ranked.map(x=>x.value));
-    ranked.forEach((item,i)=>{
-      const row=document.createElement('div');row.className='stat-row';
-      const rank=document.createElement('div');rank.className='stat-rank';rank.textContent=String(i+1).padStart(2,'0');
-      const info=document.createElement('div');
-      const nameEl=document.createElement('div');nameEl.className='stat-name';
-
-      const avatar = document.createElement('span');
-      avatar.className = 'player-avatar';
-      avatar.textContent = playerAvatars[item.name];
-
-      const nameText = document.createElement('span');
-      nameText.textContent = item.name;
-
-      nameEl.append(avatar, nameText);
-
-      const bar=document.createElement('div');bar.className='stat-bar';
-      const fill=document.createElement('i');fill.style.width=(item.value/max*100)+'%';bar.appendChild(fill);
-      info.append(nameEl,bar);
-      const count=document.createElement('div');count.className='stat-count';count.textContent=`${item.value} ${unit}`;
-      row.append(rank,info,count);block.appendChild(row);
-    });
-  }
-  addRanking('1. ОБЩЕЕ КОЛИЧЕСТВО ОЧКОВ','Каждое очко, отданное игроку, суммируется по всем вопросам.',points,'очк.');
-  addRanking('2. ОБЩЕЕ КОЛИЧЕСТВО ПОБЕД','Победа за вопрос — максимум очков. При равенстве победа засчитывается всем лидерам.',wins,'поб.');
-}
-document.getElementById('startBtn').addEventListener('click',showGame);
-document.getElementById('againBtn').addEventListener('click',()=>{
-  intro.style.display='block';
-  intro.classList.remove('hidden');
-  finish.classList.remove('active');
-  game.classList.remove('active');
-});
-
-let startX=0,startY=0,pointerDown=false,moved=false;
-card.addEventListener('pointerdown',e=>{pointerDown=true;moved=false;startX=e.clientX;startY=e.clientY;},{passive:true});
-card.addEventListener('pointerup',e=>{
-  if(!pointerDown)return;pointerDown=false;
-  const dx=e.clientX-startX,dy=e.clientY-startY;
-  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){
-    moved=true;
-    if(dx>0)prev();else next();
-  } else if(Math.abs(dx)<12&&Math.abs(dy)<12){
-    const rect=card.getBoundingClientRect();
-    if(e.clientX<rect.left+rect.width/2)prev();else next();
-  }
-},{passive:true});
-card.addEventListener('pointercancel',()=>{pointerDown=false;},{passive:true});
-</script></body></html>
+  /* Победитель */
+  const rankedPoints = players.map(p=>({p, v:points[p]})).sort((a,b)=>b.v-a.v);
+  const winner = rankedPoints[0];
+  const winnerBlock = document.getElementById('winnerBlock');
+  if

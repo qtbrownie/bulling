@@ -176,7 +176,7 @@ h1 span{color:var(--red)}
 }
 .mode:active{transform:scale(.97)}
 
-/* Голосование: очки 1..11 */
+/* Голосование: очки 1..10 */
 .answer-area{margin-top:17px}
 .answer-heading{
   display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;
@@ -198,7 +198,16 @@ h1 span{color:var(--red)}
   transition:border-color .15s,background .15s;
 }
 .player-row.has-points{border-color:#65bd8870;background:#1d6b4c26}
-.player-name{font-weight:850;font-size:14px;overflow-wrap:anywhere}
+.player-name{display:flex;align-items:center;gap:8px;font-weight:850;font-size:14px;overflow-wrap:anywhere}
+.player-avatar{
+  font-size:20px;line-height:1;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-2px)}
+  100%{transform:translateY(0)}
+}
 .point-buttons{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:200px}
 .point-btn{
   min-width:26px;height:26px;padding:0 6px;border-radius:8px;border:1px solid var(--line);
@@ -221,7 +230,7 @@ h1 span{color:var(--red)}
   padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:#ffffff09;
 }
 .stat-rank{color:var(--gold);font-size:12px;font-weight:900}
-.stat-name{font-weight:850;font-size:14px}
+.stat-name{display:flex;align-items:center;gap:6px;font-weight:850;font-size:14px}
 .stat-count{font-size:13px;color:var(--gold);font-weight:900}
 .stat-bar{height:4px;background:#ffffff15;border-radius:8px;overflow:hidden;margin-top:6px}
 .stat-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:8px}
@@ -256,7 +265,7 @@ h1 span{color:var(--red)}
 <section class="intro" id="intro">
   <div class="eyebrow">Праздник к нам приходит. Кому-то — нет.</div>
   <h1>БУЛЛИ<br><span>НГ.</span></h1>
-  <p class="intro-copy">200 вопросов — от безобидного новогоднего кринжа до такого, после чего общий чат придётся переименовать. Распределяйте очки между игроками за столом: всего 11 очков на вопрос. Дружба — временная, скриншоты — навсегда.</p>
+  <p class="intro-copy">200 вопросов — от безобидного новогоднего кринжа до такого, после чего общий чат придётся переименовать. Распределяйте очки между игроками за столом: всего 11 очков на вопрос, но одному игроку можно дать не больше 10. Дружба — временная, скриншоты — навсегда.</p>
   <div class="mode-wrap">
     <div class="mode-title">ВЫБЕРИ ДЛИНУ ИГРЫ</div>
     <div class="modes" id="modes">
@@ -273,7 +282,7 @@ h1 span{color:var(--red)}
   <div class="rules">
     Свайп вправо — предыдущий · влево — следующий<br>
     Нажатие слева — предыдущий · справа — следующий<br>
-    На вопрос — 11 очков. Ставь от 1 до 11 любому игроку, но сумма не больше 11.
+    На вопрос — 11 очков. Ставь от 1 до 10 любому игроку (но не больше 10 одному).
   </div>
 </section>
 <section class="game" id="game" aria-live="polite">
@@ -291,7 +300,7 @@ h1 span{color:var(--red)}
     <div class="answer-heading"><span>РАСПРЕДЕЛИ 11 ОЧКОВ</span><span id="voteProgress">0 / 11</span></div>
     <div class="vote-total" id="voteTotal"><span>Осталось очков: <strong id="pointsLeft">11</strong></span><span>Сумма: <strong id="pointsSum">0</strong> / 11</span></div>
     <div class="player-rows" id="playerRows"></div>
-    <div class="vote-footnote">Нажми цифру напротив игрока. Если лимит исчерпан — уменьши очки у кого-то другого.</div>
+    <div class="vote-footnote">Нажми цифру напротив игрока. Максимум 10 очков одному игроку. Если лимит исчерпан — уменьши очки у кого-то другого.</div>
   </div>
   <div class="tap-hint">← нажми слева — назад <span>вперёд — нажми справа →</span></div>
 </section>
@@ -308,9 +317,13 @@ const originalQuestions = ["Кто продаст лучшего друга за
 
 const players = ["Алина","Тимур","Ралина","Алёна","Данил","Роман","Анастасия","Павел","Олеся","Алексей","Вячеслав"];
 const TOTAL_POINTS = 11;
+const MAX_POINTS_PER_PLAYER = 10;
+
+const animalEmojis = ["🦊","🐼","🐸","🐨","🦁","🐵","🐯","🐮","🐷","🐺","🦄","🐙","🦖","🐧","🐸","🐹","🦦","🦥","🦔","🦩"];
 
 let questions = [...originalQuestions], index = 0, selectedCount = 50;
-let votes = {}; // votes[questionIndex] = { playerName: points }
+let votes = {};
+let playerAvatars = {};
 const intro=document.getElementById('intro'),game=document.getElementById('game'),finish=document.getElementById('finish');
 const questionEl=document.getElementById('question'),currentEl=document.getElementById('current'),cardNumber=document.getElementById('cardNumber');
 const totalCount=document.getElementById('totalCount');
@@ -326,6 +339,14 @@ function shuffle(list){
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   return a;
 }
+
+function assignAvatars() {
+  const shuffled = shuffle(animalEmojis);
+  players.forEach((p, i) => {
+    playerAvatars[p] = shuffled[i % shuffled.length];
+  });
+}
+
 document.querySelectorAll('.mode').forEach(btn=>{
   btn.addEventListener('click',()=>{
     document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
@@ -337,7 +358,9 @@ function showGame(){
   questions=shuffle(originalQuestions).slice(0,selectedCount);
   totalCount.textContent=String(selectedCount);
   index=0;votes={};
-  intro.classList.add('hidden');
+  assignAvatars();
+  intro.classList.add('hidden'); // Скрываем вводный экран
+  intro.style.display='none';    // и убираем из потока
   finish.classList.remove('active');
   game.classList.add('active');
   render();
@@ -372,23 +395,31 @@ function renderVoting(){
 
     const name=document.createElement('div');
     name.className='player-name';
-    name.textContent=player;
+    
+    const avatar = document.createElement('span');
+    avatar.className = 'player-avatar';
+    avatar.textContent = playerAvatars[player];
+    
+    const nameText = document.createElement('span');
+    nameText.textContent = player;
+    
+    name.append(avatar, nameText);
 
     const btns=document.createElement('div');
     btns.className='point-buttons';
-    for(let v=1;v<=TOTAL_POINTS;v++){
+    for(let v=1;v<=MAX_POINTS_PER_PLAYER;v++){
       const b=document.createElement('button');
       b.type='button';
       b.className='point-btn'+(ballot[player]===v?' active':'');
       b.textContent=String(v);
       b.setAttribute('aria-pressed',ballot[player]===v?'true':'false');
-      // Кнопку нельзя нажать, если с текущим значением сумма превысит лимит
+      // Проверка: сумма не больше 11 и на игрока не больше 10
       const wouldBeSum = sum - (Number(ballot[player])||0) + v;
       if(!ballot[player] && wouldBeSum>TOTAL_POINTS) b.disabled=true;
       if(ballot[player] && wouldBeSum>TOTAL_POINTS) b.disabled=true;
       b.addEventListener('click',()=>{
         const cur=Number(votes[index][player])||0;
-        if(cur===v){ // снять выбор
+        if(cur===v){
           delete votes[index][player];
         }else{
           const s=getSum(votes[index]);
@@ -454,10 +485,20 @@ function showStats(){
       const row=document.createElement('div');row.className='stat-row';
       const rank=document.createElement('div');rank.className='stat-rank';rank.textContent=String(i+1).padStart(2,'0');
       const info=document.createElement('div');
-      const name=document.createElement('div');name.className='stat-name';name.textContent=item.name;
+      const nameEl=document.createElement('div');nameEl.className='stat-name';
+      
+      const avatar = document.createElement('span');
+      avatar.className = 'player-avatar';
+      avatar.textContent = playerAvatars[item.name];
+      
+      const nameText = document.createElement('span');
+      nameText.textContent = item.name;
+      
+      nameEl.append(avatar, nameText);
+      
       const bar=document.createElement('div');bar.className='stat-bar';
       const fill=document.createElement('i');fill.style.width=(item.value/max*100)+'%';bar.appendChild(fill);
-      info.append(name,bar);
+      info.append(nameEl,bar);
       const count=document.createElement('div');count.className='stat-count';count.textContent=`${item.value} ${unit}`;
       row.append(rank,info,count);block.appendChild(row);
     });
@@ -467,6 +508,8 @@ function showStats(){
 }
 document.getElementById('startBtn').addEventListener('click',showGame);
 document.getElementById('againBtn').addEventListener('click',()=>{
+  // Возвращаем интро и убираем игровые экраны
+  intro.style.display='block';
   intro.classList.remove('hidden');
   finish.classList.remove('active');
   game.classList.remove('active');

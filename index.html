@@ -6,12 +6,54 @@
 <meta name="theme-color" content="#07150f">
 <title>Буллинг — новогодний выпуск</title>
 <style>
-:root{color-scheme:dark;--bg:#07150f;--panel:rgba(255,255,255,.075);--muted:#a9b8ad;--text:#fff8e9;--red:#e84c57;--gold:#f3c66a;--green:#1d6b4c;--line:rgba(243,198,106,.22);--line-strong:rgba(243,198,106,.45)}
+:root{
+  color-scheme:dark;
+  --bg:#07150f;
+  --panel:rgba(255,255,255,.075);
+  --muted:#a9b8ad;
+  --text:#fff8e9;
+  --red:#e84c57;
+  --gold:#f3c66a;
+  --green:#1d6b4c;
+  --line:rgba(243,198,106,.22);
+  --line-strong:rgba(243,198,106,.45);
+  --shadow:0 24px 80px rgba(0,0,0,.45);
+}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg)}
-body{min-height:100svh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse 80% 60% at 12% 8%,rgba(29,107,76,.42),transparent 55%),radial-gradient(ellipse 70% 55% at 90% 85%,rgba(232,76,87,.22),transparent 55%),radial-gradient(ellipse 60% 45% at 50% 50%,rgba(243,198,106,.08),transparent 60%),linear-gradient(160deg,#07150f 0%,#0b2117 45%,#11160f 100%);display:flex;justify-content:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 77% 12%,#f3c66a 98%,transparent),radial-gradient(1.5px 1.5px at 42% 73%,#fff 98%,transparent),radial-gradient(2px 2px at 89% 55%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 24% 88%,#f3c66a 98%,transparent),radial-gradient(1px 1px at 63% 34%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 8% 62%,#65bd88 98%,transparent);background-size:230px 210px;animation:twinkle 7s ease-in-out infinite alternate}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:linear-gradient(rgba(243,198,106,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(243,198,106,.5) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%)}
+body{
+  min-height:100svh;color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(ellipse 80% 60% at 12% 8%,rgba(29,107,76,.42),transparent 55%),
+    radial-gradient(ellipse 70% 55% at 90% 85%,rgba(232,76,87,.20),transparent 55%),
+    radial-gradient(ellipse 60% 45% at 50% 50%,rgba(243,198,106,.08),transparent 60%),
+    linear-gradient(160deg,#07150f 0%,#0b2117 45%,#11160f 100%);
+  display:flex;justify-content:center;overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.30;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 77% 12%,#f3c66a 98%,transparent),
+    radial-gradient(1.5px 1.5px at 42% 73%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 89% 55%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 24% 88%,#f3c66a 98%,transparent),
+    radial-gradient(1px 1px at 63% 34%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 8% 62%,#65bd88 98%,transparent);
+  background-size:230px 210px;
+  animation:twinkle 7s ease-in-out infinite alternate;
+}
+body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;
+  background-image:
+    linear-gradient(rgba(243,198,106,.5) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(243,198,106,.5) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%);
+}
 @keyframes twinkle{from{opacity:.22}to{opacity:.42}}
 button{font:inherit}
 .app{width:100%;max-width:760px;min-height:100svh;padding:max(20px,env(safe-area-inset-top)) 22px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;position:relative}
@@ -41,18 +83,18 @@ h1 span{color:var(--red)}
 .progress{height:4px;background:#ffffff1c;border-radius:9px;overflow:hidden;margin-bottom:6px}
 .progress>div{height:100%;width:2%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:9px;transition:width .25s}
 .progress-remaining{font-size:10px;color:var(--muted);letter-spacing:.06em;margin-bottom:16px;text-align:right}
-.question-card{min-height:min(53svh,440px);border:1px solid var(--line);border-radius:27px;padding:clamp(25px,6vw,45px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));box-shadow:0 24px 80px #0006,inset 0 1px 0 rgba(255,255,255,.08);position:relative;overflow:hidden;touch-action:pan-y;transition:opacity .18s ease, transform .18s ease}
+.question-card{min-height:min(53svh,440px);border:1px solid var(--line);border-radius:27px;padding:clamp(25px,6vw,45px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.08);position:relative;overflow:hidden;touch-action:pan-y;transition:opacity .18s ease, transform .18s ease}
 .question-card.switching{opacity:0;transform:translateY(8px)}
 .question-card:before{content:"";position:absolute;width:210px;height:210px;right:-110px;top:-115px;border-radius:50%;border:1px solid #f3c66a38;box-shadow:0 0 0 18px #f3c66a0a,0 0 0 38px #f3c66a08}
-.q-label{color:var(--gold);font-size:10px;font-weight:950;letter-spacing:.2em;text-transform:uppercase;position:relative}
+.q-label{color:var(--gold);font-size:10px;font-weight:950;letter-spacing:.2em;text-transform:uppercase;position:relative;display:flex;align-items:center;gap:6px}
+.q-label .ny-tag{font-size:14px;letter-spacing:0}
 .question{position:relative;font-size:clamp(25px,6.2vw,42px);line-height:1.16;letter-spacing:-.045em;font-weight:900;margin:34px 0;overflow-wrap:anywhere}
 .card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:10px;letter-spacing:.07em;text-transform:uppercase;position:relative}
 .swipe-hint{white-space:nowrap}
 .mini-board{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--muted);letter-spacing:.04em}
 .mini-board .chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:#ffffff09}
 .mini-board .chip .em{font-size:15px;line-height:1}
-.mini-board .chip.gold{border-color:var(--line-strong);color:var(--gold);background:#f3c66a14}
-.finish{text-align:center;border:1px solid var(--line);border-radius:26px;padding:35px 24px;background:linear-gradient(145deg,#ffffff16,#ffffff06);box-shadow:0 24px 80px #0006,inset 0 1px 0 rgba(255,255,255,.08)}
+.finish{text-align:center;border:1px solid var(--line);border-radius:26px;padding:35px 24px;background:linear-gradient(145deg,#ffffff16,#ffffff06);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.08)}
 .finish-icon{font-size:54px;margin-bottom:15px}
 .finish h2{font-size:clamp(34px,9vw,54px);line-height:.95;letter-spacing:-.06em;margin:0 0 15px}
 .finish p{color:#d2d9cf;line-height:1.55;margin:0 auto 25px;max-width:420px}
@@ -111,14 +153,7 @@ h1 span{color:var(--red)}
 .last-roster-btn:hover{background:#ffffff14}
 .last-roster-btn.hidden{display:none}
 
-/* Кнопка «Добавить игрока» в игре */
-.add-player-in-game{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line-strong);
-  border-radius:12px;background:#f3c66a08;color:var(--gold);
-  font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.03em;
-  transition:background .15s,border-color .15s;
-}
+.add-player-in-game{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line-strong);border-radius:12px;background:#f3c66a08;color:var(--gold);font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.03em;transition:background .15s,border-color .15s}
 .add-player-in-game:hover{background:#f3c66a14;border-color:var(--gold)}
 .add-player-in-game:disabled{opacity:.5;cursor:not-allowed}
 .add-player-in-game .count{font-size:10px;color:var(--muted);font-weight:700}
@@ -162,8 +197,11 @@ h1 span{color:var(--red)}
 .swipe-actions .forward{border:1px solid #f3c66a55;background:linear-gradient(100deg,#f3c66a,#fff0b7);color:#1b160d;box-shadow:0 8px 24px #f3c66a22}
 .swipe-actions .forward:hover{box-shadow:0 12px 30px #f3c66a33}
 .swipe-actions button:active{transform:scale(.97)}
-.finish-early-btn{display:block;margin:18px auto 0;border:none;background:transparent;color:#7c8b80;font-size:10px;font-weight:700;cursor:pointer;letter-spacing:.06em;text-decoration:underline;text-decoration-color:#7c8b8055;text-underline-offset:3px;padding:8px 10px;transition:color .15s}
-.finish-early-btn:hover{color:#a5b3a8}
+
+.finish-actions{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+.finish-actions .ghost{background:transparent;border:none;color:#7c8b80;font-size:10px;font-weight:700;cursor:pointer;letter-spacing:.06em;text-decoration:underline;text-decoration-color:#7c8b8055;text-underline-offset:3px;padding:8px 10px;transition:color .15s}
+.finish-actions .ghost:hover{color:#a5b3a8}
+
 .hidden-by-mode{display:none !important}
 .stats{margin:22px 0 25px;text-align:left;display:flex;flex-direction:column;gap:8px}
 .stat-row{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:#ffffff09}
@@ -177,27 +215,36 @@ h1 span{color:var(--red)}
 .stats-section-title{font-size:11px;font-weight:950;letter-spacing:.16em;color:var(--gold);text-align:left;margin:24px 0 9px}
 .stats-section-sub{font-size:10px;color:var(--muted);text-align:left;margin:-3px 0 10px;line-height:1.45}
 .stats-block{display:flex;flex-direction:column;gap:8px;margin-bottom:15px}
+.stat-small{font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+
 .help-btn{position:fixed;top:max(18px,env(safe-area-inset-top));right:18px;z-index:50;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;color:var(--gold);font-weight:950;font-size:16px;cursor:pointer;display:none;backdrop-filter:blur(6px);transition:background .15s,border-color .15s}
 .help-btn.visible{display:grid;place-items:center}
 .help-btn:hover{background:#ffffff1f;border-color:var(--line-strong)}
 .modal-backdrop{position:fixed;inset:0;background:#000a;backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:22px}
 .modal-backdrop.open{display:flex}
-.modal-card{width:100%;max-width:420px;background:linear-gradient(160deg,#0e2519,#0b1d14);border:1px solid var(--line-strong);border-radius:22px;padding:24px 22px;box-shadow:0 24px 80px #000a;animation:appear .25s ease both;max-height:85svh;overflow-y:auto}
+.modal-card{width:100%;max-width:440px;background:linear-gradient(160deg,#0e2519,#0b1d14);border:1px solid var(--line-strong);border-radius:22px;padding:24px 22px;box-shadow:var(--shadow);animation:appear .25s ease both;max-height:85svh;overflow-y:auto}
 .modal-card h3{margin:0 0 12px;font-size:20px;letter-spacing:-.03em;color:var(--gold)}
 .modal-card p,.modal-card li{color:#d2d9cf;font-size:13px;line-height:1.55}
 .modal-card ul{padding-left:18px;margin:8px 0 16px}
 .modal-card .close-row{display:flex;justify-content:flex-end;margin-top:6px}
 
-/* Модалка добавления игрока во время игры */
 .midgame-modal .midgame-input-row{display:flex;gap:6px;margin:14px 0 6px}
 .midgame-modal .midgame-input-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#ffffff0b;color:var(--text);font-size:14px;outline:none}
 .midgame-modal .midgame-input-row input:focus{border-color:var(--line-strong)}
 .midgame-modal .midgame-input-row button{border:1px solid #f3c66a55;border-radius:10px;padding:11px 16px;background:linear-gradient(100deg,#f3c66a,#fff0b7);color:#1b160d;font-weight:900;font-size:13px;cursor:pointer}
-.midgame-modal .midgame-hint{font-size:11px;color:var(--muted);line-height:1.5;margin:6px 0 16px}
+.midgame-modal .midgame-hint{font-size:11px;color:var(--muted);line-height:1.5;margin:6px 0 12px}
+.midgame-modal .midgame-list{display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto;margin-bottom:12px}
 .midgame-modal .midgame-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .midgame-modal .midgame-actions button{border-radius:10px;padding:10px 14px;font-weight:800;font-size:12px;cursor:pointer;letter-spacing:.04em}
 .midgame-modal .midgame-actions .cancel{border:1px solid var(--line);background:#ffffff08;color:var(--text)}
 .midgame-modal .midgame-actions .add{border:1px solid #f3c66a55;background:linear-gradient(100deg,#f3c66a,#fff0b7);color:#1b160d}
+
+/* Модалка выбора: продолжить/заново/в меню */
+.resume-modal .resume-buttons{display:flex;flex-direction:column;gap:8px;margin:14px 0 6px}
+.resume-modal .resume-buttons button{width:100%;border-radius:12px;padding:14px 16px;font-weight:900;font-size:13px;cursor:pointer;letter-spacing:.04em}
+.resume-modal .resume-buttons .continue-btn{border:1px solid #f3c66a55;background:linear-gradient(100deg,#f3c66a,#fff0b7);color:#1b160d}
+.resume-modal .resume-buttons .new-btn{border:1px solid var(--line);background:#ffffff08;color:var(--text)}
+.resume-modal .resume-buttons .menu-btn{border:1px solid transparent;background:transparent;color:#7c8b80;text-decoration:underline;text-underline-offset:3px}
 
 @media(min-width:600px){.app{padding-left:34px;padding-right:34px}.question-card{min-height:390px}}
 @media(max-height:650px){main{padding-top:16px;padding-bottom:10px}.question-card{min-height:min(47svh,340px)}.question{margin:22px 0}}
@@ -249,7 +296,7 @@ h1 span{color:var(--red)}
   <div class="progress"><div id="progressBar"></div></div>
   <div class="progress-remaining" id="progressRemaining">ещё 49 вопросов</div>
   <article class="question-card" id="card">
-    <div class="q-label">Кому достанется этот титул?</div>
+    <div class="q-label" id="qLabel">Кому достанется этот титул?</div>
     <div class="question" id="question"></div>
     <div class="card-bottom"><span id="cardNumber">КАРТОЧКА 001</span><span class="swipe-hint" id="swipeHint">← ЛЕВО: НАЗАД · ВПРАВО: ДАЛЬШЕ →</span></div>
   </article>
@@ -269,7 +316,10 @@ h1 span{color:var(--red)}
 
   <div class="swipe-actions" id="swipeArea"><button class="back" id="prevBtn" type="button">← Назад</button><button class="forward" id="swipeNextBtn" type="button">Дальше →</button></div>
   <div class="tap-hint" id="tapHint">← нажми слева — назад <span>вперёд — нажми справа →</span></div>
-  <button class="finish-early-btn" id="finishEarlyBtn" type="button">завершить игру досрочно</button>
+  <div class="finish-actions">
+    <button class="ghost" id="finishEarlyBtn" type="button">завершить игру досрочно</button>
+    <button class="ghost" id="backToMenuBtn" type="button">← в главное меню</button>
+  </div>
 </section>
 <section class="finish" id="finish">
   <div class="finish-icon">🥂</div><h2>ИТОГИ<br>БУЛЛИНГА</h2>
@@ -289,24 +339,37 @@ h1 span{color:var(--red)}
     <p><b>Режим «Классика»:</b></p>
     <ul><li>Свайп вправо — предыдущий вопрос, влево — следующий.</li><li>Тап по левой половине карточки — назад, по правой — вперёд.</li><li>Свайпы работают по всей игровой области, не только по карточке.</li></ul>
     <p><b>Режим «Опрос»:</b></p>
-    <ul><li>Очки распределяются между добавленными игроками.</li><li>Количество очков на раунд = количеству игроков.</li><li>Максимум одному игроку = количеству игроков минус 1.</li><li>Свайпы отключены. Переход — кнопкой «Следующий вопрос».</li><li>Можно добавлять игроков прямо во время игры — лимиты пересчитаются автоматически.</li></ul>
-    <p><b>Досрочное завершение:</b> мелкая ссылка внизу игрового экрана. Статистика покажет только пройденные вопросы.</p>
-    <p><b>Прогресс сохраняется</b> — если случайно обновить страницу, игра продолжится.</p>
+    <ul><li>Очки распределяются между добавленными игроками.</li><li>Количество очков на раунд = количеству игроков.</li><li>Максимум одному игроку = количеству игроков минус 1.</li><li>Свайпы отключены. Переход — кнопкой «Следующий вопрос».</li><li>Можно добавлять и удалять игроков прямо во время игры. Голоса удалённого игрока сохраняются.</li></ul>
+    <p><b>Досрочное завершение:</b> ссылка внизу игрового экрана. Статистика покажет только пройденные вопросы.</p>
+    <p><b>Прогресс сохраняется</b> — при следующем открытии появится выбор: продолжить, начать заново или вернуться в меню.</p>
     <div class="close-row"><button class="primary" id="closeHelp" style="max-width:140px;padding:12px 16px">Понятно</button></div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="midgameModal">
-  <div class="modal-card midgame-modal" role="dialog" aria-modal="true">
-    <h3>Добавить игрока</h3>
-    <p style="margin:0 0 6px;color:#d2d9cf;font-size:13px;line-height:1.5">Новый игрок появится в текущем раунде. Общее число очков и лимит на одного игрока пересчитаются автоматически.</p>
+<div class="modal-backdrop midgame-modal" id="midgameModal">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <h3>Игроки в игре</h3>
+    <p style="margin:0 0 6px;color:#d2d9cf;font-size:13px;line-height:1.5">Добавляй и удаляй игроков прямо во время игры. Лимиты очков пересчитываются автоматически. Голоса удалённого игрока сохраняются.</p>
+    <div class="midgame-list" id="midgameList"></div>
     <div class="midgame-input-row">
-      <input id="midgameInput" type="text" placeholder="Имя игрока" maxlength="20" autocomplete="off">
+      <input id="midgameInput" type="text" placeholder="Имя нового игрока" maxlength="20" autocomplete="off">
+      <button id="midgameAdd" type="button">Добавить</button>
     </div>
-    <div class="midgame-hint" id="midgameHint">Игроков в игре: —</div>
+    <div class="midgame-hint" id="midgameHint"></div>
     <div class="midgame-actions">
-      <button class="cancel" id="midgameCancel" type="button">Отмена</button>
-      <button class="add" id="midgameAdd" type="button">Добавить</button>
+      <button class="cancel" id="midgameClose" type="button">Готово</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop resume-modal" id="resumeModal">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <h3>Продолжить игру?</h3>
+    <p id="resumeText">Найдена незавершённая игра.</p>
+    <div class="resume-buttons">
+      <button class="continue-btn" id="resumeContinue" type="button">Продолжить</button>
+      <button class="new-btn" id="resumeNew" type="button">Начать заново</button>
+      <button class="menu-btn" id="resumeMenu" type="button">в главное меню</button>
     </div>
   </div>
 </div>
@@ -353,7 +416,6 @@ const NEW_YEAR_QUESTIONS = [
   "Кто в новогоднюю ночь переспит с двумя людьми из одной компании и утром устроит им очную ставку?",
   "Кто на Новый год начнёт генеральную уборку за 10 минут до прихода гостей и выгонит всех на улицу?",
   "Кто накинется на чужую тарелку с оливье, потому что «диета не считается в праздник», а потом обвинит хозяина в жадности?",
-  "Кто на Новый год подарит всем по одной картофелине, объяснив, что это «символ стабильности и достатка», а сам будет есть икру?",
   "Кто устроит пожар на балконе, запуская салют в закрытом помещении, и свалит вину на кота?",
   "Кто в новогоднюю ночь позвонит бывшему и предложит «просто поговорить», а через час окажется у него дома?",
   "Кто на Новый год сольёт в общий чат интимные фото коллеги с корпоратива и подпишет «смотрите, как весело»?",
@@ -362,8 +424,9 @@ const NEW_YEAR_QUESTIONS = [
   "Кто на Новый год подарит жене сертификат на пластическую операцию и скажет, что это «намёк»?",
   "Кто на новогоднем корпоративе сольёт в общий чат переписку с любовницей начальника и подпишет «случайно»?",
   "Кто в новогоднюю ночь устроит драку из-за последнего мандарина и вызовет полицию?",
-  "Кто на Новый год подарит всем по одной картофелине, объяснив, что это «символ стабильности и достатка», а сам будет есть икру?",
-  "Кто 1 января выложит в соцсети фото чужой квартиры и подпишет «моя новая жизнь», чтобы все завидовали?"
+  "Кто на Новый год выложит в соцсети фото чужой квартиры и подпишет «моя новая жизнь», чтобы все завидовали?",
+  "Кто на новогоднем застолье выложит в общий чат видео, как один из гостей падает под стол, и подпишет «наш новый герой»?",
+  "Кто 31 декабря подарит жене билет на самолёт в одну сторону без обратного и назовёт это «сюрпризом»?"
 ];
 
 const OTHER_QUESTIONS = [
@@ -569,21 +632,118 @@ const OTHER_QUESTIONS = [
 ];
 
 const MAX_PLAYERS = 11;
-const STORAGE_KEY = 'bulling_ng_state_v6';
+const STORAGE_KEY = 'bulling_ng_state_v7';
 const ROSTER_KEY = 'bulling_ng_last_roster';
 const animalEmojis = ["🦊","🐼","🐸","🐨","🦁","🐵","🐯","🐮","🐷","🐺","🦄","🐙","🦖","🐧","🐹","🦦","🦥","🦔","🦩"];
 
+/* === Состояние === */
 let questions = [], index = 0, selectedCount = 50;
 let votes = {};
 let playerAvatars = {};
 let gameMode = 'swipe';
 let activePlayers = [];
-let totalPoints = 0;
-let maxPerPlayer = 0;
+let totalPoints = 0, maxPerPlayer = 0;
 let earlyFinish = false;
+let finished = false;
+let playerMeta = {}; // { name: { joinedAt, leftAt } }
 
+/* === Утилиты === */
+function shuffle(list){
+  const a=[...list];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function normalizeText(s){
+  return s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+function dedupe(list){
+  const seen = new Set();
+  const out = [];
+  for(const q of list){
+    const k = normalizeText(q);
+    if(seen.has(k)) continue;
+    seen.add(k); out.push(q);
+  }
+  return out;
+}
+
+/* === Списки вопросов === */
+const NEW_YEAR_CLEAN = dedupe(NEW_YEAR_QUESTIONS);
+const OTHER_CLEAN = dedupe(OTHER_QUESTIONS);
+const ALL_NEW_YEAR = new Set(NEW_YEAR_CLEAN);
+
+function pickQuestions(count){
+  let wantNY = Math.max(1, Math.round(count * 0.25));
+  wantNY = Math.min(wantNY, NEW_YEAR_CLEAN.length);
+  let wantOther = count - wantNY;
+  wantOther = Math.min(wantOther, OTHER_CLEAN.length);
+  const ny = shuffle(NEW_YEAR_CLEAN).slice(0, wantNY);
+  const other = shuffle(OTHER_CLEAN).slice(0, wantOther);
+  const total = ny.concat(other);
+  if(total.length < count){
+    console.warn(`Запрошено ${count} вопросов, доступно ${total.length}. Игра будет короче.`);
+  }
+  return shuffle(total);
+}
+
+function isNewYearQuestion(q){
+  return ALL_NEW_YEAR.has(q);
+}
+
+function assignMissingAvatars(){
+  const used = new Set(activePlayers.map(p=>playerAvatars[p]).filter(Boolean));
+  const free = animalEmojis.filter(e=>!used.has(e));
+  for(const p of activePlayers){
+    if(!playerAvatars[p]){
+      playerAvatars[p] = free.length
+        ? free.splice(Math.floor(Math.random()*free.length), 1)[0]
+        : animalEmojis[Math.floor(Math.random()*animalEmojis.length)];
+    }
+  }
+}
+
+/* === Дебаунс сохранения === */
+let saveTimer = null;
+function saveState(force){
+  if(saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
+  const doSave = () => {
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        questions, votes, index, selectedCount,
+        playerAvatars, gameMode, activePlayers, earlyFinish, finished, playerMeta
+      }));
+    }catch(e){}
+  };
+  if(force){ doSave(); return; }
+  saveTimer = setTimeout(doSave, 200);
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !Array.isArray(s.questions) || !s.questions.length) return null;
+    if(!s.activePlayers || !Array.isArray(s.activePlayers)) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function clearState(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} }
+
+function saveRoster(){ try{ localStorage.setItem(ROSTER_KEY, JSON.stringify(activePlayers)); }catch(e){} }
+function getLastRoster(){
+  try{
+    const raw = localStorage.getItem(ROSTER_KEY);
+    if(!raw) return [];
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+
+/* === DOM === */
 const intro=document.getElementById('intro'),game=document.getElementById('game'),finish=document.getElementById('finish');
 const questionEl=document.getElementById('question'),currentEl=document.getElementById('current'),cardNumber=document.getElementById('cardNumber');
+const qLabel=document.getElementById('qLabel');
 const totalCount=document.getElementById('totalCount');
 const progressBar=document.getElementById('progressBar'),percent=document.getElementById('percent'),card=document.getElementById('card');
 const progressRemaining=document.getElementById('progressRemaining');
@@ -612,6 +772,7 @@ const playersCount=document.getElementById('playersCount');
 const playerInput=document.getElementById('playerInput');
 const addPlayerBtn=document.getElementById('addPlayerBtn');
 const finishEarlyBtn=document.getElementById('finishEarlyBtn');
+const backToMenuBtn=document.getElementById('backToMenuBtn');
 const lastRosterBtn=document.getElementById('lastRosterBtn');
 
 const addPlayerInGameBtn=document.getElementById('addPlayerInGameBtn');
@@ -620,65 +781,27 @@ const midgameModal=document.getElementById('midgameModal');
 const midgameInput=document.getElementById('midgameInput');
 const midgameHint=document.getElementById('midgameHint');
 const midgameAdd=document.getElementById('midgameAdd');
-const midgameCancel=document.getElementById('midgameCancel');
+const midgameList=document.getElementById('midgameList');
+const midgameClose=document.getElementById('midgameClose');
 
-function shuffle(list){
-  const a=[...list];
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
-  return a;
-}
+const resumeModal=document.getElementById('resumeModal');
+const resumeText=document.getElementById('resumeText');
+const resumeContinue=document.getElementById('resumeContinue');
+const resumeNew=document.getElementById('resumeNew');
+const resumeMenu=document.getElementById('resumeMenu');
 
-function pickQuestions(count){
-  const quarter = Math.max(1, Math.round(count * 0.25));
-  const rest = count - quarter;
-  const ny = shuffle(NEW_YEAR_QUESTIONS).slice(0, quarter);
-  const other = shuffle(OTHER_QUESTIONS).slice(0, rest);
-  return shuffle(ny.concat(other));
-}
-
-function assignAvatars() {
-  const shuffled = shuffle(animalEmojis);
-  activePlayers.forEach((p, i) => {
-    if(!playerAvatars[p]) playerAvatars[p] = shuffled[i % shuffled.length];
-  });
+/* === Игроки === */
+function recalcLimits(){
+  const n = activePlayers.length;
+  totalPoints = n;
+  maxPerPlayer = Math.max(1, n - 1);
+  voteHeading.textContent = n > 0 ? `РАСПРЕДЕЛИ ${totalPoints} ОЧКОВ` : 'РАСПРЕДЕЛИ ОЧКИ';
+  if(inGameCount){
+    inGameCount.textContent = `${n} / ${MAX_PLAYERS}`;
+    addPlayerInGameBtn.disabled = n >= MAX_PLAYERS;
+  }
 }
 
-function saveState(){
-  try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      questions, votes, index, selectedCount, playerAvatars, gameMode, activePlayers, earlyFinish
-    }));
-  }catch(e){}
-}
-function loadState(){
-  try{
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if(!raw) return false;
-    const s = JSON.parse(raw);
-    if(!s || !Array.isArray(s.questions) || !s.questions.length) return false;
-    questions = s.questions;
-    votes = s.votes || {};
-    index = Math.max(0, Math.min(s.index||0, questions.length-1));
-    selectedCount = s.selectedCount || questions.length;
-    playerAvatars = s.playerAvatars || {};
-    gameMode = s.gameMode === 'vote' ? 'vote' : 'swipe';
-    activePlayers = Array.isArray(s.activePlayers) ? s.activePlayers : [];
-    earlyFinish = !!s.earlyFinish;
-    recalcLimits();
-    return true;
-  }catch(e){ return false; }
-}
-function clearState(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} }
-
-function saveRoster(){ try{ localStorage.setItem(ROSTER_KEY, JSON.stringify(activePlayers)); }catch(e){} }
-function getLastRoster(){
-  try{
-    const raw = localStorage.getItem(ROSTER_KEY);
-    if(!raw) return [];
-    const arr = JSON.parse(raw);
-    return Array.isArray(arr) ? arr : [];
-  }catch(e){ return []; }
-}
 function refreshLastRosterBtn(){
   const last = getLastRoster();
   if(!last.length || activePlayers.length >= MAX_PLAYERS){
@@ -692,23 +815,15 @@ lastRosterBtn.addEventListener('click',()=>{
   const last = getLastRoster();
   if(!last.length) return;
   activePlayers = last.slice(0, MAX_PLAYERS);
-  assignAvatars();
+  activePlayers.forEach(p=>{
+    if(!playerMeta[p]) playerMeta[p] = { joinedAt: 0, leftAt: null };
+  });
+  assignMissingAvatars();
   recalcLimits();
   renderPlayersList();
   saveRoster();
-  saveState();
+  saveState(true);
 });
-
-function recalcLimits(){
-  const n = activePlayers.length;
-  totalPoints = n;
-  maxPerPlayer = Math.max(1, n - 1);
-  voteHeading.textContent = n > 0 ? `РАСПРЕДЕЛИ ${totalPoints} ОЧКОВ` : 'РАСПРЕДЕЛИ ОЧКИ';
-  if(inGameCount){
-    inGameCount.textContent = `${n} / ${MAX_PLAYERS}`;
-    addPlayerInGameBtn.disabled = n >= MAX_PLAYERS;
-  }
-}
 
 function renderPlayersList(){
   playersCount.textContent = `${activePlayers.length} / ${MAX_PLAYERS}`;
@@ -724,40 +839,122 @@ function renderPlayersList(){
       const av = document.createElement('span'); av.className='av'; av.textContent = playerAvatars[name] || '🎄';
       const nm = document.createElement('span'); nm.textContent = name;
       const del = document.createElement('button'); del.className='del'; del.type='button'; del.textContent='✕';
-      del.addEventListener('click',()=>{
-        activePlayers = activePlayers.filter(p=>p!==name);
-        delete playerAvatars[name];
-        recalcLimits();
-        renderPlayersList();
-        if(game.classList.contains('active') && gameMode === 'vote'){
-          renderVoting();
-          renderMiniBoard();
-        }
-        saveRoster();
-        saveState();
-      });
+      del.addEventListener('click',()=>removePlayerEverywhere(name));
       div.append(av, nm, del);
       playersList.appendChild(div);
     });
   }
   refreshLastRosterBtn();
 }
-function addPlayer(){
+
+function addPlayerFromIntro(){
   const raw = playerInput.value.trim();
   if(!raw) return;
   if(activePlayers.length >= MAX_PLAYERS) return;
-  if(activePlayers.includes(raw)) return;
+  if(activePlayers.includes(raw)){ playerInput.value=''; return; }
   activePlayers.push(raw);
-  assignAvatars();
+  if(!playerMeta[raw]) playerMeta[raw] = { joinedAt: 0, leftAt: null };
+  assignMissingAvatars();
   playerInput.value = '';
   recalcLimits();
   renderPlayersList();
   saveRoster();
-  saveState();
+  saveState(true);
 }
-addPlayerBtn.addEventListener('click', addPlayer);
-playerInput.addEventListener('keydown',(e)=>{ if(e.key==='Enter'){ e.preventDefault(); addPlayer(); } });
+addPlayerBtn.addEventListener('click', addPlayerFromIntro);
+playerInput.addEventListener('keydown',(e)=>{ if(e.key==='Enter'){ e.preventDefault(); addPlayerFromIntro(); } });
 
+/* === Удаление игрока (голоса сохраняются) === */
+function removePlayerEverywhere(name){
+  const wasActive = activePlayers.includes(name);
+  if(!wasActive) return;
+  activePlayers = activePlayers.filter(p=>p!==name);
+  if(playerMeta[name] && playerMeta[name].leftAt == null){
+    playerMeta[name].leftAt = index; // фиксируем, на каком вопросе ушёл
+  }
+  delete playerAvatars[name];
+  recalcLimits();
+  renderPlayersList();
+  saveRoster();
+  if(game.classList.contains('active') && gameMode === 'vote'){
+    renderVoting();
+    renderMiniBoard();
+  }
+  saveState(true);
+}
+
+/* === Модалка добавления/удаления в игре === */
+function openMidgameModal(){
+  if(activePlayers.length >= MAX_PLAYERS) return;
+  midgameInput.value = '';
+  renderMidgameList();
+  updateMidgameHint();
+  midgameModal.classList.add('open');
+  setTimeout(()=>midgameInput.focus(), 100);
+}
+function closeMidgameModal(){ midgameModal.classList.remove('open'); }
+function renderMidgameList(){
+  midgameList.innerHTML = '';
+  if(!activePlayers.length){
+    midgameList.innerHTML = '<div class="players-empty">Пока никого нет</div>';
+    return;
+  }
+  activePlayers.forEach(name=>{
+    const div = document.createElement('div');
+    div.className = 'player-remove';
+    const av = document.createElement('span'); av.className='av'; av.textContent = playerAvatars[name] || '🎄';
+    const nm = document.createElement('span'); nm.textContent = name;
+    const del = document.createElement('button'); del.className='del'; del.type='button'; del.textContent='✕';
+    del.addEventListener('click',()=>{
+      removePlayerEverywhere(name);
+      renderMidgameList();
+      updateMidgameHint();
+    });
+    div.append(av, nm, del);
+    midgameList.appendChild(div);
+  });
+}
+function updateMidgameHint(){
+  const n = activePlayers.length;
+  midgameHint.textContent = n >= MAX_PLAYERS
+    ? `Достигнут лимит ${MAX_PLAYERS} игроков.`
+    : `Игроков: ${n} / ${MAX_PLAYERS}. Очков на раунд: ${n}, максимум на одного: ${Math.max(1, n-1)}.`;
+  midgameAdd.disabled = n >= MAX_PLAYERS;
+  midgameInput.disabled = n >= MAX_PLAYERS;
+}
+function addPlayerMidgame(){
+  const raw = midgameInput.value.trim();
+  if(!raw){ midgameInput.focus(); return; }
+  if(activePlayers.length >= MAX_PLAYERS){ updateMidgameHint(); return; }
+  if(activePlayers.includes(raw)){ midgameHint.textContent = 'Игрок с таким именем уже есть.'; return; }
+  activePlayers.push(raw);
+  if(!playerMeta[raw]) playerMeta[raw] = { joinedAt: index, leftAt: null };
+  assignMissingAvatars();
+  midgameInput.value = '';
+  recalcLimits();
+  renderMidgameList();
+  updateMidgameHint();
+  saveRoster();
+  if(game.classList.contains('active') && gameMode === 'vote'){
+    renderVoting();
+    renderMiniBoard();
+  }
+  saveState(true);
+  midgameInput.focus();
+}
+addPlayerInGameBtn.addEventListener('click', openMidgameModal);
+midgameClose.addEventListener('click', closeMidgameModal);
+midgameAdd.addEventListener('click', addPlayerMidgame);
+midgameInput.addEventListener('keydown',(e)=>{ if(e.key==='Enter'){ e.preventDefault(); addPlayerMidgame(); } });
+/* П.7: не закрываем по клику на фон, если поле не пустое */
+midgameModal.addEventListener('click',(e)=>{
+  if(e.target===midgameModal){
+    if(midgameInput.value.trim()) return;
+    closeMidgameModal();
+  }
+});
+
+/* === Режимы и длина === */
 document.querySelectorAll('.game-mode').forEach(btn=>{
   btn.addEventListener('click',()=>{
     document.querySelectorAll('.game-mode').forEach(b=>b.classList.remove('active'));
@@ -767,12 +964,11 @@ document.querySelectorAll('.game-mode').forEach(btn=>{
     refreshLastRosterBtn();
   });
 });
-
 document.querySelectorAll('.mode').forEach(btn=>{
   btn.addEventListener('click',()=>{
     document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
-    selectedCount=Number(btn.dataset.count);
+    selectedCount = Number(btn.dataset.count);
   });
 });
 
@@ -783,36 +979,52 @@ function applyModeVisibility(){
   miniBoard.classList.toggle('hidden-by-mode', !isVote);
   tapHint.classList.toggle('hidden-by-mode', isVote);
   swipeHint.classList.toggle('hidden-by-mode', isVote);
+  finishEarlyBtn.classList.toggle('hidden-by-mode', !isVote); // П.3: скрываем в «Классике»
   card.style.touchAction = isVote ? 'auto' : 'pan-y';
   if(isVote){ renderVoting(); } else { nextBtn.disabled = false; }
 }
 
-function showGame(){
-  if(gameMode === 'vote' && activePlayers.length < 2){
-    alert('Для режима «Опрос» добавь хотя бы 2 игроков.');
-    return;
+/* === Запуск === */
+function startGame(){
+  if(gameMode === 'vote'){
+    if(activePlayers.length < 2){
+      alert('Для режима «Опрос» добавь хотя бы 2 игроков.');
+      return;
+    }
+    activePlayers.forEach(p=>{
+      if(!playerMeta[p]) playerMeta[p] = { joinedAt: 0, leftAt: null };
+    });
   }
   questions = pickQuestions(selectedCount);
-  totalCount.textContent=String(selectedCount);
-  index=0;votes={};earlyFinish=false;
-  if(gameMode === 'vote'){
-    activePlayers.forEach(p=>{ if(!playerAvatars[p]) playerAvatars[p] = animalEmojis[Math.floor(Math.random()*animalEmojis.length)]; });
-    saveRoster();
-  }
+  selectedCount = questions.length;
+  index = 0; votes = {}; earlyFinish = false; finished = false;
+  assignMissingAvatars();
+  if(gameMode === 'vote') saveRoster();
   intro.classList.add('hidden');
-  intro.style.display='none';
+  intro.style.display = 'none';
   finish.classList.remove('active');
+  resumeModal.classList.remove('open');
   game.classList.add('active');
   helpBtn.classList.add('visible');
   applyModeVisibility();
-  saveState();
+  saveState(true);
   render(true);
 }
 
+function showIntro(){
+  intro.style.display = 'block';
+  intro.classList.remove('hidden');
+  finish.classList.remove('active');
+  game.classList.remove('active');
+  resumeModal.classList.remove('open');
+  helpBtn.classList.remove('visible');
+}
+
+/* === Рендер вопроса === */
 function updateProgress(){
   const n = index + 1;
   const total = questions.length;
-  const p = n / total * 100;
+  const p = Math.min(100, n / total * 100);
   progressBar.style.width = `${p}%`;
   percent.textContent = `${Math.round(p)}%`;
   const remaining = total - n;
@@ -825,13 +1037,18 @@ function updateProgress(){
 }
 
 function render(withAnimation){
-  const n=index+1;
+  const n = index + 1;
   const apply = () => {
-    questionEl.textContent=questions[index];
-    currentEl.textContent=String(n).padStart(3,'0');
-    cardNumber.textContent=`КАРТОЧКА ${String(n).padStart(3,'0')}`;
+    const q = questions[index];
+    questionEl.textContent = q;
+    currentEl.textContent = String(n).padStart(3,'0');
+    cardNumber.textContent = `КАРТОЧКА ${String(n).padStart(3,'0')}`;
+    // П.12: тег новогоднего вопроса
+    qLabel.innerHTML = isNewYearQuestion(q)
+      ? 'Кому достанется этот титул? <span class="ny-tag">🎄</span>'
+      : 'Кому достанется этот титул?';
     updateProgress();
-    if(!votes[index])votes[index]={};
+    if(!votes[index]) votes[index] = {};
     if(gameMode === 'vote'){ renderVoting(); renderMiniBoard(); }
     saveState();
   };
@@ -841,13 +1058,15 @@ function render(withAnimation){
   } else { apply(); }
 }
 
-function getSum(ballot){ return activePlayers.reduce((s,p)=>s+(Number(ballot[p])||0),0); }
+function getSum(ballot){
+  return activePlayers.reduce((s,p)=>s+(Number(ballot[p])||0),0);
+}
 
 function renderMiniBoard(){
   if(gameMode !== 'vote'){ miniBoard.innerHTML=''; return; }
   const totals = Object.fromEntries(activePlayers.map(p=>[p,0]));
   Object.values(votes).forEach(ballot=>{
-    activePlayers.forEach(p=>{ totals[p]+= Number(ballot[p])||0; });
+    activePlayers.forEach(p=>{ totals[p] += Number(ballot[p])||0; });
   });
   const withPoints = activePlayers.map(p=>({p, v: totals[p]})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
   miniBoard.innerHTML = '';
@@ -855,7 +1074,7 @@ function renderMiniBoard(){
     miniBoard.innerHTML = '<span class="chip">Пока никто не получил очков</span>';
     return;
   }
-  withPoints.forEach((item)=>{
+  withPoints.forEach(item=>{
     const chip = document.createElement('span');
     chip.className = 'chip';
     const em = document.createElement('span'); em.className='em'; em.textContent = playerAvatars[item.p] || '🎄';
@@ -868,72 +1087,79 @@ function renderMiniBoard(){
 
 function renderVoting(){
   if(gameMode !== 'vote'){ playerRows.innerHTML=''; return; }
-  const ballot=votes[index]||{};
-  const sum=getSum(ballot);
-  const left=totalPoints-sum;
+  const ballot = votes[index]||{};
+  const sum = getSum(ballot);
+  const left = totalPoints - sum;
 
-  voteProgress.textContent=`${sum} / ${totalPoints}`;
-  pointsLeftEl.textContent=String(left);
-  pointsSumEl.textContent=String(sum);
-  voteTotalEl.classList.toggle('warn',left<0);
+  voteProgress.textContent = `${sum} / ${totalPoints}`;
+  pointsLeftEl.textContent = String(left);
+  pointsSumEl.textContent = String(sum);
+  voteTotalEl.classList.toggle('warn', left < 0);
 
   nextBtn.disabled = sum === 0;
   nextBtn.textContent = sum === totalPoints ? 'Следующий вопрос →' : 'Пропустить / Дальше →';
 
-  playerRows.innerHTML='';
+  playerRows.innerHTML = '';
   const useFourCols = activePlayers.length >= 6;
   activePlayers.forEach(player=>{
-    const row=document.createElement('div');
-    row.className='player-row'+(ballot[player]?' has-points':'');
+    const row = document.createElement('div');
+    row.className = 'player-row' + (ballot[player] ? ' has-points' : '');
 
-    const name=document.createElement('div');
-    name.className='player-name';
+    const name = document.createElement('div');
+    name.className = 'player-name';
     const avatar = document.createElement('span');
     avatar.className = 'player-avatar';
-    avatar.textContent = playerAvatars[player];
+    avatar.textContent = playerAvatars[player] || '🎄';
     const nameText = document.createElement('span');
     nameText.textContent = player;
     name.append(avatar, nameText);
 
-    const btns=document.createElement('div');
-    btns.className='point-buttons' + (useFourCols ? ' cols-4' : '');
-    for(let v=1;v<=maxPerPlayer;v++){
-      const b=document.createElement('button');
-      b.type='button';
-      b.className='point-btn'+(ballot[player]===v?' active':'');
-      b.textContent=String(v);
-      b.setAttribute('aria-pressed',ballot[player]===v?'true':'false');
+    const btns = document.createElement('div');
+    btns.className = 'point-buttons' + (useFourCols ? ' cols-4' : '');
+    for(let v = 1; v <= maxPerPlayer; v++){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'point-btn' + (ballot[player] === v ? ' active' : '');
+      b.textContent = String(v);
+      b.setAttribute('aria-pressed', ballot[player] === v ? 'true' : 'false');
       const wouldBeSum = sum - (Number(ballot[player])||0) + v;
-      if(wouldBeSum>totalPoints) b.disabled=true;
+      if(wouldBeSum > totalPoints) b.disabled = true;
       b.addEventListener('click',()=>{
-        const cur=Number(votes[index][player])||0;
-        if(cur===v){ delete votes[index][player]; }
-        else{
-          const s=getSum(votes[index]);
-          const newSum=s-cur+v;
-          if(newSum>totalPoints)return;
-          votes[index][player]=v;
+        const cur = Number(votes[index][player])||0;
+        if(cur === v){
+          delete votes[index][player];
+        } else {
+          const s = getSum(votes[index]);
+          const newSum = s - cur + v;
+          if(newSum > totalPoints) return;
+          votes[index][player] = v;
         }
         b.classList.add('bump');
         setTimeout(()=>b.classList.remove('bump'), 220);
-        if(navigator.vibrate)navigator.vibrate(8);
+        if(navigator.vibrate) navigator.vibrate(8);
         renderVoting(); renderMiniBoard(); saveState();
       });
       btns.appendChild(b);
     }
-    row.append(name,btns);
+    row.append(name, btns);
     playerRows.appendChild(row);
   });
 }
 
 function next(){
-  if(index===questions.length-1){showStats(false);return;}
+  if(index === questions.length-1){ showStats(false); return; }
   index++;
   render(true);
-  if(navigator.vibrate)navigator.vibrate(12);
+  saveState(true);
+  if(navigator.vibrate) navigator.vibrate(12);
 }
 function prev(){
-  if(index>0){ index--; render(true); if(navigator.vibrate)navigator.vibrate(8); }
+  if(index > 0){
+    index--;
+    render(true);
+    saveState(true);
+    if(navigator.vibrate) navigator.vibrate(8);
+  }
 }
 function resetCurrent(){
   if(votes[index]) votes[index] = {};
@@ -951,80 +1177,46 @@ function handleEarlyFinish(e){
   showStats(true);
 }
 finishEarlyBtn.addEventListener('click', handleEarlyFinish);
-finishEarlyBtn.addEventListener('pointerup', (e)=>{ e.stopPropagation(); });
+finishEarlyBtn.addEventListener('pointerup', (e)=>e.stopPropagation());
 
-/* === Добавление игрока в игре === */
-function openMidgameModal(){
-  if(activePlayers.length >= MAX_PLAYERS) return;
-  midgameInput.value = '';
-  midgameHint.textContent = `Игроков в игре: ${activePlayers.length} / ${MAX_PLAYERS}. После добавления общее число очков станет ${activePlayers.length + 1}, максимум на одного — ${activePlayers.length}.`;
-  midgameModal.classList.add('open');
-  setTimeout(()=>midgameInput.focus(), 100);
+/* === В главное меню === */
+function goToMenu(){
+  const ok = confirm('Выйти в главное меню?\n\nТекущая игра не сохранится, прогресс будет потерян.');
+  if(!ok) return;
+  clearState();
+  showIntro();
 }
-function closeMidgameModal(){ midgameModal.classList.remove('open'); }
+backToMenuBtn.addEventListener('click', (e)=>{ e.stopPropagation(); goToMenu(); });
 
-function addPlayerMidgame(){
-  const raw = midgameInput.value.trim();
-  if(!raw){
-    midgameInput.focus();
-    return;
-  }
-  if(activePlayers.length >= MAX_PLAYERS){ closeMidgameModal(); return; }
-  if(activePlayers.includes(raw)){
-    midgameHint.textContent = 'Игрок с таким именем уже есть.';
-    return;
-  }
-  activePlayers.push(raw);
-  // Даём новому игроку аватар
-  if(!playerAvatars[raw]){
-    const used = new Set(activePlayers.filter(p=>p!==raw).map(p=>playerAvatars[p]));
-    const free = animalEmojis.filter(e=>!used.has(e));
-    playerAvatars[raw] = (free.length ? free[Math.floor(Math.random()*free.length)] : animalEmojis[Math.floor(Math.random()*animalEmojis.length)]);
-  }
-  recalcLimits();
-  renderPlayersList();
-  saveRoster();
-  saveState();
-  if(game.classList.contains('active') && gameMode === 'vote'){
-    renderVoting();
-    renderMiniBoard();
-  }
-  closeMidgameModal();
-}
-
-addPlayerInGameBtn.addEventListener('click', openMidgameModal);
-midgameCancel.addEventListener('click', closeMidgameModal);
-midgameAdd.addEventListener('click', addPlayerMidgame);
-midgameInput.addEventListener('keydown',(e)=>{ if(e.key==='Enter'){ e.preventDefault(); addPlayerMidgame(); } });
-midgameModal.addEventListener('click',(e)=>{ if(e.target===midgameModal) closeMidgameModal(); });
-
+/* === Статистика === */
 function showStats(isEarly){
   game.classList.remove('active');
   finish.classList.add('active');
   helpBtn.classList.remove('visible');
+  finished = true;
 
   const upto = (isEarly || earlyFinish) ? index + 1 : questions.length;
-  const consideredQuestions = questions.slice(0, upto);
+  const considered = questions.slice(0, upto);
 
-  const points=Object.fromEntries(activePlayers.map(p=>[p,0]));
-  const wins=Object.fromEntries(activePlayers.map(p=>[p,0]));
-  let totalDistributed=0, completedQuestions=0, maxPossible=0;
+  const points = Object.fromEntries(activePlayers.map(p=>[p,0]));
+  const wins = Object.fromEntries(activePlayers.map(p=>[p,0]));
+  let totalDistributed = 0, completedQuestions = 0, maxPossible = 0;
 
-  consideredQuestions.forEach((q,qIndex)=>{
-    const ballot=votes[qIndex]||{};
-    const tally=Object.fromEntries(activePlayers.map(p=>[p,0]));
+  considered.forEach((q, qIndex)=>{
+    const ballot = votes[qIndex] || {};
+    const tally = Object.fromEntries(activePlayers.map(p=>[p,0]));
     activePlayers.forEach(p=>{
-      const v=Number(ballot[p])||0;
-      points[p]+=v; tally[p]+=v; totalDistributed+=v;
+      const v = Number(ballot[p]) || 0;
+      points[p] += v; tally[p] += v; totalDistributed += v;
     });
-    const qSum=getSum(ballot);
-    if(qSum>0)completedQuestions++;
-    maxPossible+=totalPoints;
-    const high=Math.max(0,...Object.values(tally));
-    if(high>0)activePlayers.forEach(player=>{if(tally[player]===high)wins[player]++;});
+    const qSum = getSum(ballot);
+    if(qSum > 0) completedQuestions++;
+    maxPossible += totalPoints;
+    const high = Math.max(0, ...Object.values(tally));
+    if(high > 0) activePlayers.forEach(player=>{ if(tally[player]===high) wins[player]++; });
   });
 
-  const rankedPoints = activePlayers.map(p=>({p, v:points[p]})).sort((a,b)=>b.v-a.v);
+  const rankedPoints = activePlayers.map(p=>({p, v: points[p]})).sort((a,b)=>b.v-a.v);
   const winner = rankedPoints[0];
   const winnerBlock = document.getElementById('winnerBlock');
   if(winner && winner.v > 0){
@@ -1043,36 +1235,133 @@ function showStats(isEarly){
     loserBlock.innerHTML = `<strong>${nick}:</strong> ${playerAvatars[loser.p]||''} ${loser.p} — всего ${loser.v} очков.`;
   } else { loserBlock.style.display = 'none'; }
 
-  const earlyNote = (isEarly || earlyFinish) ? `Игра завершена досрочно. ` : '';
+  const earlyNote = (isEarly || earlyFinish) ? 'Игра завершена досрочно. ' : '';
   document.getElementById('finishSummary').textContent = gameMode === 'vote'
     ? `${earlyNote}Вопросов: ${upto} из ${questions.length}. Игроков: ${activePlayers.length}. Распределено очков: ${totalDistributed} из ${maxPossible}.`
     : `${earlyNote}Вопросов: ${upto} из ${questions.length}. Режим «Классика» — очки не распределялись.`;
 
-  const stats=document.getElementById('stats');stats.innerHTML='';
+  const stats = document.getElementById('stats');
+  stats.innerHTML = '';
+
   if(gameMode === 'vote'){
-    function addRanking(title,subtitle,values,unit){
-      const heading=document.createElement('div');heading.className='stats-section-title';heading.textContent=title;stats.appendChild(heading);
-      const sub=document.createElement('div');sub.className='stats-section-sub';sub.textContent=subtitle;stats.appendChild(sub);
-      const block=document.createElement('div');block.className='stats-block';stats.appendChild(block);
-      const ranked=activePlayers.map((name,order)=>({name,value:values[name],order})).sort((a,b)=>b.value-a.value||a.order-b.order);
-      const max=Math.max(1,...ranked.map(x=>x.value));
-      ranked.forEach((item,i)=>{
-        const row=document.createElement('div');row.className='stat-row';
-        const rank=document.createElement('div');rank.className='stat-rank';rank.textContent=String(i+1).padStart(2,'0');
-        const info=document.createElement('div');
-        const nameEl=document.createElement('div');nameEl.className='stat-name';
-        const avatar = document.createElement('span'); avatar.className = 'player-avatar'; avatar.textContent = playerAvatars[item.name] || '🎄';
-        const nameText = document.createElement('span'); nameText.textContent = item.name;
+    /* Участие: считаем для каждого игрока, в скольких вопросах он присутствовал */
+    function countParticipation(name){
+      const meta = playerMeta[name] || { joinedAt: 0, leftAt: null };
+      const joined = Math.max(0, meta.joinedAt || 0);
+      const left = meta.leftAt == null ? Infinity : meta.leftAt;
+      let present = 0, voted = 0;
+      for(let i = joined; i < upto && i <= left; i++){
+        present++;
+        const b = votes[i] || {};
+        if(Object.prototype.hasOwnProperty.call(b, name) && Number(b[name]) > 0) voted++;
+      }
+      return { present, voted, joined, left };
+    }
+
+    function addRanking(title, subtitle, values, unit){
+      const heading = document.createElement('div');
+      heading.className = 'stats-section-title'; heading.textContent = title;
+      stats.appendChild(heading);
+      const sub = document.createElement('div');
+      sub.className = 'stats-section-sub'; sub.textContent = subtitle;
+      stats.appendChild(sub);
+      const block = document.createElement('div');
+      block.className = 'stats-block'; stats.appendChild(block);
+      const ranked = activePlayers
+        .map((name, order)=>({ name, value: values[name], order }))
+        .sort((a,b)=> b.value - a.value || a.order - b.order);
+      const max = Math.max(1, ...ranked.map(x=>x.value));
+      ranked.forEach((item, i)=>{
+        const row = document.createElement('div');
+        row.className = 'stat-row';
+        const rank = document.createElement('div');
+        rank.className = 'stat-rank'; rank.textContent = String(i+1).padStart(2,'0');
+        const info = document.createElement('div');
+        const nameEl = document.createElement('div');
+        nameEl.className = 'stat-name';
+        const avatar = document.createElement('span');
+        avatar.className = 'player-avatar';
+        avatar.textContent = playerAvatars[item.name] || '🎄';
+        const nameText = document.createElement('span');
+        nameText.textContent = item.name;
         nameEl.append(avatar, nameText);
-        const bar=document.createElement('div');bar.className='stat-bar';
-        const fill=document.createElement('i');fill.style.width=(item.value/max*100)+'%';bar.appendChild(fill);
-        info.append(nameEl,bar);
-        const count=document.createElement('div');count.className='stat-count';count.textContent=`${item.value} ${unit}`;
-        row.append(rank,info,count);block.appendChild(row);
+        const bar = document.createElement('div');
+        bar.className = 'stat-bar';
+        const fill = document.createElement('i');
+        fill.style.width = (item.value / max * 100) + '%';
+        bar.appendChild(fill);
+        info.append(nameEl, bar);
+        const count = document.createElement('div');
+        count.className = 'stat-count';
+        count.textContent = `${item.value} ${unit}`;
+        row.append(rank, info, count);
+        block.appendChild(row);
       });
     }
-    addRanking('1. ОБЩЕЕ КОЛИЧЕСТВО ОЧКОВ','Каждое очко, отданное игроку, суммируется по всем вопросам.',points,'очк.');
-    addRanking('2. ОБЩЕЕ КОЛИЧЕСТВО ПОБЕД','Победа за вопрос — максимум очков.',wins,'поб.');
+
+    addRanking(
+      '1. ОБЩЕЕ КОЛИЧЕСТВО ОЧКОВ',
+      'Каждое очко, отданное игроку, суммируется по всем вопросам.',
+      points, 'очк.'
+    );
+    addRanking(
+      '2. ОБЩЕЕ КОЛИЧЕСТВО ПОБЕД',
+      'Победа за вопрос — максимум очков.',
+      wins, 'поб.'
+    );
+
+    /* Участие */
+    const partHeading = document.createElement('div');
+    partHeading.className = 'stats-section-title';
+    partHeading.textContent = '3. УЧАСТИЕ';
+    stats.appendChild(partHeading);
+    const partSub = document.createElement('div');
+    partSub.className = 'stats-section-sub';
+    partSub.textContent = 'Сколько вопросов игрок был в игре и в скольких из них отдал хотя бы одно очко. Учитывает добавление и удаление посреди игры.';
+    stats.appendChild(partSub);
+    const partBlock = document.createElement('div');
+    partBlock.className = 'stats-block'; stats.appendChild(partBlock);
+
+    const participationRanked = activePlayers
+      .map(name=>{
+        const c = countParticipation(name);
+        return { name, ...c };
+      })
+      .sort((a,b)=> b.present - a.present || b.voted - a.voted);
+
+    participationRanked.forEach((item, i)=>{
+      const row = document.createElement('div');
+      row.className = 'stat-row';
+      const rank = document.createElement('div');
+      rank.className = 'stat-rank'; rank.textContent = String(i+1).padStart(2,'0');
+      const info = document.createElement('div');
+      const nameEl = document.createElement('div');
+      nameEl.className = 'stat-name';
+      const avatar = document.createElement('span');
+      avatar.className = 'player-avatar';
+      avatar.textContent = playerAvatars[item.name] || '🎄';
+      const nameText = document.createElement('span');
+      nameText.textContent = item.name;
+      nameEl.append(avatar, nameText);
+      const small = document.createElement('div');
+      small.className = 'stat-small';
+      const bits = [];
+      if(item.joined > 0) bits.push(`добавлен на ${item.joined+1}-м вопросе`);
+      if(item.left !== Infinity) bits.push(`удалён после ${item.left+1}-го`);
+      if(!bits.length) bits.push('участвовал с начала');
+      small.textContent = bits.join(' · ');
+      info.append(nameEl, small);
+      const count = document.createElement('div');
+      count.className = 'stat-count';
+      count.textContent = `${item.present} / ${item.voted}`;
+      row.append(rank, info, count);
+      partBlock.appendChild(row);
+    });
+
+    const partNote = document.createElement('div');
+    partNote.className = 'stats-note';
+    partNote.textContent = 'Формат: «участвовал / голосовал». Пример: 30 / 28 — был в игре 30 вопросов, из них в 28 отдал хотя бы одно очко.';
+    partBlock.appendChild(partNote);
   }
 
   shareBtn.onclick = () => {
@@ -1085,30 +1374,30 @@ function showStats(isEarly){
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(()=>{
         shareBtn.textContent = '✅ Скопировано!';
-        setTimeout(()=>{shareBtn.textContent='📤 Поделиться результатами';}, 1800);
-      }).catch(()=>{ alert(text); });
+        setTimeout(()=>{ shareBtn.textContent='📤 Поделиться результатами'; }, 1800);
+      }).catch(()=>alert(text));
     } else { alert(text); }
   };
 
-  saveState();
+  saveState(true);
 }
 
-document.getElementById('startBtn').addEventListener('click',showGame);
-
+/* === Кнопка «Сыграть ещё раз» === */
 document.getElementById('againBtn').addEventListener('click',()=>{
   clearState();
-  intro.style.display='block';
-  intro.classList.remove('hidden');
-  finish.classList.remove('active');
-  game.classList.remove('active');
-  helpBtn.classList.remove('visible');
+  showIntro();
 });
 
+/* === Старт === */
+document.getElementById('startBtn').addEventListener('click', startGame);
+
+/* === Кнопки навигации === */
 nextBtn.addEventListener('click', next);
 resetBtn.addEventListener('click', resetCurrent);
 swipeNextBtn.addEventListener('click', next);
 prevBtn.addEventListener('click', prev);
 
+/* === Help === */
 helpBtn.addEventListener('click',()=>helpModal.classList.add('open'));
 closeHelp.addEventListener('click',()=>helpModal.classList.remove('open'));
 helpModal.addEventListener('click',(e)=>{ if(e.target===helpModal) helpModal.classList.remove('open'); });
@@ -1116,52 +1405,108 @@ helpModal.addEventListener('click',(e)=>{ if(e.target===helpModal) helpModal.cla
 /* === Свайпы === */
 let startX=0,startY=0,pointerDown=false;
 function isInteractive(el){
-  return !!el.closest('button, a, input, select, textarea, .vote-actions, .swipe-actions, .finish-early-btn, .add-player-in-game, .modal-backdrop');
+  return !!el.closest('button, a, input, select, textarea, .vote-actions, .swipe-actions, .finish-actions, .add-player-in-game, .modal-backdrop');
 }
 game.addEventListener('pointerdown',e=>{
   if(gameMode !== 'swipe') return;
   if(isInteractive(e.target)) return;
-  pointerDown=true;startX=e.clientX;startY=e.clientY;
+  pointerDown = true; startX = e.clientX; startY = e.clientY;
 },{passive:true});
 game.addEventListener('pointerup',e=>{
-  if(gameMode !== 'swipe'){ pointerDown=false; return; }
+  if(gameMode !== 'swipe'){ pointerDown = false; return; }
   if(!pointerDown) return;
-  pointerDown=false;
+  pointerDown = false;
   if(isInteractive(e.target)) return;
-  const dx=e.clientX-startX,dy=e.clientY-startY;
-  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){
-    if(dx>0)prev();else next();
-  } else if(Math.abs(dx)<12&&Math.abs(dy)<12){
+  const dx = e.clientX - startX, dy = e.clientY - startY;
+  if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.25){
+    if(dx > 0) prev(); else next();
+  } else if(Math.abs(dx) < 12 && Math.abs(dy) < 12){
     if(card.contains(e.target)){
-      const rect=card.getBoundingClientRect();
-      if(e.clientX<rect.left+rect.width/2)prev();else next();
+      const rect = card.getBoundingClientRect();
+      if(e.clientX < rect.left + rect.width/2) prev(); else next();
     }
   }
 },{passive:true});
-game.addEventListener('pointercancel',()=>{pointerDown=false;},{passive:true});
+game.addEventListener('pointercancel',()=>{ pointerDown = false; },{passive:true});
 
+/* === beforeunload (П.15) === */
 window.addEventListener('beforeunload',(e)=>{
-  if(game.classList.contains('active')){
-    e.preventDefault();
-    e.returnValue = '';
-  }
+  if(!game.classList.contains('active')) return;
+  if(finished) return;
+  if(index < 2) return; // первые 2 вопроса не трогаем
+  e.preventDefault();
+  e.returnValue = '';
 });
 
+/* === Восстановление и выбор (исправление бага) === */
 function tryRestore(){
-  const saved = loadState();
-  if(!saved) return;
-  recalcLimits();
-  renderPlayersList();
-  if(gameMode === 'vote') playersWrap.classList.add('visible');
-  intro.style.display='none';
-  intro.classList.add('hidden');
-  game.classList.add('active');
-  helpBtn.classList.add('visible');
-  totalCount.textContent=String(questions.length);
-  applyModeVisibility();
-  render(false);
+  const s = loadState();
+  if(!s){
+    showIntro();
+    return;
+  }
+
+  // Если игра была завершена — показываем финал
+  if(s.finished){
+    // Восстанавливаем полностью
+    questions = s.questions;
+    votes = s.votes || {};
+    index = Math.max(0, Math.min(s.index||0, questions.length-1));
+    selectedCount = questions.length;
+    playerAvatars = s.playerAvatars || {};
+    gameMode = s.gameMode === 'vote' ? 'vote' : 'swipe';
+    activePlayers = Array.isArray(s.activePlayers) ? s.activePlayers : [];
+    earlyFinish = !!s.earlyFinish;
+    finished = true;
+    playerMeta = s.playerMeta || {};
+    recalcLimits();
+    showStats(earlyFinish);
+    return;
+  }
+
+  // Незавершённая игра — спрашиваем
+  const qNum = Math.min((s.index||0)+1, s.questions.length);
+  const modeName = s.gameMode === 'vote' ? 'Опрос' : 'Классика';
+  resumeText.textContent = `Найдена незавершённая игра: режим «${modeName}», вопрос ${qNum} из ${s.questions.length}. Продолжить с этого места?`;
+  resumeModal.classList.add('open');
+
+  resumeContinue.onclick = () => {
+    questions = s.questions;
+    votes = s.votes || {};
+    index = Math.max(0, Math.min(s.index||0, questions.length-1));
+    selectedCount = questions.length;
+    playerAvatars = s.playerAvatars || {};
+    gameMode = s.gameMode === 'vote' ? 'vote' : 'swipe';
+    activePlayers = Array.isArray(s.activePlayers) ? s.activePlayers : [];
+    earlyFinish = !!s.earlyFinish;
+    finished = false;
+    playerMeta = s.playerMeta || {};
+    recalcLimits();
+    resumeModal.classList.remove('open');
+    intro.classList.add('hidden');
+    intro.style.display = 'none';
+    finish.classList.remove('active');
+    game.classList.add('active');
+    helpBtn.classList.add('visible');
+    if(gameMode === 'vote') playersWrap.classList.add('visible');
+    totalCount.textContent = String(questions.length);
+    applyModeVisibility();
+    render(false);
+  };
+  resumeNew.onclick = () => {
+    clearState();
+    resumeModal.classList.remove('open');
+    showIntro();
+  };
+  resumeMenu.onclick = () => {
+    clearState();
+    resumeModal.classList.remove('open');
+    showIntro();
+  };
 }
 
+/* === Модалка при загрузке === */
+resumeModal.classList.remove('open');
 tryRestore();
 </script>
 </body>

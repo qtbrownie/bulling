@@ -1244,6 +1244,79 @@ function downloadImage() {
     { x: 100, w: 300, text: 'Игрок' },
     { x: 450, w: 80, text: 'Очки' },
     { x: 550, w: 80, text: 'Победы' },
+    { x: 650, w: 100, text: 'В игре/Голоса' },
+  ];
+
+  ctx.font = '800 12px Inter, sans-serif';
+  ctx.fillStyle = '#f3c66a';
+  cols.forEach(c => ctx.fillText(c.text, c.x, startY));
+
+  // Линии
+  ctx.strokeStyle = 'rgba(243,198,106,.15)';
+  ctx.beginPath();
+  ctx.moveTo(50, startY + 10);
+  ctx.lineTo(W-50, startY + 10);
+  ctx.stroke();
+
+  // Данные
+  finalRanked.forEach((item, i) => {
+    const y = startY + 30 + i * rowH;
+    
+    // Четные строки — фон
+    if (i % 2 === 0) {
+      ctx.fillStyle = 'rgba(255,255,255,.03)';
+      ctx.fillRect(50, y - 16, W - 100, rowH);
+    }
+
+    ctx.font = '800 12px Inter, sans-serif';
+    ctx.fillStyle = '#f3c66a';
+    ctx.fillText(String(i + 1).padStart(2, '0'), 60, y);
+
+    ctx.font = '800 14px Inter, sans-serif';
+    ctx.fillStyle = '#fff8e9';
+    ctx.fillText(item.name, 100, y);
+
+    ctx.font = '800 14px Inter, sans-serif';
+    ctx.fillStyle = '#fff8e9';
+    ctx.textAlign = 'right';
+    ctx.fillText(item.points, 530, y);
+    ctx.fillText(item.wins, 630, y);
+    ctx.fillStyle = '#a9b8ad';
+    ctx.font = '700 12px Inter, sans-serif';
+    ctx.fillText(`${item.present} / ${item.received}`, 750, y);
+    ctx.textAlign = 'left';
+  });
+
+  // Подпись
+  ctx.font = '600 12px Inter, sans-serif';
+  ctx.fillStyle = '#7c8b80';
+  ctx.textAlign = 'center';
+  ctx.fillText('Буллинг НГ · 18+', W/2, H - 40);
+  ctx.fillText('Играйте на своём Новом году! 🎄', W/2, H - 20);
+
+  canvas.toBlob((blob) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'bulling-ng-results.png';
+    document.body.appendChild(a); // нужно для Firefox
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 100);
+  }, 'image/png');
+}
+
+  // Таблица
+  const startY = 320;
+  const rowH = 40;
+  ctx.textAlign = 'left';
+  
+  // Заголовки колонок
+  const cols = [
+    { x: 60, w: 30, text: '#' },
+    { x: 100, w: 300, text: 'Игрок' },
+    { x: 450, w: 80, text: 'Очки' },
+    { x: 550, w: 80, text: 'Победы' },
     { x: 650, w: 100, text: 'В игре' },
   ];
 
@@ -1361,13 +1434,15 @@ function showStats(isEarly){
       const meta = playerMeta[name] || { joinedAt: 0, leftAt: null };
       const joined = Math.max(0, meta.joinedAt || 0);
       const left = meta.leftAt == null ? Infinity : meta.leftAt;
-      let present = 0, voted = 0;
+      let present = 0, received = 0;
       for(let i = joined; i < upto && i <= left; i++){
         present++;
         const b = votes[i] || {};
-        if(Object.prototype.hasOwnProperty.call(b, name) && Number(b[name]) > 0) voted++;
+        // Считаем, сколько раз ЗА него отдавали голоса (получал очки)
+        const gotVotes = Object.values(b).some(val => val === name);
+        if(gotVotes) received++;
       }
-      return { present, voted, joined, left };
+      return { present, received, joined, left };
     }
 
     // Сводная таблица
@@ -1394,7 +1469,7 @@ function showStats(isEarly){
         points: points[name],
         wins: wins[name],
         present: c.present,
-        voted: c.voted,
+        received: c.received, 
         joined: c.joined,
         left: c.left
       };
@@ -1438,7 +1513,7 @@ function showStats(isEarly){
 
       const tdPart = document.createElement('td');
       tdPart.className = 't-muted';
-      tdPart.innerHTML = `${item.present} <span style="color:var(--line)">/</span> ${item.voted}`;
+      tdPart.innerHTML = `${item.present} <span style="color:var(--line)">/</span> ${item.received}`;
       tr.appendChild(tdPart);
 
       tbody.appendChild(tr);
@@ -1447,9 +1522,9 @@ function showStats(isEarly){
     table.appendChild(tbody);
     stats.appendChild(table);
 
-    const note = document.createElement('div');
+  const note = document.createElement('div');
     note.className = 'stats-note';
-    note.textContent = 'Формат последней колонки: «в игре / проголосовал». Пример: 15 / 12 — игрок был в игре 15 вопросов, в 12 из них отдал свой голос.';
+    note.textContent = 'Формат: «в игре / получал голоса». Пример: 15 / 12 — был в игре 15 раундов, и в 12 из них другие игроки отдавали за него свои очки.';
     stats.appendChild(note);
   } else {
     stats.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-size:12px">В режиме «Классика» очки не распределяются.</div>';
